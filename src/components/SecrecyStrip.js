@@ -10,7 +10,7 @@ import { evaluateSecrets } from '../engine/secrets';
 
 const IDS = ['S₀', 'S₁', 'S₂', 'S₃', 'S₄', 'S₅'];
 
-export default function SecrecyStrip({ model, time, onSeek, phi: phiProp, kGroup = 'K', nGroup = 'N', history = 'h0', title = 'Secrecy over time' }) {
+export default function SecrecyStrip({ model, time, onSeek, phi: phiProp, kGroup = 'K', nGroup = 'N', history = 'h0', title = 'Secrecy over time', register = null }) {
   const grid = useMemo(() => {
     const phi = phiProp || model.propositions[0];
     return model.timepoints.map((t) => {
@@ -24,7 +24,15 @@ export default function SecrecyStrip({ model, time, onSeek, phi: phiProp, kGroup
   }, [model, phiProp, kGroup, nGroup, history]);
 
   const n = Math.max(grid.length, 1);
-  const cols = { gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` };
+  // `register` pins each sample to a fixed column centred on the matching
+  // node of a fixed-step timeline drawn above it (one shared time axis).
+  const cols = register
+    ? { gridTemplateColumns: `repeat(${n}, ${register.col}px)` }
+    : { gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` };
+  const captureStyle = register
+    ? { gridTemplateColumns: `${register.gutter - register.col / 2}px ${n * register.col}px`, gap: 0 }
+    : undefined;
+  const lanesStyle = register ? { width: n * register.col } : undefined;
   const idx = Math.max(0, grid.findIndex((c) => c.t === time));
 
   return (
@@ -34,7 +42,7 @@ export default function SecrecyStrip({ model, time, onSeek, phi: phiProp, kGroup
         <span className="tag-mono">S₀–S₅ · §2.2.3</span>
       </div>
       <div className="panel-body">
-        <div className="capture">
+        <div className={'capture' + (register ? ' registered' : '')} style={captureStyle}>
           <div />
           <div className="cap-heads" style={cols}>
             {grid.map((c) => (
@@ -55,7 +63,7 @@ export default function SecrecyStrip({ model, time, onSeek, phi: phiProp, kGroup
             ))}
           </div>
 
-          <div className="cap-lanes">
+          <div className="cap-lanes" style={lanesStyle}>
             {IDS.map((id, ri) => (
               <div key={id} className="cap-lane" style={cols}>
                 {grid.map((c, ci) => {

@@ -7,6 +7,7 @@
 // φ to an outsider, amber for a risky hint.
 
 import React, { useMemo } from 'react';
+import useMedia from './useMedia';
 
 const W = 720;
 const H = 460;
@@ -48,6 +49,7 @@ function hull(pts) {
 }
 
 export default function AgentStage({ model, time }) {
+  const compact = useMedia('(max-width: 640px)');
   const positions = useMemo(() => {
     const pos = {};
     const n = model.agents.length || 1;
@@ -78,7 +80,7 @@ export default function AgentStage({ model, time }) {
         <span>Agents · Groups · Leakage</span>
         <span className="tag-mono">t={time} · φ={model.propositions[0]}</span>
       </div>
-      <svg className="graph-svg stage-svg" viewBox={fitBox(Object.values(positions), { pad: NODE_R + HULL_PAD + 20, top: 14, bottom: 12, minW: 480 })}>
+      <svg className="graph-svg stage-svg" viewBox={fitBox(Object.values(positions), { pad: NODE_R + HULL_PAD + 20, top: 14, bottom: 12, minW: compact ? 340 : 480 })}>
         <defs>
           <marker id="leakhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />

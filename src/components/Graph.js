@@ -3,6 +3,7 @@
 
 import React, { useMemo } from 'react';
 import { ancestorAt } from '../engine/model';
+import useMedia from './useMedia';
 
 const W = 720;
 const H = 460;
@@ -23,6 +24,7 @@ function fitBox(pts, { pad = 0, top = 0, bottom = 0, minW = 520 } = {}) {
 }
 
 export default function Graph({ model, history, time, proposition }) {
+  const compact = useMedia('(max-width: 640px)');
   const layout = useMemo(() => {
     const positions = {};
     const n = model.agents.length || 1;
@@ -142,7 +144,7 @@ export default function Graph({ model, history, time, proposition }) {
         <span>Agents · Groups · Attitudes</span>
         <span className="tag-mono">h={history} · t={time}{proposition ? ` · ϕ=${proposition}` : ''}</span>
       </div>
-      <svg className="graph-svg" viewBox={fitBox([...Object.values(layout.positions), ...(propPos ? [propPos] : [])], { pad: NODE_R + HULL_PAD + 24, top: 16 * Math.max(0, model.groups.length - 1) + 10 })}>
+      <svg className="graph-svg" viewBox={fitBox([...Object.values(layout.positions), ...(propPos ? [propPos] : [])], { pad: NODE_R + HULL_PAD + 24, top: 16 * Math.max(0, model.groups.length - 1) + 10, minW: compact ? 360 : 520 })}>
         {/* Hulls behind everything */}
         {hulls.map((hl) => (
           <g key={hl.name}>

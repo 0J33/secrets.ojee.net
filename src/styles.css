@@ -1250,7 +1250,8 @@ table.sym td:first-child { font-family: var(--mono); font-size: 14px; }
 
 /* SVG diagrams scale down to half size on a phone: lift their type. */
 @media (max-width: 640px) {
-  .graph-node text, .stage-name { font-size: 12px; }
+  .graph-node text, .stage-name { font-size: 13.5px; }
+  .graph-prop-label { font-size: 14px; }
   .graph-group-label, .stage-hull-label { font-size: 22px; }
   .graph-edge-label { font-size: 16px; }
   .stage-tag { font-size: 16px; }
@@ -1271,3 +1272,9 @@ table.sym td:first-child { font-family: var(--mono); font-size: 14px; }
   .transport { top: max(6px, env(safe-area-inset-top)); }
   h2[id] { scroll-margin-top: 16px; }
 }
+
+/* Workbench lanes registered to the timeline's fixed t-steps */
+.capture.registered .cap-label { padding-right: 8px; gap: 5px; }
+.capture.registered .cap-label .lead { display: none; }
+.capture.registered .cap-heads, .capture.registered .cap-lanes { justify-self: start; }
+.clause-toggle { margin-top: 8px; }

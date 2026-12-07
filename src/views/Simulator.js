@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import Icon from '../components/Icon';
 import Graph from '../components/Graph';
-import Timeline from '../components/Timeline';
+import Timeline, { COL as TL_COL, PAD_L as TL_GUTTER } from '../components/Timeline';
 import SecrecyStrip from '../components/SecrecyStrip';
 import ModelEditor from '../components/ModelEditor';
 import SecretReadout from '../components/SecretReadout';
@@ -175,6 +175,7 @@ export default function Simulator({ model, setModel }) {
               nGroup={nGroup}
               history={history}
               title={`Secrecy over time · ${history}`}
+              register={{ col: TL_COL, gutter: TL_GUTTER }}
               onSeek={(t) => setTime(t)}
             />
           )}

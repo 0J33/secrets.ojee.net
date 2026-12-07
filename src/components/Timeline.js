@@ -4,11 +4,11 @@
 
 import React from 'react';
 
-const PAD_L = 64;   // left gutter for history labels
+export const PAD_L = 64;   // left gutter for history labels
 const PAD_T = 28;   // top gutter for time labels
 const PAD_R = 16;
 const PAD_B = 12;
-const COL = 56;     // pixels per time step
+export const COL = 56;     // pixels per time step
 const ROW = 38;     // pixels per history lane
 const NODE_R = 7;
 
