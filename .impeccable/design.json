@@ -1,978 +1,450 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T09:36:36+00:00",
-  "title": "Design System: Log_A Sec simulator",
+  "generatedAt": "2026-12-07T10:05:35+00:00",
+  "title": "Design System: Log_A Sec",
   "extensions": {
     "colorMeta": {
-      "fascia": {
-        "role": "neutral",
-        "displayName": "Instrument Grey Fascia",
-        "canonical": "#d3d7da",
-        "tonalRamp": [
-          "oklch(15% 0.003 240)",
-          "oklch(26% 0.004 240)",
-          "oklch(38% 0.005 240)",
-          "oklch(49% 0.006 240)",
-          "oklch(61% 0.006 240)",
-          "oklch(72% 0.005 240)",
-          "oklch(84% 0.004 240)",
-          "oklch(95% 0.003 240)"
-        ]
-      },
-      "fascia-2": {
-        "role": "neutral",
-        "displayName": "Silk Band Grey",
-        "canonical": "#c4c9cd",
-        "tonalRamp": [
-          "oklch(15% 0.004 242)",
-          "oklch(26% 0.005 242)",
-          "oklch(38% 0.006 242)",
-          "oklch(49% 0.007 242)",
-          "oklch(61% 0.007 242)",
-          "oklch(72% 0.006 242)",
-          "oklch(84% 0.005 242)",
-          "oklch(95% 0.004 242)"
-        ]
-      },
-      "bezel": {
-        "role": "neutral",
-        "displayName": "Bezel Grey",
-        "canonical": "#9ea6ac",
-        "tonalRamp": [
-          "oklch(15% 0.006 240)",
-          "oklch(26% 0.008 240)",
-          "oklch(38% 0.010 240)",
-          "oklch(49% 0.012 240)",
-          "oklch(61% 0.012 240)",
-          "oklch(72% 0.010 240)",
-          "oklch(84% 0.008 240)",
-          "oklch(95% 0.006 240)"
-        ]
-      },
-      "well": {
-        "role": "neutral",
-        "displayName": "Display Well",
-        "canonical": "#f8f9f9",
-        "tonalRamp": [
-          "oklch(15% 0.001 197)",
-          "oklch(26% 0.001 197)",
-          "oklch(38% 0.001 197)",
-          "oklch(49% 0.001 197)",
-          "oklch(61% 0.001 197)",
-          "oklch(72% 0.001 197)",
-          "oklch(84% 0.001 197)",
-          "oklch(95% 0.001 197)"
-        ]
-      },
-      "well-2": {
-        "role": "neutral",
-        "displayName": "Quiet Well",
-        "canonical": "#eef0f1",
-        "tonalRamp": [
-          "oklch(15% 0.001 229)",
-          "oklch(26% 0.002 229)",
-          "oklch(38% 0.002 229)",
-          "oklch(49% 0.002 229)",
-          "oklch(61% 0.002 229)",
-          "oklch(72% 0.002 229)",
-          "oklch(84% 0.002 229)",
-          "oklch(95% 0.001 229)"
-        ]
-      },
-      "rule": {
-        "role": "neutral",
-        "displayName": "Well Hairline",
-        "canonical": "#d5dadd",
-        "tonalRamp": [
-          "oklch(15% 0.003 234)",
-          "oklch(26% 0.004 234)",
-          "oklch(38% 0.005 234)",
-          "oklch(49% 0.006 234)",
-          "oklch(61% 0.006 234)",
-          "oklch(72% 0.005 234)",
-          "oklch(84% 0.004 234)",
-          "oklch(95% 0.003 234)"
-        ]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Blue-black Ink",
-        "canonical": "#12202c",
-        "tonalRamp": [
-          "oklch(15% 0.015 245)",
-          "oklch(26% 0.019 245)",
-          "oklch(38% 0.024 245)",
-          "oklch(49% 0.028 245)",
-          "oklch(61% 0.028 245)",
-          "oklch(72% 0.024 245)",
-          "oklch(84% 0.019 245)",
-          "oklch(95% 0.015 245)"
-        ]
-      },
-      "ink-2": {
-        "role": "neutral",
-        "displayName": "Ink Secondary",
-        "canonical": "#3a4854",
-        "tonalRamp": [
-          "oklch(15% 0.014 244)",
-          "oklch(26% 0.017 244)",
-          "oklch(38% 0.021 244)",
-          "oklch(49% 0.025 244)",
-          "oklch(61% 0.025 244)",
-          "oklch(72% 0.021 244)",
-          "oklch(84% 0.017 244)",
-          "oklch(95% 0.014 244)"
-        ]
-      },
-      "ink-3": {
-        "role": "neutral",
-        "displayName": "Ink Tertiary",
-        "canonical": "#59656f",
-        "tonalRamp": [
-          "oklch(15% 0.011 243)",
-          "oklch(26% 0.014 243)",
-          "oklch(38% 0.017 243)",
-          "oklch(49% 0.020 243)",
-          "oklch(61% 0.020 243)",
-          "oklch(72% 0.017 243)",
-          "oklch(84% 0.014 243)",
-          "oklch(95% 0.011 243)"
-        ]
-      },
-      "key": {
-        "role": "neutral",
-        "displayName": "Keycap",
-        "canonical": "#f2f4f5",
-        "tonalRamp": [
-          "oklch(15% 0.001 229)",
-          "oklch(26% 0.002 229)",
-          "oklch(38% 0.002 229)",
-          "oklch(49% 0.002 229)",
-          "oklch(61% 0.002 229)",
-          "oklch(72% 0.002 229)",
-          "oklch(84% 0.002 229)",
-          "oklch(95% 0.001 229)"
-        ]
-      },
-      "key-edge": {
-        "role": "neutral",
-        "displayName": "Keycap Edge",
-        "canonical": "#8d969d",
-        "tonalRamp": [
-          "oklch(15% 0.007 241)",
-          "oklch(26% 0.009 241)",
-          "oklch(38% 0.012 241)",
-          "oklch(49% 0.014 241)",
-          "oklch(61% 0.014 241)",
-          "oklch(72% 0.012 241)",
-          "oklch(84% 0.009 241)",
-          "oklch(95% 0.007 241)"
-        ]
-      },
-      "signal": {
+      "accent": {
         "role": "primary",
-        "displayName": "Bench Signal Orange",
-        "canonical": "#c2470e",
+        "displayName": "Rose Red Pencil",
+        "canonical": "#b0334c",
+        "night": "#ec8ea0",
         "tonalRamp": [
-          "oklch(15% 0.084 40)",
-          "oklch(26% 0.108 40)",
-          "oklch(38% 0.132 40)",
-          "oklch(49% 0.157 40)",
-          "oklch(61% 0.157 40)",
-          "oklch(72% 0.132 40)",
-          "oklch(84% 0.108 40)",
-          "oklch(95% 0.084 40)"
-        ]
-      },
-      "signal-ink": {
-        "role": "primary",
-        "displayName": "On-Signal",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "oklch(15% 0.000 90)",
-          "oklch(26% 0.000 90)",
-          "oklch(38% 0.000 90)",
-          "oklch(49% 0.000 90)",
-          "oklch(61% 0.000 90)",
-          "oklch(72% 0.000 90)",
-          "oklch(84% 0.000 90)",
-          "oklch(95% 0.000 90)"
+          "#3a0f19",
+          "#5c1828",
+          "#82233a",
+          "#b0334c",
+          "#c95a70",
+          "#dc8496",
+          "#ecb2be",
+          "#f8e3e7"
         ]
       },
       "hi": {
         "role": "secondary",
-        "displayName": "Pass Green",
-        "canonical": "#1d7446",
+        "displayName": "Green Ink (pass)",
+        "canonical": "#23663f",
+        "night": "#6fcf93",
         "tonalRamp": [
-          "oklch(15% 0.055 155)",
-          "oklch(26% 0.070 155)",
-          "oklch(38% 0.086 155)",
-          "oklch(49% 0.101 155)",
-          "oklch(61% 0.101 155)",
-          "oklch(72% 0.086 155)",
-          "oklch(84% 0.070 155)",
-          "oklch(95% 0.055 155)"
+          "#0b2415",
+          "#123a22",
+          "#1a5131",
+          "#23663f",
+          "#3f8a5e",
+          "#6fb08a",
+          "#a8d3b8",
+          "#e1f1e7"
         ]
       },
       "lo": {
         "role": "secondary",
-        "displayName": "Fault Red",
-        "canonical": "#b0261e",
+        "displayName": "Red Pencil (fail)",
+        "canonical": "#b02a20",
+        "night": "#f2786c",
         "tonalRamp": [
-          "oklch(15% 0.088 29)",
-          "oklch(26% 0.113 29)",
-          "oklch(38% 0.138 29)",
-          "oklch(49% 0.163 29)",
-          "oklch(61% 0.163 29)",
-          "oklch(72% 0.138 29)",
-          "oklch(84% 0.113 29)",
-          "oklch(95% 0.088 29)"
+          "#3a0d09",
+          "#5e1510",
+          "#861f17",
+          "#b02a20",
+          "#cc5248",
+          "#e08077",
+          "#efb1ab",
+          "#f9e2df"
         ]
       },
       "warn": {
         "role": "secondary",
-        "displayName": "Caution Amber",
-        "canonical": "#9a5c00",
+        "displayName": "Amber Caution",
+        "canonical": "#94600a",
+        "night": "#e6b04f",
         "tonalRamp": [
-          "oklch(15% 0.059 66)",
-          "oklch(26% 0.076 66)",
-          "oklch(38% 0.093 66)",
-          "oklch(49% 0.110 66)",
-          "oklch(61% 0.110 66)",
-          "oklch(72% 0.093 66)",
-          "oklch(84% 0.076 66)",
-          "oklch(95% 0.059 66)"
+          "#2e1d03",
+          "#4a2f05",
+          "#6d4608",
+          "#94600a",
+          "#b8832e",
+          "#d2a85e",
+          "#e8cd9a",
+          "#f7eedb"
         ]
       },
       "edge-b": {
         "role": "tertiary",
-        "displayName": "Channel B Blue",
-        "canonical": "#2d5bb0",
+        "displayName": "Belief Blue",
+        "canonical": "#2f5aa8",
+        "night": "#86aef2",
         "tonalRamp": [
-          "oklch(15% 0.072 261)",
-          "oklch(26% 0.093 261)",
-          "oklch(38% 0.114 261)",
-          "oklch(49% 0.135 261)",
-          "oklch(61% 0.135 261)",
-          "oklch(72% 0.114 261)",
-          "oklch(84% 0.093 261)",
-          "oklch(95% 0.072 261)"
+          "#0d1a33",
+          "#162b55",
+          "#223f7d",
+          "#2f5aa8",
+          "#5179c4",
+          "#7f9fd9",
+          "#b1c6ec",
+          "#e3ebf8"
         ]
       },
       "edge-i": {
         "role": "tertiary",
-        "displayName": "Channel I Green",
-        "canonical": "#2b7a39",
+        "displayName": "Intention Green",
+        "canonical": "#2f7a3d",
+        "night": "#7fcf8c",
         "tonalRamp": [
-          "oklch(15% 0.063 147)",
-          "oklch(26% 0.081 147)",
-          "oklch(38% 0.098 147)",
-          "oklch(49% 0.116 147)",
-          "oklch(61% 0.116 147)",
-          "oklch(72% 0.098 147)",
-          "oklch(84% 0.081 147)",
-          "oklch(95% 0.063 147)"
+          "#0e2512",
+          "#173d1e",
+          "#225a2d",
+          "#2f7a3d",
+          "#4f9a5c",
+          "#7dbb87",
+          "#b1d9b7",
+          "#e4f2e6"
         ]
       },
       "edge-r": {
         "role": "tertiary",
-        "displayName": "Channel R Violet",
-        "canonical": "#7646ab",
+        "displayName": "Revelation Violet",
+        "canonical": "#7a45a8",
+        "night": "#c09cf0",
         "tonalRamp": [
-          "oklch(15% 0.079 303)",
-          "oklch(26% 0.101 303)",
-          "oklch(38% 0.124 303)",
-          "oklch(49% 0.146 303)",
-          "oklch(61% 0.146 303)",
-          "oklch(72% 0.124 303)",
-          "oklch(84% 0.101 303)",
-          "oklch(95% 0.079 303)"
+          "#230f33",
+          "#391a55",
+          "#56297d",
+          "#7a45a8",
+          "#9668c2",
+          "#b493d8",
+          "#d4c0ec",
+          "#f1eaf8"
         ]
       },
-      "lamp-off": {
+      "ink": {
         "role": "neutral",
-        "displayName": "Unlit Lamp",
-        "canonical": "#aab1b6",
+        "displayName": "Iron-gall Ink",
+        "canonical": "#1b2230",
+        "night": "#e3e8f0",
         "tonalRamp": [
-          "oklch(15% 0.005 239)",
-          "oklch(26% 0.007 239)",
-          "oklch(38% 0.008 239)",
-          "oklch(49% 0.010 239)",
-          "oklch(61% 0.010 239)",
-          "oklch(72% 0.008 239)",
-          "oklch(84% 0.007 239)",
-          "oklch(95% 0.005 239)"
+          "#1b2230",
+          "#2f3747",
+          "#444c5c",
+          "#646b78",
+          "#8f8a7c",
+          "#c9c4b4",
+          "#e2ded2",
+          "#fcfbf7"
         ]
       },
-      "ch-0": {
-        "role": "tertiary",
-        "displayName": "Lead S0 Black",
-        "canonical": "#1d1f21",
-        "tonalRamp": [
-          "oklch(15% 0.002 248)",
-          "oklch(26% 0.003 248)",
-          "oklch(38% 0.004 248)",
-          "oklch(49% 0.005 248)",
-          "oklch(61% 0.005 248)",
-          "oklch(72% 0.004 248)",
-          "oklch(84% 0.003 248)",
-          "oklch(95% 0.002 248)"
-        ]
-      },
-      "ch-1": {
-        "role": "tertiary",
-        "displayName": "Lead S1 Brown",
-        "canonical": "#7a4a26",
-        "tonalRamp": [
-          "oklch(15% 0.041 56)",
-          "oklch(26% 0.053 56)",
-          "oklch(38% 0.065 56)",
-          "oklch(49% 0.077 56)",
-          "oklch(61% 0.077 56)",
-          "oklch(72% 0.065 56)",
-          "oklch(84% 0.053 56)",
-          "oklch(95% 0.041 56)"
-        ]
-      },
-      "ch-2": {
-        "role": "tertiary",
-        "displayName": "Lead S2 Red",
-        "canonical": "#c0302a",
-        "tonalRamp": [
-          "oklch(15% 0.091 28)",
-          "oklch(26% 0.117 28)",
-          "oklch(38% 0.143 28)",
-          "oklch(49% 0.169 28)",
-          "oklch(61% 0.169 28)",
-          "oklch(72% 0.143 28)",
-          "oklch(84% 0.117 28)",
-          "oklch(95% 0.091 28)"
-        ]
-      },
-      "ch-3": {
-        "role": "tertiary",
-        "displayName": "Lead S3 Orange",
-        "canonical": "#e07a1f",
-        "tonalRamp": [
-          "oklch(15% 0.079 56)",
-          "oklch(26% 0.101 56)",
-          "oklch(38% 0.124 56)",
-          "oklch(49% 0.146 56)",
-          "oklch(61% 0.146 56)",
-          "oklch(72% 0.124 56)",
-          "oklch(84% 0.101 56)",
-          "oklch(95% 0.079 56)"
-        ]
-      },
-      "ch-4": {
-        "role": "tertiary",
-        "displayName": "Lead S4 Yellow",
-        "canonical": "#e2b70f",
-        "tonalRamp": [
-          "oklch(15% 0.080 91)",
-          "oklch(26% 0.103 91)",
-          "oklch(38% 0.126 91)",
-          "oklch(49% 0.149 91)",
-          "oklch(61% 0.149 91)",
-          "oklch(72% 0.126 91)",
-          "oklch(84% 0.103 91)",
-          "oklch(95% 0.080 91)"
-        ]
-      },
-      "ch-5": {
-        "role": "tertiary",
-        "displayName": "Lead S5 Green",
-        "canonical": "#2f8f45",
-        "tonalRamp": [
-          "oklch(15% 0.071 148)",
-          "oklch(26% 0.091 148)",
-          "oklch(38% 0.111 148)",
-          "oklch(49% 0.131 148)",
-          "oklch(61% 0.131 148)",
-          "oklch(72% 0.111 148)",
-          "oklch(84% 0.091 148)",
-          "oklch(95% 0.071 148)"
-        ]
-      },
-      "dark-fascia": {
+      "paper": {
         "role": "neutral",
-        "displayName": "Instrument Grey Fascia (dark)",
-        "canonical": "#1b1f22",
+        "displayName": "Sheet",
+        "canonical": "#fcfbf7",
+        "night": "#121a28",
         "tonalRamp": [
-          "oklch(15% 0.004 240)",
-          "oklch(26% 0.005 240)",
-          "oklch(38% 0.007 240)",
-          "oklch(49% 0.008 240)",
-          "oklch(61% 0.008 240)",
-          "oklch(72% 0.007 240)",
-          "oklch(84% 0.005 240)",
-          "oklch(95% 0.004 240)"
+          "#0d121c",
+          "#121a28",
+          "#182132",
+          "#c9c4b4",
+          "#e2ded2",
+          "#efece2",
+          "#f5f3ec",
+          "#fcfbf7"
         ]
       },
-      "dark-fascia-2": {
+      "desk": {
         "role": "neutral",
-        "displayName": "Silk Band Grey (dark)",
-        "canonical": "#252a2e",
-        "tonalRamp": [
-          "oklch(15% 0.005 242)",
-          "oklch(26% 0.007 242)",
-          "oklch(38% 0.008 242)",
-          "oklch(49% 0.010 242)",
-          "oklch(61% 0.010 242)",
-          "oklch(72% 0.008 242)",
-          "oklch(84% 0.007 242)",
-          "oklch(95% 0.005 242)"
-        ]
+        "displayName": "Desk",
+        "canonical": "#f1f0ea",
+        "night": "#0d121c"
       },
-      "dark-bezel": {
+      "grid-fine": {
         "role": "neutral",
-        "displayName": "Bezel Grey (dark)",
-        "canonical": "#3d454b",
-        "tonalRamp": [
-          "oklch(15% 0.007 240)",
-          "oklch(26% 0.009 240)",
-          "oklch(38% 0.012 240)",
-          "oklch(49% 0.014 240)",
-          "oklch(61% 0.014 240)",
-          "oklch(72% 0.012 240)",
-          "oklch(84% 0.009 240)",
-          "oklch(95% 0.007 240)"
-        ]
+        "displayName": "Non-repro Blue, fine (8px)",
+        "canonical": "rgba(64, 128, 191, 0.10)",
+        "night": "rgba(150, 180, 225, 0.07)"
       },
-      "dark-well": {
+      "grid-bold": {
         "role": "neutral",
-        "displayName": "Display Well (dark)",
-        "canonical": "#101315",
-        "tonalRamp": [
-          "oklch(15% 0.003 237)",
-          "oklch(26% 0.004 237)",
-          "oklch(38% 0.005 237)",
-          "oklch(49% 0.006 237)",
-          "oklch(61% 0.006 237)",
-          "oklch(72% 0.005 237)",
-          "oklch(84% 0.004 237)",
-          "oklch(95% 0.003 237)"
-        ]
+        "displayName": "Non-repro Blue, bold (40px)",
+        "canonical": "rgba(64, 128, 191, 0.22)",
+        "night": "rgba(150, 180, 225, 0.15)"
       },
-      "dark-well-2": {
+      "tint": {
         "role": "neutral",
-        "displayName": "Quiet Well (dark)",
-        "canonical": "#181c1f",
-        "tonalRamp": [
-          "oklch(15% 0.004 240)",
-          "oklch(26% 0.005 240)",
-          "oklch(38% 0.007 240)",
-          "oklch(49% 0.008 240)",
-          "oklch(61% 0.008 240)",
-          "oklch(72% 0.007 240)",
-          "oklch(84% 0.005 240)",
-          "oklch(95% 0.004 240)"
-        ]
-      },
-      "dark-rule": {
-        "role": "neutral",
-        "displayName": "Well Hairline (dark)",
-        "canonical": "#262c31",
-        "tonalRamp": [
-          "oklch(15% 0.006 243)",
-          "oklch(26% 0.008 243)",
-          "oklch(38% 0.010 243)",
-          "oklch(49% 0.012 243)",
-          "oklch(61% 0.012 243)",
-          "oklch(72% 0.010 243)",
-          "oklch(84% 0.008 243)",
-          "oklch(95% 0.006 243)"
-        ]
-      },
-      "dark-ink": {
-        "role": "neutral",
-        "displayName": "Blue-black Ink (dark)",
-        "canonical": "#e4e9ed",
-        "tonalRamp": [
-          "oklch(15% 0.004 242)",
-          "oklch(26% 0.005 242)",
-          "oklch(38% 0.006 242)",
-          "oklch(49% 0.007 242)",
-          "oklch(61% 0.007 242)",
-          "oklch(72% 0.006 242)",
-          "oklch(84% 0.005 242)",
-          "oklch(95% 0.004 242)"
-        ]
-      },
-      "dark-ink-2": {
-        "role": "neutral",
-        "displayName": "Ink Secondary (dark)",
-        "canonical": "#b4bec6",
-        "tonalRamp": [
-          "oklch(15% 0.008 242)",
-          "oklch(26% 0.010 242)",
-          "oklch(38% 0.012 242)",
-          "oklch(49% 0.015 242)",
-          "oklch(61% 0.015 242)",
-          "oklch(72% 0.012 242)",
-          "oklch(84% 0.010 242)",
-          "oklch(95% 0.008 242)"
-        ]
-      },
-      "dark-ink-3": {
-        "role": "neutral",
-        "displayName": "Ink Tertiary (dark)",
-        "canonical": "#8e99a2",
-        "tonalRamp": [
-          "oklch(15% 0.009 243)",
-          "oklch(26% 0.012 243)",
-          "oklch(38% 0.014 243)",
-          "oklch(49% 0.017 243)",
-          "oklch(61% 0.017 243)",
-          "oklch(72% 0.014 243)",
-          "oklch(84% 0.012 243)",
-          "oklch(95% 0.009 243)"
-        ]
-      },
-      "dark-key": {
-        "role": "neutral",
-        "displayName": "Keycap (dark)",
-        "canonical": "#2b3136",
-        "tonalRamp": [
-          "oklch(15% 0.006 243)",
-          "oklch(26% 0.008 243)",
-          "oklch(38% 0.010 243)",
-          "oklch(49% 0.011 243)",
-          "oklch(61% 0.011 243)",
-          "oklch(72% 0.010 243)",
-          "oklch(84% 0.008 243)",
-          "oklch(95% 0.006 243)"
-        ]
-      },
-      "dark-key-edge": {
-        "role": "neutral",
-        "displayName": "Keycap Edge (dark)",
-        "canonical": "#474f56",
-        "tonalRamp": [
-          "oklch(15% 0.008 245)",
-          "oklch(26% 0.010 245)",
-          "oklch(38% 0.012 245)",
-          "oklch(49% 0.014 245)",
-          "oklch(61% 0.014 245)",
-          "oklch(72% 0.012 245)",
-          "oklch(84% 0.010 245)",
-          "oklch(95% 0.008 245)"
-        ]
-      },
-      "dark-signal": {
-        "role": "primary",
-        "displayName": "Bench Signal Orange (dark)",
-        "canonical": "#f0803f",
-        "tonalRamp": [
-          "oklch(15% 0.079 48)",
-          "oklch(26% 0.102 48)",
-          "oklch(38% 0.124 48)",
-          "oklch(49% 0.147 48)",
-          "oklch(61% 0.147 48)",
-          "oklch(72% 0.124 48)",
-          "oklch(84% 0.102 48)",
-          "oklch(95% 0.079 48)"
-        ]
-      },
-      "dark-signal-ink": {
-        "role": "primary",
-        "displayName": "On-Signal (dark)",
-        "canonical": "#1a0c04",
-        "tonalRamp": [
-          "oklch(15% 0.015 54)",
-          "oklch(26% 0.019 54)",
-          "oklch(38% 0.024 54)",
-          "oklch(49% 0.028 54)",
-          "oklch(61% 0.028 54)",
-          "oklch(72% 0.024 54)",
-          "oklch(84% 0.019 54)",
-          "oklch(95% 0.015 54)"
-        ]
-      },
-      "dark-hi": {
-        "role": "secondary",
-        "displayName": "Pass Green (dark)",
-        "canonical": "#4cc584",
-        "tonalRamp": [
-          "oklch(15% 0.072 156)",
-          "oklch(26% 0.093 156)",
-          "oklch(38% 0.113 156)",
-          "oklch(49% 0.134 156)",
-          "oklch(61% 0.134 156)",
-          "oklch(72% 0.113 156)",
-          "oklch(84% 0.093 156)",
-          "oklch(95% 0.072 156)"
-        ]
-      },
-      "dark-lo": {
-        "role": "secondary",
-        "displayName": "Fault Red (dark)",
-        "canonical": "#f26a60",
-        "tonalRamp": [
-          "oklch(15% 0.085 27)",
-          "oklch(26% 0.109 27)",
-          "oklch(38% 0.133 27)",
-          "oklch(49% 0.158 27)",
-          "oklch(61% 0.158 27)",
-          "oklch(72% 0.133 27)",
-          "oklch(84% 0.109 27)",
-          "oklch(95% 0.085 27)"
-        ]
-      },
-      "dark-warn": {
-        "role": "secondary",
-        "displayName": "Caution Amber (dark)",
-        "canonical": "#e6a63f",
-        "tonalRamp": [
-          "oklch(15% 0.069 75)",
-          "oklch(26% 0.089 75)",
-          "oklch(38% 0.108 75)",
-          "oklch(49% 0.128 75)",
-          "oklch(61% 0.128 75)",
-          "oklch(72% 0.108 75)",
-          "oklch(84% 0.089 75)",
-          "oklch(95% 0.069 75)"
-        ]
-      },
-      "dark-edge-b": {
-        "role": "tertiary",
-        "displayName": "Channel B Blue (dark)",
-        "canonical": "#7ca6f2",
-        "tonalRamp": [
-          "oklch(15% 0.060 262)",
-          "oklch(26% 0.077 262)",
-          "oklch(38% 0.095 262)",
-          "oklch(49% 0.112 262)",
-          "oklch(61% 0.112 262)",
-          "oklch(72% 0.095 262)",
-          "oklch(84% 0.077 262)",
-          "oklch(95% 0.060 262)"
-        ]
-      },
-      "dark-edge-i": {
-        "role": "tertiary",
-        "displayName": "Channel I Green (dark)",
-        "canonical": "#6fcb7e",
-        "tonalRamp": [
-          "oklch(15% 0.070 148)",
-          "oklch(26% 0.090 148)",
-          "oklch(38% 0.110 148)",
-          "oklch(49% 0.131 148)",
-          "oklch(61% 0.131 148)",
-          "oklch(72% 0.110 148)",
-          "oklch(84% 0.090 148)",
-          "oklch(95% 0.070 148)"
-        ]
-      },
-      "dark-edge-r": {
-        "role": "tertiary",
-        "displayName": "Channel R Violet (dark)",
-        "canonical": "#b993ea",
-        "tonalRamp": [
-          "oklch(15% 0.064 303)",
-          "oklch(26% 0.083 303)",
-          "oklch(38% 0.101 303)",
-          "oklch(49% 0.119 303)",
-          "oklch(61% 0.119 303)",
-          "oklch(72% 0.101 303)",
-          "oklch(84% 0.083 303)",
-          "oklch(95% 0.064 303)"
-        ]
-      },
-      "dark-lamp-off": {
-        "role": "neutral",
-        "displayName": "Unlit Lamp (dark)",
-        "canonical": "#3a4248",
-        "tonalRamp": [
-          "oklch(15% 0.007 240)",
-          "oklch(26% 0.009 240)",
-          "oklch(38% 0.012 240)",
-          "oklch(49% 0.014 240)",
-          "oklch(61% 0.014 240)",
-          "oklch(72% 0.012 240)",
-          "oklch(84% 0.009 240)",
-          "oklch(95% 0.007 240)"
-        ]
+        "displayName": "Tint (residual)",
+        "canonical": "#efece2",
+        "night": "#1a2436",
+        "note": "Defined for sheet heads; the shipped pad draws heads transparent. Do not spread."
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Display",
-        "purpose": "h1 section titles beside a § plate; rack badge at 26px."
+        "displayName": "Display (EB Garamond)",
+        "purpose": "Section titles; masthead name in italic."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "h2; 28px in run captions."
+        "purpose": "h2 with a hand-ruled line beneath."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "h3 subsections (h4 16px)."
+        "purpose": "h3, italic."
       },
       "body": {
-        "displayName": "Body",
-        "purpose": "Operate-mode sentences."
+        "displayName": "Body (Source Serif 4)",
+        "purpose": "Operate prose, old-style figures."
       },
       "body-reading": {
-        "displayName": "Reading Body",
-        "purpose": "Read mode (§ IV–VI) paper block, 70ch measure."
+        "displayName": "Reading body",
+        "purpose": "Read-mode pages at 66ch."
       },
       "label": {
-        "displayName": "Legend",
-        "purpose": "Silk-screen caps: panel heads, field/toggle labels, table headers, lamps, pips. Uppercase, 0.06–0.12em."
-      },
-      "control": {
-        "displayName": "Control",
-        "purpose": "Button and key faces, sentence case."
+        "displayName": "Small-caps label",
+        "purpose": "Sheet heads, table headers, legends, toggles, control-group labels."
       },
       "mono": {
-        "displayName": "Data",
-        "purpose": "Values, ids, inputs, formulas only; tabular figures."
+        "displayName": "Mono (Source Code Pro)",
+        "purpose": "Formulas, ids, data, readouts, inputs only."
       }
     },
     "shadows": [
       {
-        "name": "module",
-        "value": "0 1px 1px rgba(18,32,44,.10), 0 6px 18px -10px rgba(18,32,44,.35)",
-        "purpose": "Wells on the fascia (dark: 0 1px 1px rgba(0,0,0,.5), 0 8px 22px -12px rgba(0,0,0,.8))."
+        "name": "sheet",
+        "value": "0 1px 1px rgba(27,34,48,0.06), 0 10px 24px -18px rgba(27,34,48,0.45)",
+        "night": "0 1px 1px rgba(0,0,0,0.5), 0 12px 26px -16px rgba(0,0,0,0.85)",
+        "purpose": "Sheets, paper blocks, PDF well, run verdicts. The only lifted layer."
       },
       {
-        "name": "keycap",
-        "value": "0 1px 2px rgba(18,32,44,.16), 0 3px 8px -4px rgba(18,32,44,.3)",
-        "purpose": "Raised section keys; buttons use 0 1px 2px rgba(18,32,44,.14)."
+        "name": "masthead-edge",
+        "value": "0 1px 0 var(--paper), 0 3px 0 -1px var(--rule-2)",
+        "purpose": "Double rule under the 2px ink masthead line."
       },
       {
-        "name": "pressed",
-        "value": "inset 0 1px 3px rgba(0,0,0,.18)",
-        "purpose": "Latched keys, active buttons, on-state switch cells."
-      },
-      {
-        "name": "recess",
-        "value": "inset 0 1px 2px rgba(0,0,0,.14)",
-        "purpose": "Key bank well, fader slot."
-      },
-      {
-        "name": "lamp-glow",
-        "value": "0 0 6px color-mix(in srgb, var(--hi) 70%, transparent)",
-        "purpose": "Lit lamps only; fail tiles 0 0 10px -2px."
+        "name": "focus-halo",
+        "value": "0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent)",
+        "purpose": "Inputs on focus, with rose border."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "Presses, arrivals, route fade."
+        "purpose": "Press feedback (120ms) and route fade-up (220ms)."
       },
       {
         "name": "ease-in-out",
         "value": "cubic-bezier(0.77, 0, 0.175, 1)",
-        "purpose": "Capture cursor glide."
+        "purpose": "Playhead glide, 240ms transform transition (retargets on scrub)."
       },
       {
-        "name": "press",
-        "value": "120ms",
-        "purpose": "Key/button travel and keycap shadow."
-      },
-      {
-        "name": "state",
-        "value": "150ms ease",
-        "purpose": "Colour, border, lamp changes."
-      },
-      {
-        "name": "tile",
-        "value": "200ms ease",
-        "purpose": "Annunciator tiles, transcript turns, stage nodes."
+        "name": "state-colour",
+        "value": "150-200ms ease",
+        "purpose": "Colour, border and fill changes that carry state."
       },
       {
         "name": "route",
-        "value": "220ms",
-        "purpose": "View fade-up from translateY(6px); theme view-transition crossfade."
+        "value": "view-in 220ms: opacity 0 + translateY(6px) to rest",
+        "purpose": "Route change; reduced motion = opacity only."
       },
       {
-        "name": "cursor-glide",
-        "value": "transform 240ms var(--ease-in-out)",
-        "purpose": "Transition, not keyframes, so scrubbing retargets."
+        "name": "theme-crossfade",
+        "value": "View Transitions, 220ms ease",
+        "purpose": "Theme toggle; skipped under reduced motion."
       },
       {
         "name": "reduced-motion",
         "value": "prefers-reduced-motion: reduce",
-        "purpose": "Drop travel (fade-only route, cursor jumps, no press transform, no dash march), keep colour state."
+        "purpose": "Plain fade, playhead jumps, no press transforms, leak/hint dash animation off."
       }
     ],
     "breakpoints": [
       {
-        "name": "wide",
-        "value": "1280px"
-      },
-      {
-        "name": "rack-wrap",
-        "value": "1180px"
-      },
-      {
-        "name": "live-grid",
-        "value": "1100px"
-      },
-      {
-        "name": "single-column",
-        "value": "860px"
-      },
-      {
-        "name": "run-list",
-        "value": "760px"
+        "name": "phone-tabs",
+        "value": "480px",
+        "note": "3x2 boxed tab grid; masthead unpins, transport pins"
       },
       {
         "name": "phone",
-        "value": "640px"
+        "value": "640px",
+        "note": "12px page padding, tighter diagram viewBox, lifted SVG type"
       },
       {
-        "name": "key-bank-3x2",
-        "value": "480px"
+        "name": "runs-list",
+        "value": "760px"
+      },
+      {
+        "name": "workbench-1col",
+        "value": "860px"
+      },
+      {
+        "name": "read-margins",
+        "value": "1100px",
+        "note": "margin § numerals and N.B. at or above"
+      },
+      {
+        "name": "tabs-row",
+        "value": "1180px",
+        "note": "tabs drop to own row"
+      },
+      {
+        "name": "workbench-2col",
+        "value": "1280px"
       }
-    ]
+    ],
+    "grid": {
+      "fine": "8px",
+      "bold": "40px",
+      "attachment": "fixed",
+      "offset": "-1px -1px"
+    },
+    "handRule": {
+      "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='4' viewBox='0 0 240 4'%3E%3Cpath d='M0 2.2 C40 1.4 80 2.8 120 2 S200 1.3 240 2.3' fill='none' stroke='%231b2230' stroke-opacity='.55' stroke-width='1.1'/%3E%3C/svg%3E\")",
+      "size": "100% 4px",
+      "purpose": "Under h2, the section bar and every sheet head."
+    },
+    "themeColor": {
+      "light": "#fcfbf7",
+      "dark": "#121a28"
+    }
   },
   "components": [
     {
       "name": "Button",
       "kind": "button",
       "refersTo": "button",
-      "description": "Keycap control; the default for every action.",
-      "html": "<button class=\"ds-btn\">add agent</button>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px;border:1px solid var(--key-edge,#8d969d);border-radius:4px;background:var(--key,#f2f4f5);color:var(--ink,#12202c);font:600 13.5px/1.2 Barlow,'Helvetica Neue',Arial,sans-serif;box-shadow:0 1px 2px rgba(18,32,44,.14);cursor:pointer;transition:transform 120ms cubic-bezier(.23,1,.32,1),box-shadow 120ms cubic-bezier(.23,1,.32,1),background-color 150ms ease}.ds-btn:hover{background:color-mix(in srgb,var(--key,#f2f4f5) 70%,var(--fascia-2,#c4c9cd))}.ds-btn:active{transform:translateY(1px) scale(.98);box-shadow:none}.ds-btn:focus-visible{outline:2px solid var(--signal,#c2470e);outline-offset:2px}"
+      "description": "Ruled ink box on paper; default control.",
+      "html": "<button class=\"ds-btn\">+ time point</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:4px 12px; border:1px solid var(--rule-ink,#8f8a7c); border-radius:2px; background:var(--paper,#fcfbf7); color:var(--ink,#1b2230); font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:14px; cursor:pointer; transition: background-color 150ms ease, border-color 150ms ease, transform 120ms cubic-bezier(0.23,1,0.32,1); } .ds-btn:hover { background:var(--paper-2,#f5f3ec); border-color:var(--ink-2,#444c5c); } .ds-btn:active { transform:scale(0.97); } .ds-btn:focus-visible { outline:2px solid var(--accent,#b0334c); outline-offset:2px; }"
     },
     {
-      "name": "Primary Button",
+      "name": "Primary Button (red pencil)",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The module's single committing action (evaluate, play, run). Signal orange is reserved for this.",
-      "html": "<button class=\"ds-btn-primary\">evaluate</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 12px;border:1px solid color-mix(in srgb,var(--signal,#c2470e) 70%,#000);border-radius:4px;background:var(--signal,#c2470e);color:var(--signal-ink,#fff);font:600 13.5px/1.2 Barlow,'Helvetica Neue',Arial,sans-serif;box-shadow:0 1px 2px rgba(18,32,44,.2),0 4px 10px -6px color-mix(in srgb,var(--signal,#c2470e) 70%,transparent);cursor:pointer;transition:transform 120ms cubic-bezier(.23,1,.32,1),background-color 150ms ease}.ds-btn-primary:hover{background:color-mix(in srgb,var(--signal,#c2470e) 90%,#000)}.ds-btn-primary:active{transform:translateY(1px) scale(.98);box-shadow:none}.ds-btn-primary:focus-visible{outline:2px solid var(--signal,#c2470e);outline-offset:2px}"
+      "description": "One per sheet: evaluate, play.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">evaluate</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:4px 12px; border:1px solid var(--rule-ink,#8f8a7c); border-radius:2px; background:var(--paper,#fcfbf7); color:var(--ink,#1b2230); font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:14px; cursor:pointer; transition: background-color 150ms ease, border-color 150ms ease, transform 120ms cubic-bezier(0.23,1,0.32,1); } .ds-btn:hover { background:var(--paper-2,#f5f3ec); border-color:var(--ink-2,#444c5c); } .ds-btn:active { transform:scale(0.97); } .ds-btn:focus-visible { outline:2px solid var(--accent,#b0334c); outline-offset:2px; } .ds-btn-primary { background:var(--accent,#b0334c); border-color:var(--accent,#b0334c); color:var(--accent-ink,#fff); font-weight:600; } .ds-btn-primary:hover { background:color-mix(in srgb, var(--accent,#b0334c) 88%, #000); border-color:var(--accent,#b0334c); }"
     },
     {
-      "name": "Ghost / Active Button",
-      "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Ghost for low-priority keys; active (ink fill) for a latched toggle.",
-      "html": "<span style=\"display:flex;gap:6px\"><button class=\"ds-btn-ghost\">dark</button><button class=\"ds-btn-ghost ds-active\">ch. 2</button></span>",
-      "css": ".ds-btn-ghost{min-height:28px;padding:2px 9px;border:1px solid var(--bezel,#9ea6ac);border-radius:4px;background:transparent;color:var(--ink-2,#3a4854);font:600 13px/1.2 Barlow,Arial,sans-serif;cursor:pointer;transition:border-color 150ms ease,color 150ms ease}.ds-btn-ghost:hover{border-color:var(--key-edge,#8d969d);color:var(--ink,#12202c)}.ds-btn-ghost.ds-active{background:var(--ink,#12202c);border-color:var(--ink,#12202c);color:var(--well,#f8f9f9);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}.ds-btn-ghost:focus-visible{outline:2px solid var(--signal,#c2470e);outline-offset:2px}"
+      "name": "Toggled Button",
+      "kind": "chip",
+      "refersTo": "button-active",
+      "description": "Selected scenario or member: ink fill, paper text.",
+      "html": "<button class=\"ds-btn ds-btn-on\">Alice’s Secret</button>",
+      "css": ".ds-btn { display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:4px 12px; border:1px solid var(--rule-ink,#8f8a7c); border-radius:2px; background:var(--paper,#fcfbf7); color:var(--ink,#1b2230); font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:14px; cursor:pointer; transition: background-color 150ms ease, border-color 150ms ease, transform 120ms cubic-bezier(0.23,1,0.32,1); } .ds-btn:hover { background:var(--paper-2,#f5f3ec); border-color:var(--ink-2,#444c5c); } .ds-btn:active { transform:scale(0.97); } .ds-btn:focus-visible { outline:2px solid var(--accent,#b0334c); outline-offset:2px; } .ds-btn-on, .ds-btn-on:hover { background:var(--ink,#1b2230); border-color:var(--ink,#1b2230); color:var(--paper,#fcfbf7); }"
     },
     {
-      "name": "Section Key Bank",
-      "kind": "nav",
-      "refersTo": "section-key",
-      "description": "Rack navigation: hardware keys in a recessed well; the current route latches and lights.",
-      "html": "<nav class=\"ds-keys\"><button class=\"ds-key ds-latched\"><span class=\"ds-n\">§ I</span><span class=\"ds-l\">Workbench</span></button><button class=\"ds-key\"><span class=\"ds-n\">§ II</span><span class=\"ds-l\">Runs</span></button><button class=\"ds-key\"><span class=\"ds-n\">§ V</span><span class=\"ds-l\">Guide</span></button></nav>",
-      "css": ".ds-keys{display:inline-flex;gap:6px;padding:5px;border-radius:6px;background:var(--fascia-2,#c4c9cd);box-shadow:inset 0 1px 2px rgba(0,0,0,.14)}.ds-key{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:92px;padding:6px 12px 7px;border:1px solid var(--key-edge,#8d969d);border-radius:4px;background:var(--key,#f2f4f5);color:var(--ink-2,#3a4854);cursor:pointer;box-shadow:0 1px 2px rgba(18,32,44,.16),0 3px 8px -4px rgba(18,32,44,.3);transition:transform 120ms cubic-bezier(.23,1,.32,1),box-shadow 120ms cubic-bezier(.23,1,.32,1),color 150ms ease}.ds-key::after{content:'';position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--lamp-off,#aab1b6)}.ds-n{font:600 11px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;color:var(--ink-3,#59656f)}.ds-l{font:600 14.5px Barlow,Arial,sans-serif}.ds-key:hover{color:var(--ink,#12202c)}.ds-key:active{transform:translateY(1px) scale(.98)}.ds-key.ds-latched{transform:translateY(1px);color:var(--ink,#12202c);border-color:var(--ink-2,#3a4854);background:color-mix(in srgb,var(--key,#f2f4f5) 82%,var(--fascia-2,#c4c9cd));box-shadow:inset 0 1px 3px rgba(0,0,0,.18)}.ds-key.ds-latched::after{background:var(--hi,#1d7446);box-shadow:0 0 6px color-mix(in srgb,var(--hi,#1d7446) 70%,transparent)}.ds-key:focus-visible{outline:2px solid var(--signal,#c2470e);outline-offset:2px}"
-    },
-    {
-      "name": "Input",
+      "name": "Formula Input",
       "kind": "input",
       "refersTo": "input",
-      "description": "Mono data entry (names, formulas); signal border and glow on focus.",
-      "html": "<input class=\"ds-input\" value=\"S0(p, K, N)\">",
-      "css": ".ds-input{min-height:32px;padding:5px 8px;border:1px solid var(--bezel,#9ea6ac);border-radius:4px;background:var(--well,#f8f9f9);color:var(--ink,#12202c);font:13px 'Red Hat Mono',ui-monospace,monospace;caret-color:var(--signal,#c2470e);transition:border-color 150ms ease,box-shadow 150ms ease}.ds-input:focus{outline:none;border-color:var(--signal,#c2470e);box-shadow:0 0 0 3px color-mix(in srgb,var(--signal,#c2470e) 22%,transparent)}"
+      "description": "Mono field with rose caret and focus halo.",
+      "html": "<input class=\"ds-input\" value=\"B(alice, p) -> R(alice, p)\">",
+      "css": ".ds-input { min-height:32px; padding:5px 8px; border:1px solid var(--rule-ink,#8f8a7c); border-radius:2px; background:var(--paper,#fcfbf7); color:var(--ink,#1b2230); font-family:'Source Code Pro',ui-monospace,monospace; font-size:13px; caret-color:var(--accent,#b0334c); transition:border-color 150ms ease, box-shadow 150ms ease; width:280px; } .ds-input:focus { outline:none; border-color:var(--accent,#b0334c); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent,#b0334c) 18%, transparent); }"
     },
     {
-      "name": "Module",
+      "name": "Index Tabs",
+      "kind": "nav",
+      "refersTo": "index-tab",
+      "description": "§ I–VI tabs hanging from the masthead ink rule; current tab joins the sheet.",
+      "html": "<nav class=\"ds-tabs\"><button class=\"ds-tab ds-tab-cur\"><span class=\"n\">§ I</span><span class=\"l\">Workbench</span></button><button class=\"ds-tab\"><span class=\"n\">§ II</span><span class=\"l\">Runs</span></button><button class=\"ds-tab\"><span class=\"n\">§ III</span><span class=\"l\">Paper</span></button></nav>",
+      "css": ".ds-tabs { display:flex; gap:2px; border-bottom:2px solid var(--ink,#1b2230); padding:0 12px; background:var(--paper,#fcfbf7); } .ds-tab { display:flex; align-items:baseline; gap:7px; padding:8px 14px 9px; margin-bottom:-2px; border:1px solid transparent; border-bottom:none; border-radius:6px 6px 0 0; background:transparent; color:var(--ink-2,#444c5c); cursor:pointer; transition:color 150ms ease, background-color 150ms ease, border-color 150ms ease; } .ds-tab .n { font-family:'EB Garamond',Georgia,serif; font-size:14px; font-weight:500; color:var(--accent,#b0334c); } .ds-tab .l { font-family:'EB Garamond',Georgia,serif; font-size:18px; font-weight:500; font-style:italic; } .ds-tab:hover { color:var(--ink,#1b2230); border-color:var(--rule-2,#c9c4b4); } .ds-tab-cur { color:var(--ink,#1b2230); background:var(--paper,#fcfbf7); border-color:var(--ink,#1b2230); box-shadow:0 2px 0 var(--paper,#fcfbf7); } .ds-tab-cur .l { font-style:normal; font-weight:600; } .ds-tab:focus-visible { outline:2px solid var(--accent,#b0334c); outline-offset:2px; }"
+    },
+    {
+      "name": "Sheet with ruled head",
       "kind": "card",
-      "refersTo": "panel",
-      "description": "A display well on the fascia with a silk-screen legend head.",
-      "html": "<section class=\"ds-panel\"><div class=\"ds-head\"><span>Verdict</span><span class=\"ds-tag\">S₀–S₅ · §2.2.3</span></div><div class=\"ds-body\">Module body in a white display well.</div></section>",
-      "css": ".ds-panel{background:var(--well,#f8f9f9);border:1px solid var(--bezel,#9ea6ac);border-radius:6px;overflow:hidden;box-shadow:0 1px 1px rgba(18,32,44,.10),0 6px 18px -10px rgba(18,32,44,.35);max-width:360px}.ds-head{display:flex;justify-content:space-between;gap:12px;padding:7px 12px;background:var(--fascia-2,#c4c9cd);border-bottom:1px solid var(--bezel,#9ea6ac);font:600 13px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--ink,#12202c)}.ds-tag{font:12.5px 'Red Hat Mono',monospace;letter-spacing:0;text-transform:none;color:var(--ink-2,#3a4854)}.ds-body{padding:14px;font:16px/1.5 Barlow,Arial,sans-serif;color:var(--ink,#12202c)}"
+      "refersTo": "sheet",
+      "description": "Paper sheet, small-caps head over a hand-ruled line, plain mono data right.",
+      "html": "<section class=\"ds-sheet\"><header class=\"ds-sheet-head\"><span>Secret inspector</span><span class=\"d\">6/6 hold · §2.2.3</span></header><div class=\"ds-sheet-body\">Sheet content in Source Serif 4.</div></section>",
+      "css": ".ds-sheet { width:340px; background:var(--paper,#fcfbf7); border:1px solid var(--rule-2,#c9c4b4); border-radius:2px; box-shadow:0 1px 1px rgba(27,34,48,.06), 0 10px 24px -18px rgba(27,34,48,.45); color:var(--ink,#1b2230); } .ds-sheet-head { position:relative; display:flex; justify-content:space-between; gap:12px; padding:10px 14px 8px; font-family:'EB Garamond',Georgia,serif; font-weight:500; font-size:15.5px; letter-spacing:.06em; font-variant-caps:all-small-caps; } .ds-sheet-head::after { content:''; position:absolute; left:10px; right:10px; bottom:0; height:4px; background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='4' viewBox='0 0 240 4'%3E%3Cpath d='M0 2.2 C40 1.4 80 2.8 120 2 S200 1.3 240 2.3' fill='none' stroke='%231b2230' stroke-opacity='.55' stroke-width='1.1'/%3E%3C/svg%3E\") left center / 100% 4px no-repeat; } .ds-sheet-head .d { font-family:'Source Code Pro',monospace; font-size:12.5px; letter-spacing:0; font-variant-caps:normal; color:var(--ink-2,#444c5c); } .ds-sheet-body { padding:14px; font-family:'Source Serif 4',Georgia,serif; font-size:16px; }"
     },
     {
-      "name": "Annunciator Matrix",
+      "name": "Tally Boxes",
       "kind": "custom",
-      "refersTo": "annunciator-tile",
-      "description": "One whole tile per axiom/theorem: tinted pass, solid red fail, hatched disabled.",
-      "html": "<div class=\"ds-annun\"><span class=\"ds-t ds-pass\">B1</span><span class=\"ds-t ds-pass\">B2</span><span class=\"ds-t ds-fail\">T2</span><span class=\"ds-t\">I3</span><span class=\"ds-t ds-off\">K</span></div>",
-      "css": ".ds-annun{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px;max-width:280px}.ds-t{display:flex;align-items:center;justify-content:center;height:30px;border-radius:3px;border:1px solid var(--bezel,#9ea6ac);background:var(--well-2,#eef0f1);font:600 12px 'Red Hat Mono',monospace;color:var(--ink-3,#59656f);transition:background-color 200ms ease,color 200ms ease}.ds-pass{color:var(--hi,#1d7446);border-color:color-mix(in srgb,var(--hi,#1d7446) 55%,var(--bezel,#9ea6ac));background:color-mix(in srgb,var(--hi,#1d7446) 12%,var(--well,#f8f9f9))}.ds-fail{color:var(--well,#f8f9f9);border-color:var(--lo,#b0261e);background:var(--lo,#b0261e);box-shadow:0 0 10px -2px color-mix(in srgb,var(--lo,#b0261e) 60%,transparent)}.ds-off{background:repeating-linear-gradient(45deg,var(--well-2,#eef0f1) 0 4px,var(--well,#f8f9f9) 4px 8px)}"
+      "refersTo": "tally-box",
+      "description": "One box per schema: pass ruled off in green ink, fail struck through and hatched in red pencil, off ruled; word in sr-only text.",
+      "html": "<div class=\"ds-tally\"><span class=\"ds-t pass\">T1<span class=\"sr\">holds</span></span><span class=\"ds-t fail\">T2<span class=\"sr\">fails</span></span><span class=\"ds-t pass\">T3<span class=\"sr\">holds</span></span><span class=\"ds-t fail\">T4<span class=\"sr\">fails</span></span><span class=\"ds-t off\">T5<span class=\"sr\">off</span></span></div>",
+      "css": ".ds-tally { display:grid; grid-template-columns:repeat(5, 46px); gap:4px; } .ds-t { display:flex; align-items:center; justify-content:center; height:30px; border:1px solid var(--rule-2,#c9c4b4); border-radius:1px; background:var(--paper,#fcfbf7); font-family:'Source Code Pro',monospace; font-weight:500; font-size:12px; color:var(--ink-3,#646b78); } .ds-t.pass { color:var(--hi,#23663f); border-color:color-mix(in srgb, var(--hi,#23663f) 60%, var(--rule-2,#c9c4b4)); box-shadow:inset 0 -2px 0 color-mix(in srgb, var(--hi,#23663f) 55%, transparent); } .ds-t.fail { color:var(--lo,#b02a20); border:1.5px solid var(--lo,#b02a20); background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--lo,#b02a20) 22%, transparent) 0 2px, transparent 2px 5px), var(--paper,#fcfbf7); font-weight:700; text-decoration:line-through; text-decoration-thickness:1.5px; } .ds-t.off { background:repeating-linear-gradient(90deg, var(--rule,#e2ded2) 0 1px, transparent 1px 4px), var(--paper,#fcfbf7); } .ds-t .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }"
     },
     {
-      "name": "Readout and Lamp",
+      "name": "Verdict Pips",
+      "kind": "chip",
+      "refersTo": "tally-box-pass",
+      "description": "Icon plus word; fail sits on hatching.",
+      "html": "<span class=\"ds-pip pass\"><svg viewBox=\"0 0 16 16\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 8.5l3 3 7-7\"/></svg> pass</span> <span class=\"ds-pip fail\"><svg viewBox=\"0 0 16 16\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg> fail</span>",
+      "css": ".ds-pip { display:inline-flex; align-items:center; gap:4px; padding:1px 6px; border:1px solid currentColor; border-radius:2px; font-family:'EB Garamond',Georgia,serif; font-size:14px; font-weight:500; letter-spacing:.05em; font-variant-caps:all-small-caps; } .ds-pip.pass { color:var(--hi,#23663f); } .ds-pip.fail { color:var(--lo,#b02a20); background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--lo,#b02a20) 14%, transparent) 0 2px, transparent 2px 5px); }"
+    },
+    {
+      "name": "Plotted Lanes with Red-pencil Playhead",
       "kind": "custom",
-      "refersTo": "readout-value",
-      "description": "Fixed right-aligned mono window with a legend label; lamp plus a stated condition.",
-      "html": "<span style=\"display:flex;gap:12px;align-items:center\"><span class=\"ds-ro\"><span class=\"ds-rl\">|D|</span><span class=\"ds-rv\">14</span></span><span class=\"ds-lamp ds-on\"><span class=\"ds-dot\"></span>K-axiom on</span></span>",
-      "css": ".ds-ro{display:inline-flex;border:1px solid var(--bezel,#9ea6ac);border-radius:3px;overflow:hidden;font:12px 'Red Hat Mono',monospace;font-variant-numeric:tabular-nums}.ds-rl{padding:3px 6px;background:var(--fascia-2,#c4c9cd);color:var(--ink-2,#3a4854);font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.04em}.ds-rv{padding:3px 7px;background:var(--well,#f8f9f9);color:var(--ink,#12202c);min-width:3ch;text-align:right}.ds-lamp{display:inline-flex;align-items:center;gap:6px;font:600 12.5px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2,#3a4854)}.ds-dot{width:9px;height:9px;border-radius:50%;background:var(--lamp-off,#aab1b6);box-shadow:inset 0 -1px 1px rgba(0,0,0,.25)}.ds-on .ds-dot{background:var(--hi,#1d7446);box-shadow:0 0 6px color-mix(in srgb,var(--hi,#1d7446) 70%,transparent)}"
+      "refersTo": "sheet",
+      "description": "S₀–S₅ traces on the fine grid; high green = holds, low hatched red = fails; the rose playhead glides on a 240ms transform transition.",
+      "html": "<div class=\"ds-plot\"><div class=\"ds-lab\">S₀</div><div class=\"ds-lane\"><i class=\"hi\"></i><i class=\"hi\"></i><i class=\"lo e\"></i><i class=\"lo\"></i></div><div class=\"ds-lab\">S₁</div><div class=\"ds-lane\"><i class=\"hi\"></i><i class=\"lo e\"></i><i class=\"lo\"></i><i class=\"lo\"></i></div><div class=\"ds-cur\"></div></div>",
+      "css": ".ds-plot { position:relative; display:grid; grid-template-columns:40px 320px; column-gap:10px; } .ds-lab { height:34px; display:flex; align-items:center; justify-content:flex-end; font-family:'Source Code Pro',monospace; font-weight:500; font-size:13px; color:var(--ink,#1b2230); } .ds-lane { display:grid; grid-template-columns:repeat(4,1fr); height:34px; background-color: var(--paper, #fcfbf7); background-image: linear-gradient(to right, var(--grid-fine, rgba(64,128,191,.10)) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-fine, rgba(64,128,191,.10)) 1px, transparent 1px); background-size: 8px 8px; } .ds-lane i { position:relative; } .ds-lane i.hi::before { content:''; position:absolute; left:0; right:0; top:6px; bottom:6px; background:color-mix(in srgb, var(--hi,#23663f) 9%, transparent); border-top:2px solid var(--hi,#23663f); } .ds-lane i.lo::before { content:''; position:absolute; left:0; right:0; top:16px; bottom:6px; background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--lo,#b02a20) 45%, transparent) 0 1px, transparent 1px 5px); border-bottom:2px solid var(--lo,#b02a20); } .ds-lane i.e::after { content:''; position:absolute; left:-1px; top:6px; bottom:6px; width:1.5px; background:var(--ink-2,#444c5c); } .ds-cur { position:absolute; top:-2px; bottom:-2px; left:50px; width:80px; border-left:1.5px solid var(--accent,#b0334c); background:color-mix(in srgb, var(--accent,#b0334c) 7%, transparent); transition:transform 240ms cubic-bezier(0.77,0,0.175,1); pointer-events:none; } .ds-cur::before { content:''; position:absolute; top:-5px; left:-5px; width:8px; height:8px; transform:rotate(45deg); background:var(--accent,#b0334c); } .ds-plot:hover .ds-cur { transform:translateX(80px); } @media (prefers-reduced-motion: reduce) { .ds-cur { transition:none; } }"
     },
     {
-      "name": "Capture Lanes",
+      "name": "B / I / R Switch Cell",
       "kind": "custom",
-      "refersTo": "capture",
-      "description": "Signature: S-lanes as high/solid vs low/hatched levels on one time axis, with a signal cursor that glides by transition.",
-      "html": "<div class=\"ds-cap\"><div class=\"ds-lane\"><i class=\"ds-hi\"></i><i class=\"ds-hi\"></i><i class=\"ds-lo ds-edge\"></i><i class=\"ds-lo\"></i></div><div class=\"ds-lane\"><i class=\"ds-hi\"></i><i class=\"ds-hi\"></i><i class=\"ds-hi\"></i><i class=\"ds-lo ds-edge\"></i></div><div class=\"ds-cur\"></div></div>",
-      "css": ".ds-cap{position:relative;width:320px}.ds-lane{display:grid;grid-template-columns:repeat(4,1fr);height:34px}.ds-lane i{position:relative}.ds-lane i::before{content:'';position:absolute;left:0;right:0}.ds-hi::before{top:6px;bottom:6px;background:color-mix(in srgb,var(--hi,#1d7446) 22%,transparent);border-top:2px solid var(--hi,#1d7446)}.ds-lo::before{top:16px;bottom:6px;background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--lo,#b0261e) 30%,transparent) 0 2px,transparent 2px 5px);border-bottom:2px solid var(--lo,#b0261e)}.ds-edge::after{content:'';position:absolute;left:-1px;top:6px;bottom:6px;width:2px;background:var(--ink-3,#59656f)}.ds-cur{position:absolute;top:-2px;bottom:-2px;left:0;width:25%;border-left:1px solid var(--signal,#c2470e);border-right:1px solid var(--signal,#c2470e);background:color-mix(in srgb,var(--signal,#c2470e) 9%,transparent);transform:translateX(200%);transition:transform 240ms cubic-bezier(.77,0,.175,1)}.ds-cap:hover .ds-cur{transform:translateX(100%)}"
-    },
-    {
-      "name": "NOTE Panel",
-      "kind": "card",
-      "refersTo": "note-panel",
-      "description": "Read-mode aside styled after an instrument manual NOTE.",
-      "html": "<div class=\"ds-note\"><p>T2, T4 and T7 fail on every model by design.</p></div>",
-      "css": ".ds-note{position:relative;max-width:76ch;margin-top:12px;padding:20px 18px 12px;border:1px solid var(--bezel,#9ea6ac);border-radius:5px;background:var(--well-2,#eef0f1);font:17px/1.62 Barlow,Arial,sans-serif;color:var(--ink,#12202c)}.ds-note::before{content:'Note';position:absolute;top:-10px;left:14px;padding:0 7px;border-radius:3px;background:var(--ink,#12202c);color:var(--well,#f8f9f9);font:700 12px/20px 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase}.ds-note p{margin:0}"
+      "refersTo": "switch-cell",
+      "description": "Ruled cell per agent × attitude; on fills with the channel ink inside a paper ring.",
+      "html": "<span class=\"ds-sw B on\" role=\"switch\" aria-checked=\"true\" tabindex=\"0\"></span> <span class=\"ds-sw I on\" role=\"switch\" aria-checked=\"true\" tabindex=\"0\"></span> <span class=\"ds-sw R\" role=\"switch\" aria-checked=\"false\" tabindex=\"0\"></span>",
+      "css": ".ds-sw { display:inline-block; width:26px; height:26px; border:1px solid var(--rule-ink,#8f8a7c); border-radius:2px; background:var(--paper,#fcfbf7); cursor:pointer; transition:background-color 120ms ease; } .ds-sw.on { box-shadow:inset 0 0 0 2px var(--paper,#fcfbf7); } .ds-sw.B.on { background:var(--edge-B,#2f5aa8); border-color:var(--edge-B,#2f5aa8); } .ds-sw.I.on { background:var(--edge-I,#2f7a3d); border-color:var(--edge-I,#2f7a3d); } .ds-sw.R.on { background:var(--edge-R,#7a45a8); border-color:var(--edge-R,#7a45a8); } .ds-sw:focus-visible { outline:2px solid var(--accent,#b0334c); outline-offset:2px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Bench Logic Analyzer",
-    "overview": "**Creative North Star: \"The Bench Logic Analyzer\"**\n\nA Log_A Sec model is a bank of boolean channels (B/I/R, HoldsAt, the axioms, the secrecy grades S₀ to S₅) sampled at index points ⟨h, t⟩. The interface is built as the instrument that reads such signals: a cool grey enclosure (fascia), white display wells set into it, condensed silk-screened caps legends, hardware keycaps, annunciator lamps, fixed readout windows, and waveform lanes on one registered time axis. The world comes from the material. It is not decoration. A truth value really is a level on a channel, so drawing it high/solid or low/hatched is the most literal reading there is. The world turns down two defaults: the cream-paper academic journal and the neon-on-black terminal.\n\nThe build has two modes. **Operate** (§ I Workbench, § II Runs) is dense, three-column on desktop, and built of modules, keys and lamps. **Read** (§ IV Reference, § V Guide, § VI Notes; `.page.reading`, 960px) is the instrument's operating manual: one well-sized paper block, a larger reading face (17px / 1.62, 70ch measure), numbered steps, plain tables, and NOTE panels like a printed manual. § III Paper is an Operate-style PDF well.",
+    "northStar": "The Working Pad",
+    "overview": "**Creative North Star: \"The Working Pad\"**\n\nThe simulator is a mathematician's engineering pad. Off-white sheets lie on a desk printed with a non-repro blue grid (fine every 8px, bold every 40px); iron-gall blue-black ink does the writing; one rose red pencil marks what the eye must find. Truth values are plotted on that grid as pencil traces, and verdicts are marked like a graded proof: a holding schema is ruled off in green ink, a failing one is crossed and hatched in red pencil, and the word always sits beside the mark. The owner pinned this \"academic grid paper\" world after rejecting an instrument-panel (\"logic analyzer\") pass, so the pad is the identity, not a theme.\n\nThe pad has two registers. **Operate** (§ I Workbench, § II Runs) is dense: three columns of sheets, small-caps labels, monospace data, plots registered to the timeline. **Read** (§ III Paper to § VI Notes) is a single bound page with a scholarly measure, § numerals and N.B. labels hanging in the left margin. Night is the same pad on blue-black paper with a pale grid and light ink, not a separate design.\n\nThe interface shows the engine's verdicts and never decorates them. It refuses the instrument panel (lamps, glows, hardware keys) and the generic dashboard card.",
     "keyCharacteristics": [
-      "Fascia, wells and ink carry 95% of every screen. Hue is functional: truth (hi/lo/warn), channel identity (B/I/R, S₀–S₅ resistor code), and one orange signal colour.",
-      "Truth is encoded as level + fill + word, and never by hue alone.",
-      "Condensed caps legends label controls, the way silk-screen labels a panel. Mono is only for data, identifiers and formulas.",
-      "Keys depress, latch and light up. State changes are physical (1px travel, an inset shade, a lamp), not decorative.",
-      "Light and dark are both full instruments. Dark is a powered-down enclosure with backlit wells, not an inverted page."
+      "Graph-paper ground: blue grid fixed to the desk, sheets of paper on top, grid repeated inside diagrams, the timeline and plots.",
+      "Ink, not paint: blue-black text ramp, hairline rules, near-square corners (1–2px).",
+      "One red pencil (rose) for section marks, the primary action, the playhead, margin labels and focus.",
+      "Garamond for the voice, Source Serif for prose, Source Code Pro strictly for formal and data text.",
+      "Hand-ruled, faintly wavering lines under headings and sheet heads.",
+      "Every verdict is a shape plus a word; hue confirms, never carries."
     ],
     "rules": [
       {
-        "name": "The Reserved Signal Rule",
-        "body": "Orange appears in only three places: primary actions (evaluate, play, run), the capture cursor, and interaction states (focus ring, caret, selection tint at 28%, input focus glow at 22%, slider/checkbox accent). Use ink or a channel colour for everything else. Two orange keys in one module is a bug.",
+        "name": "The Red Pencil Rule",
+        "body": "Rose appears only on section marks, the one primary action per sheet, the playhead / current point, margin labels and focus. If it marks anything else, it stops meaning \"look here\".",
         "section": "colors"
       },
       {
-        "name": "The Level-Not-Hue Rule",
-        "body": "Every truth value ships with a non-hue carrier: level (high vs low), fill (solid vs 45° hatch), a word (HOLDS / FAILS, sr-only \"holds/fails/off\"), or a check/cross glyph. Disabled is a hatch, never just grey.",
+        "name": "The Mark Before Hue Rule",
+        "body": "Pass and fail must differ in shape (rule-off vs strike-through, hatching, ✓ vs × icon) and carry the word (holds / fails, pass / fail) visibly or as `sr-only` text. Colour alone never distinguishes a verdict.",
         "section": "colors"
       },
       {
-        "name": "The Identity-Is-Not-Truth Rule",
-        "body": "Channel colours never mean pass/fail. The S₂ lead is red because of the resistor code, not because S₂ failed.",
+        "name": "The Non-Repro Blue Rule",
+        "body": "The grid is a faint blue (10% / 22%, night 7% / 15%) and never competes with ink. It sits under content; it never becomes a border or a fill.",
         "section": "colors"
       },
       {
-        "name": "The Three Voices Rule",
-        "body": "Legend caps name things, UI Barlow says things, and mono measures things. Mono never sets a sentence. Legend caps never set a paragraph or a button label.",
+        "name": "The Typewriter Rule",
+        "body": "Source Code Pro is only for formal notation, identifiers, data and form inputs. Prose, labels and buttons never go monospace.",
         "section": "typography"
       },
       {
-        "name": "The Fixed Window Rule",
-        "body": "Numbers that change sit in right-aligned, tabular-figure windows with a minimum width (`readout-value` 3ch, `turn-readout` 9ch), so they never reflow as they count.",
+        "name": "The Small Caps Rule",
+        "body": "Labels are Garamond small caps, never uppercase-tracked sans. Mono data inside a sheet head stays plain (no small caps, no tracking).",
         "section": "typography"
       },
       {
-        "name": "The Lit-Means-State Rule",
-        "body": "Glow is reserved for a lamp that is on. A surface never glows to look important.",
+        "name": "The Flat Inside Rule",
+        "body": "Only sheets lift. Buttons, tabs, tally boxes and switch cells have no drop shadow; state shows by ink, fill and rule weight.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do draw every boolean as level + fill + word: high/solid/HOLDS, low/hatched/FAILS, hatch for disabled. Pass a test with the screen in greyscale.",
-      "Do keep `--signal` to primary actions (evaluate, play, run), the capture cursor, and focus/caret/selection/slider accents.",
-      "Do label control groups with Barlow Condensed 600 caps (11.5–13px, 0.06–0.12em) and keep sentences in Barlow and values in Red Hat Mono with tabular figures.",
-      "Do put changing numbers in fixed right-aligned windows with a min-width so they never reflow.",
-      "Do register every lane in a capture to the same column grid and time axis.",
-      "Do use `--ease-out` (0.23, 1, 0.32, 1) for presses and arrivals and `--ease-in-out` (0.77, 0, 0.175, 1) for the cursor, keep durations to 120–240ms, and animate the cursor with a transition so scrubs retarget.",
-      "Do gate every hover rule behind `(hover: hover) and (pointer: fine)`, and keep a reduced-motion path that drops travel but keeps state.",
-      "Do pad edge chrome with `env(safe-area-inset-*)`, keep coarse-pointer inputs at 16px, and keep `touch-action: manipulation` on controls.",
-      "Do give every token a dark twin, and test both themes."
+      "**Do** put new surfaces on sheets over the desk grid, with a hand-ruled small-caps head.",
+      "**Do** draw any truth-over-time or diagram on the 8px fine grid inside the sheet.",
+      "**Do** pair every verdict with a mark and a word: rule-off for pass, strike-through plus hatching for fail, ✓ / × icons in pips and clauses.",
+      "**Do** keep rose to the Red Pencil Rule's list: § marks, one primary action, playhead / current point, margin labels, focus.",
+      "**Do** set formulas, ids, data and inputs in Source Code Pro with tabular lining figures, and everything else in the two serifs.",
+      "**Do** hang § numerals and N.B. in the margin on Read pages at ≥1100px and keep the measure at 66ch.",
+      "**Do** give coarse-pointer inputs 16px type and honour safe-area insets on every edge."
     ],
     "donts": [
-      "Don't add a second orange element to a module, or use `--signal` for headings, links, badges, decoration or status.",
-      "Don't let a channel colour (B/I/R, S₀–S₅ leads) stand for pass or fail.",
-      "Don't show truth by hue alone: no green/red text without a level, hatch, glyph or word.",
-      "Don't set sentences or button labels in legend caps, or prose in mono.",
-      "Don't fall back to the cream-paper journal or the neon-on-black terminal.",
-      "Don't make a surface glow unless it is a lit lamp or a failing annunciator.",
-      "Don't use keyframe animation for anything a user can retarget mid-flight (cursor, scrub, toggles).",
-      "Don't put a legend-caps line above a headline as an eyebrow. Legends label controls and modules, not titles."
+      "**Don't** bring back instrument-panel devices: glowing lamps, hardware keys with lit dots, coloured glows on fail.",
+      "**Don't** use hue alone (a green box vs a red box) to show pass / fail.",
+      "**Don't** use the channel inks (B blue, I green, R violet) for verdicts, or `hi` / `lo` for attitudes.",
+      "**Don't** round corners beyond 2px on sheets and controls, or add drop shadows to anything inside a sheet.",
+      "**Don't** set prose, labels or buttons in monospace, or labels in uppercase-tracked sans.",
+      "**Don't** let the grid read as a pattern: no grid lines darker than `grid-bold`, no grid used as a border."
     ]
   }
 }

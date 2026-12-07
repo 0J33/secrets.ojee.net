@@ -1,6 +1,6 @@
-// Annunciator matrix: one lamp per axiom or theorem, lit green when the
-// schema holds on every index point, red when it has a counterexample,
-// hatched when disabled. Tiles reflow in whole cells.
+// Tally boxes: one box per axiom, theorem or grade, ticked in green when the
+// schema holds on every index point, crossed and hatched in red pencil when
+// it has a counterexample, ruled when disabled. Boxes reflow in whole cells.
 
 import React from 'react';
 
@@ -11,7 +11,7 @@ export default function Annunciator({ items }) {
         <span key={id} role="listitem"
               className={'annun-tile ' + status}
               title={`${id}${name ? ' · ' + name : ''} — ${status === 'pass' ? 'holds' : status === 'fail' ? 'fails' : 'off'}`}>
-          {id}
+          <span className="annun-id">{id}</span>
           <span className="sr-only">{status === 'pass' ? ' holds' : status === 'fail' ? ' fails' : ' off'}</span>
         </span>
       ))}

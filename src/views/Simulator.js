@@ -1,7 +1,7 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '../components/Icon';
 import Graph from '../components/Graph';
-import Timeline, { COL as TL_COL, PAD_L as TL_GUTTER } from '../components/Timeline';
+import Timeline from '../components/Timeline';
 import SecrecyStrip from '../components/SecrecyStrip';
 import ModelEditor from '../components/ModelEditor';
 import SecretReadout from '../components/SecretReadout';
@@ -109,6 +109,21 @@ export default function Simulator({ model, setModel }) {
     setModel(m);
   };
 
+  // One time axis for the timeline and the plotted lanes, spread across the
+  // sheet: col = width per t-step, the gutter leaves 36px for lane labels.
+  const centreRef = useRef(null);
+  const [centreW, setCentreW] = useState(680);
+  useEffect(() => {
+    const el = centreRef.current;
+    if (!el || !window.ResizeObserver) return undefined;
+    const ro = new ResizeObserver(([e]) => setCentreW(e.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const nT = Math.max(1, safeModel.timepoints.length);
+  const tlCol = Math.max(56, Math.min(150, Math.floor((centreW - 30 - 52) / nT)));
+  const tlGutter = Math.round(tlCol / 2) + 36;
+
   const axPass = axiomReport.filter((r) => r.result.status === 'pass').length;
   const thPass = theoremReport.filter((r) => r.result.status === 'pass').length;
 
@@ -138,7 +153,8 @@ export default function Simulator({ model, setModel }) {
       </div>
 
       <div className="workbench">
-        {/* INPUT — model editor */}
+        {/* INPUT — model editor, with margin notes */}
+        <div className="col left-col" style={{ gap: 18 }}>
         <ModelEditor
           model={safeModel}
           setModel={setModel}
@@ -147,9 +163,20 @@ export default function Simulator({ model, setModel }) {
           focusProp={focusProp}
           setFocusProp={setFocusProp}
         />
+          <aside className="margin-note">
+            <p>
+              Cells edit the point ⟨h, t⟩ selected on the timeline. A branch shares every value
+              before its fork with the parent history; after it, the two can diverge.
+            </p>
+            <p>
+              T2, T4 and T7 fail on every model: keepers believe φ without ever having been told
+              it. See <a href="#/guide">§ V</a>, “Reading the reports”.
+            </p>
+          </aside>
+        </div>
 
         {/* DISPLAY — graph + timeline + formula evaluator */}
-        <div className="col" style={{ gap: 18 }}>
+        <div className="col centre-col" style={{ gap: 18 }} ref={centreRef}>
           <Graph
             model={safeModel}
             history={history}
@@ -164,6 +191,8 @@ export default function Simulator({ model, setModel }) {
             onSelect={(h, t) => { setHistory(h); setTime(t); }}
             onAddHistory={addHistory}
             onAddTimepoint={addTimepoint}
+            col={tlCol}
+            padL={tlGutter}
           />
 
           {phi && kGroup && nGroup && (
@@ -175,7 +204,7 @@ export default function Simulator({ model, setModel }) {
               nGroup={nGroup}
               history={history}
               title={`Secrecy over time · ${history}`}
-              register={{ col: TL_COL, gutter: TL_GUTTER }}
+              register={{ col: tlCol, gutter: tlGutter }}
               onSeek={(t) => setTime(t)}
             />
           )}
@@ -274,7 +303,7 @@ export default function Simulator({ model, setModel }) {
         <div className="right-rail col" style={{ gap: 18 }}>
           <div className="panel">
             <div className="panel-head">
-              <span>Annunciators</span>
+              <span>Tally</span>
               <span className="row" style={{ gap: 6 }}>
                 <span className="readout"><span className="readout-label">AX</span><span className="readout-value">{axPass}/{axiomReport.length}</span></span>
                 <span className="readout"><span className="readout-label">TH</span><span className="readout-value">{thPass}/{theoremReport.length}</span></span>
@@ -347,7 +376,7 @@ export default function Simulator({ model, setModel }) {
                       <td className="right">
                         {result.status === 'pass' && <span className="pip pass"><Icon name="check" size={12} /> pass</span>}
                         {result.status === 'fail' && (
-                          <span className="pip fail" title={JSON.stringify(result.counterexamples)}><Icon name="cross" size={12} /> × {result.counterexamples.length}</span>
+                          <span className="pip fail" title={JSON.stringify(result.counterexamples)}><Icon name="cross" size={12} /> fail ×{result.counterexamples.length}</span>
                         )}
                         {result.status === 'disabled' && <span className="pip disabled">off</span>}
                       </td>

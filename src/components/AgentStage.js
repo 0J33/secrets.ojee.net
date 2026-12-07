@@ -107,10 +107,12 @@ export default function AgentStage({ model, time }) {
             const cls = e.type === 'reveal' && leaked ? 'leak' : 'hint';
             const dx = to.x - from.x, dy = to.y - from.y, len = Math.hypot(dx, dy) || 1;
             const ux = dx / len, uy = dy / len, trim = NODE_R + 4;
+            // arriving from below, stop short of the role label under the node
+            const trimTo = trim + (uy < -0.25 ? 20 * Math.min(1, -uy * 1.6) : 0);
             return (
               <line key={`${ei}-${ti}`} className={`stage-edge ${cls}`}
                     x1={from.x + ux * trim} y1={from.y + uy * trim}
-                    x2={to.x - ux * trim} y2={to.y - uy * trim}
+                    x2={to.x - ux * trimTo} y2={to.y - uy * trimTo}
                     markerEnd="url(#leakhead)" />
             );
           });

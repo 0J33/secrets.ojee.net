@@ -12,7 +12,7 @@ export const COL = 56;     // pixels per time step
 const ROW = 38;     // pixels per history lane
 const NODE_R = 7;
 
-export default function Timeline({ model, history, time, onSelect, onAddHistory, onAddTimepoint }) {
+export default function Timeline({ model, history, time, onSelect, onAddHistory, onAddTimepoint, col = COL, padL = PAD_L }) {
   const histories = model.histories;
   const timepoints = model.timepoints;
   const laneOf = (hid) => histories.findIndex((h) => h.id === hid);
@@ -21,10 +21,10 @@ export default function Timeline({ model, history, time, onSelect, onAddHistory,
   // before that, the index points belong to their ancestor history.
   const hasNode = (h, t) => !h.parent || t >= h.parent.branchTime;
 
-  const xOf = (t) => PAD_L + timepoints.indexOf(t) * COL;
+  const xOf = (t) => padL + timepoints.indexOf(t) * col;
   const yOfLane = (i) => PAD_T + i * ROW;
 
-  const width  = PAD_L + Math.max(0, timepoints.length - 1) * COL + COL / 2 + PAD_R;
+  const width  = padL + Math.max(0, timepoints.length - 1) * col + col / 2 + PAD_R;
   const height = PAD_T + Math.max(0, histories.length - 1) * ROW + ROW + PAD_B;
 
   // Branch curves: smooth S-curve from parent lane to child lane at branchTime.
@@ -36,8 +36,8 @@ export default function Timeline({ model, history, time, onSelect, onAddHistory,
       const x2 = xOf(h.parent.branchTime);
       const y1 = yOfLane(pIdx);
       const y2 = yOfLane(idx);
-      const x1 = x2 - COL * 0.7;
-      const cx = x2 - COL * 0.25;
+      const x1 = x2 - col * 0.7;
+      const cx = x2 - col * 0.25;
       return { key: `b-${h.id}`, d: `M ${x1} ${y1} C ${cx} ${y1}, ${cx} ${y2}, ${x2} ${y2}` };
     })
     .filter(Boolean);
@@ -79,7 +79,7 @@ export default function Timeline({ model, history, time, onSelect, onAddHistory,
 
           {/* History labels */}
           {histories.map((h, i) => (
-            <text key={`hl-${h.id}`} x={PAD_L - 12} y={yOfLane(i) + 4}
+            <text key={`hl-${h.id}`} x={padL - 12} y={yOfLane(i) + 4}
                   textAnchor="end" className="vel-hist-label">
               {h.id}
             </text>

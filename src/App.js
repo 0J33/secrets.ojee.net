@@ -27,8 +27,8 @@ const readHash = () => {
   return VIEWS.some((v) => v.id === id) ? id : 'sim';
 };
 
-// The browser chrome takes its colour from the fascia, per theme.
-const CHROME = { light: '#d3d7da', dark: '#1b1f22' };
+// The browser chrome takes its colour from the masthead paper, per theme.
+const CHROME = { light: '#fcfbf7', dark: '#121a28' };
 
 const reducedMotion = () =>
   window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
