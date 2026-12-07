@@ -13,6 +13,18 @@ const H = 460;
 const NODE_R = 24;
 const HULL_PAD = 18;
 
+// Fit the viewBox to the drawing so it is not mostly empty margin; keep a
+// minimum width so a two-agent model is not blown up on a wide panel.
+function fitBox(pts, { pad = 0, top = 0, bottom = 0, minW = 520 } = {}) {
+  if (!pts.length) return `0 0 ${W} ${H}`;
+  let x0 = Math.min(...pts.map((p) => p.x)) - pad;
+  let x1 = Math.max(...pts.map((p) => p.x)) + pad;
+  const y0 = Math.min(...pts.map((p) => p.y)) - pad - top;
+  const y1 = Math.max(...pts.map((p) => p.y)) + pad + bottom;
+  if (x1 - x0 < minW) { const c = (x0 + x1) / 2; x0 = c - minW / 2; x1 = c + minW / 2; }
+  return `${x0} ${y0} ${x1 - x0} ${y1 - y0}`;
+}
+
 function hull(pts) {
   if (pts.length === 1) {
     const p = pts[0], r = NODE_R + HULL_PAD;
@@ -66,7 +78,7 @@ export default function AgentStage({ model, time }) {
         <span>Agents · Groups · Leakage</span>
         <span className="tag-mono">t={time} · φ={model.propositions[0]}</span>
       </div>
-      <svg className="graph-svg stage-svg" viewBox={`0 0 ${W} ${H}`}>
+      <svg className="graph-svg stage-svg" viewBox={fitBox(Object.values(positions), { pad: NODE_R + HULL_PAD + 20, top: 14, bottom: 12, minW: 480 })}>
         <defs>
           <marker id="leakhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
@@ -122,7 +134,7 @@ export default function AgentStage({ model, time }) {
         <span><span className="swatch dot keeper" />keeper</span>
         <span><span className="swatch dot nescient" />outsider</span>
         <span><span className="swatch dot knows" />knows φ</span>
-        <span><span className="swatch" style={{ background: 'var(--bad)' }} />leak</span>
+        <span><span className="swatch" style={{ background: 'var(--lo)' }} />leak</span>
         <span><span className="swatch" style={{ background: 'var(--warn)' }} />hint</span>
       </div>
     </div>

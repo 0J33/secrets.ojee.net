@@ -3,7 +3,7 @@
 // intention, and whether it leaked φ). Ties the emergent behaviour to the
 // formal state it produced. The current tick is highlighted.
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Icon from './Icon';
 
 const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
@@ -14,13 +14,27 @@ const ACTION_CLASS = {
 
 export default function Transcript({ model, time, onSeek }) {
   const rows = model.transcript || [];
+  const bodyRef = useRef(null);
+
+  // Keep the current turn in view inside the rail (never scrolls the page).
+  useEffect(() => {
+    const body = bodyRef.current;
+    const now = body?.querySelector('.ts-turn.now');
+    if (!body || !now) return;
+    const top = now.offsetTop - body.offsetTop;
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (top < body.scrollTop || top + now.offsetHeight > body.scrollTop + body.clientHeight) {
+      body.scrollTo({ top: Math.max(0, top - 12), behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }, [time, model]);
+
   return (
     <div className="panel">
       <div className="panel-head">
         <span>Transcript · extracted facts</span>
         <span className="tag-mono">{rows.length} turns</span>
       </div>
-      <div className="panel-body transcript-body">
+      <div className="panel-body transcript-body" ref={bodyRef}>
         {rows.length === 0 && <div className="tag-mono faint">run a simulation to populate the transcript.</div>}
         {rows.map((r, i) => (
           <div key={i}

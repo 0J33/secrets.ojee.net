@@ -23,9 +23,9 @@ export default function Paper() {
   return (
     <div className="page page-flex">
       <div className="section-bar">
-        <span className="sec-num">§ Paper</span>
+        <span className="sec-num">§ III</span>
         <h1>Algebraic Logic of Secrets</h1>
-        <span className="serif-it muted" style={{ marginLeft: 8 }}>
+        <span className="section-sub">
           Omar Gamal Eldin · German University in Cairo · 29 May 2025
         </span>
         <div className="spacer" />
@@ -37,19 +37,28 @@ export default function Paper() {
       <div className="chapter-bar">
         {CHAPTERS.map((c) => (
           <button key={c.id}
-                  className={'btn sm ' + (c.page === page ? 'active' : 'ghost')}
+                  type="button"
+                  aria-pressed={c.page === page}
+                  className={'btn sm ' + (c.page === page ? 'active' : '')}
                   onClick={() => setPage(c.page)}>
             {c.label}
           </button>
         ))}
       </div>
 
-      <iframe
-        key={page}
-        className="pdf-frame"
-        title="Algebraic Logic of Secrets (PDF)"
-        src={src}
-      />
+      <p className="pdf-mobile-note">
+        Phone browsers often will not show a PDF inline — use{' '}
+        <a href="/paper.pdf" target="_blank" rel="noreferrer">open PDF</a> to read it full screen.
+      </p>
+
+      <div className="pdf-well">
+        <iframe
+          key={page}
+          className="pdf-frame"
+          title="Algebraic Logic of Secrets (PDF)"
+          src={src}
+        />
+      </div>
     </div>
   );
 }

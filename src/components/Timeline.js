@@ -72,8 +72,7 @@ export default function Timeline({ model, history, time, onSelect, onAddHistory,
           {/* Time labels */}
           {timepoints.map((t) => (
             <text key={`tl-${t}`} x={xOf(t)} y={PAD_T - 12} textAnchor="middle"
-                  fontFamily="JetBrains Mono, monospace" fontSize="10"
-                  fill="var(--ink-faint)">
+                  className="vel-time-label">
               t={t}
             </text>
           ))}
@@ -81,10 +80,7 @@ export default function Timeline({ model, history, time, onSelect, onAddHistory,
           {/* History labels */}
           {histories.map((h, i) => (
             <text key={`hl-${h.id}`} x={PAD_L - 12} y={yOfLane(i) + 4}
-                  textAnchor="end"
-                  fontFamily="JetBrains Mono, monospace" fontSize="11"
-                  fontStyle="italic"
-                  fill="var(--ink-soft)">
+                  textAnchor="end" className="vel-hist-label">
               {h.id}
             </text>
           ))}
@@ -92,13 +88,13 @@ export default function Timeline({ model, history, time, onSelect, onAddHistory,
           {/* Lane segments */}
           {laneSegments.map((s) => (
             <line key={`ls-${s.hid}`} x1={s.x1} y1={s.y} x2={s.x2} y2={s.y}
-                  stroke="var(--rule)" strokeWidth="1.6" />
+                  className="vel-lane" />
           ))}
 
           {/* Branch curves */}
           {branchPaths.map((b) => (
             <path key={b.key} d={b.d} fill="none"
-                  stroke="var(--accent-soft)" strokeWidth="1.6" />
+                  className="vel-branch" />
           ))}
 
           {/* Nodes (clickable) */}
@@ -107,14 +103,16 @@ export default function Timeline({ model, history, time, onSelect, onAddHistory,
             return (
               <g key={`${n.hid}-${n.t}`} className="vel-node"
                  transform={`translate(${n.x}, ${n.y})`}
-                 onClick={() => onSelect(n.hid, n.t)}>
+                 role="button" tabIndex={0}
+                 aria-label={`go to ${n.hid}, t=${n.t}`}
+                 aria-pressed={active}
+                 onClick={() => onSelect(n.hid, n.t)}
+                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(n.hid, n.t); } }}>
                 <title>{`${n.hid} · t=${n.t}`}</title>
                 <circle r={NODE_R + 8} fill="transparent" />
                 <circle r={NODE_R} className={'vel-dot' + (active ? ' active' : '')} />
                 {active && (
-                  <circle r={NODE_R + 3} fill="none"
-                          stroke="var(--accent)" strokeWidth="1.4"
-                          strokeDasharray="2 2" />
+                  <circle r={NODE_R + 4} className="vel-ring" />
                 )}
               </g>
             );
@@ -122,9 +120,9 @@ export default function Timeline({ model, history, time, onSelect, onAddHistory,
         </svg>
       </div>
       <div className="vel-tree-controls">
-        <button className="btn sm ghost" onClick={onAddTimepoint}>+ time point</button>
-        <button className="btn sm ghost" onClick={onAddHistory}>+ branch history</button>
-        <span className="tag-mono faint" style={{ marginLeft: 'auto' }}>
+        <button type="button" className="btn sm" onClick={onAddTimepoint}>+ time point</button>
+        <button type="button" className="btn sm" onClick={onAddHistory}>+ branch history</button>
+        <span className="faint tiny" style={{ marginLeft: 'auto' }}>
           click a node to jump to ⟨h, t⟩
         </span>
       </div>

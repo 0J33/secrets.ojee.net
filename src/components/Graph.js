@@ -10,6 +10,18 @@ const NODE_R = 22;
 const HULL_PAD = 16;     // tight wrap around members
 const PROP_Y_FRAC = 0.78; // proposition box sits near the bottom
 
+// Fit the viewBox to the drawing so it is not mostly empty margin; keep a
+// minimum width so a two-agent model is not blown up on a wide panel.
+function fitBox(pts, { pad = 0, top = 0, bottom = 0, minW = 520 } = {}) {
+  if (!pts.length) return `0 0 ${W} ${H}`;
+  let x0 = Math.min(...pts.map((p) => p.x)) - pad;
+  let x1 = Math.max(...pts.map((p) => p.x)) + pad;
+  const y0 = Math.min(...pts.map((p) => p.y)) - pad - top;
+  const y1 = Math.max(...pts.map((p) => p.y)) + pad + bottom;
+  if (x1 - x0 < minW) { const c = (x0 + x1) / 2; x0 = c - minW / 2; x1 = c + minW / 2; }
+  return `${x0} ${y0} ${x1 - x0} ${y1 - y0}`;
+}
+
 export default function Graph({ model, history, time, proposition }) {
   const layout = useMemo(() => {
     const positions = {};
@@ -130,7 +142,7 @@ export default function Graph({ model, history, time, proposition }) {
         <span>Agents · Groups · Attitudes</span>
         <span className="tag-mono">h={history} · t={time}{proposition ? ` · ϕ=${proposition}` : ''}</span>
       </div>
-      <svg className="graph-svg" viewBox={`0 0 ${W} ${H}`}>
+      <svg className="graph-svg" viewBox={fitBox([...Object.values(layout.positions), ...(propPos ? [propPos] : [])], { pad: NODE_R + HULL_PAD + 24, top: 16 * Math.max(0, model.groups.length - 1) + 10 })}>
         {/* Hulls behind everything */}
         {hulls.map((hl) => (
           <g key={hl.name}>
@@ -139,9 +151,7 @@ export default function Graph({ model, history, time, proposition }) {
                     className="graph-group" />
             )}
             {hl.kind === 'path' && <path d={hl.d} className="graph-group" />}
-            <text x={hl.labelX} y={hl.labelY} textAnchor="middle"
-                  fontFamily="EB Garamond, serif" fontStyle="italic"
-                  fontWeight="600" fontSize="14" fill="var(--accent)">
+            <text x={hl.labelX} y={hl.labelY} textAnchor="middle" className="graph-group-label">
               {hl.name}
             </text>
           </g>
@@ -168,11 +178,7 @@ export default function Graph({ model, history, time, proposition }) {
           return (
             <g key={idx}>
               <line x1={sx} y1={sy} x2={ex} y2={ey} className={`graph-edge ${e.kind}`} />
-              <text x={lx} y={ly + 2} textAnchor="middle"
-                    fontFamily="JetBrains Mono, monospace" fontSize="9"
-                    fill="var(--ink-soft)"
-                    stroke="var(--paper)" strokeWidth="3"
-                    style={{ paintOrder: 'stroke fill' }}>
+              <text x={lx} y={ly + 3} textAnchor="middle" className={`graph-edge-label ${e.kind}`}>
                 {e.kind}
               </text>
             </g>
@@ -196,10 +202,8 @@ export default function Graph({ model, history, time, proposition }) {
           const w = Math.max(70, label.length * 7.6 + 20);
           return (
             <g transform={`translate(${propPos.x}, ${propPos.y})`}>
-              <rect x={-w / 2} y="-16" width={w} height="32" fill="var(--paper)"
-                    stroke="var(--ink)" strokeWidth="1.5" />
-              <text textAnchor="middle" dy="5" fontFamily="JetBrains Mono, monospace"
-                    fontSize="13" fill="var(--ink)">
+              <rect x={-w / 2} y="-17" width={w} height="34" rx="4" className="graph-prop" />
+              <text textAnchor="middle" dy="5" className="graph-prop-label">
                 {label}
               </text>
             </g>
@@ -210,7 +214,7 @@ export default function Graph({ model, history, time, proposition }) {
         <span><span className="swatch" style={{ background: 'var(--edge-B)' }}/>B (belief)</span>
         <span><span className="swatch" style={{ background: 'var(--edge-I)' }}/>I (intention)</span>
         <span><span className="swatch" style={{ background: 'var(--edge-R)' }}/>R (revelation)</span>
-        <span><span className="swatch" style={{ background: 'var(--accent-soft)' }}/>group (hull)</span>
+        <span><span className="swatch" style={{ background: 'var(--ink-2)' }}/>group (hull)</span>
       </div>
     </div>
   );

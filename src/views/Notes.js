@@ -32,17 +32,17 @@ export default function Notes() {
   };
 
   return (
-    <div className="page" style={{ maxWidth: 880 }}>
+    <div className="page reading">
       <div className="section-bar">
-        <span className="sec-num">§ Notes</span>
+        <span className="sec-num">§ VI</span>
         <h1>Marginalia</h1>
-        <span className="serif-it muted" style={{ marginLeft: 8 }}>
+        <span className="section-sub">
           your scratch pad — saved to this browser
         </span>
         <div className="spacer" />
-        <span className={'tag-mono ' + (saved ? 'faint' : '')}>{saved ? 'saved' : 'editing…'}</span>
-        <button className="btn sm ghost" onClick={download}>download .txt</button>
-        <button className="btn sm ghost" onClick={clear}>clear</button>
+        <span className={'lamp' + (saved ? ' on' : '')} aria-live="polite"><span className="lamp-dot" aria-hidden="true" />{saved ? 'saved' : 'editing…'}</span>
+        <button type="button" className="btn sm" onClick={download}>download .txt</button>
+        <button type="button" className="btn sm ghost" onClick={clear}>clear</button>
       </div>
 
       <div className="paper-block">
@@ -50,6 +50,7 @@ export default function Notes() {
           className="notes-textarea"
           value={text}
           onChange={(e) => { setText(e.target.value); setSaved(false); }}
+          aria-label="Notes"
           placeholder="Write your annotations here. — Anything you'd jot in a paper margin: open questions, counterexamples to try, candidate axioms, references to chase."
         />
 

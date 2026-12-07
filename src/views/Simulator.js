@@ -2,7 +2,10 @@ import React, { useMemo, useState } from 'react';
 import Icon from '../components/Icon';
 import Graph from '../components/Graph';
 import Timeline from '../components/Timeline';
+import SecrecyStrip from '../components/SecrecyStrip';
 import ModelEditor from '../components/ModelEditor';
+import SecretReadout from '../components/SecretReadout';
+import Annunciator from '../components/Annunciator';
 import { Tex } from '../components/Math';
 import { checkAllAxioms } from '../engine/axioms';
 import { checkAllTheorems } from '../engine/theorems';
@@ -11,6 +14,9 @@ import { parseFormula, formatFormula } from '../engine/parser';
 import { Env, evalTerm, evalAtAll } from '../engine/evaluator';
 import { ensureAssignments } from '../engine/model';
 import { SCENARIOS } from '../data/scenarios';
+
+// Each scenario's model name, built once, so the bar can latch the loaded one.
+const SCENARIO_NAME = Object.fromEntries(SCENARIOS.map((s) => [s.id, s.build().name]));
 
 export default function Simulator({ model, setModel }) {
   const [history, setHistory] = useState(model.histories[0]?.id || 'h0');
@@ -103,21 +109,27 @@ export default function Simulator({ model, setModel }) {
     setModel(m);
   };
 
+  const axPass = axiomReport.filter((r) => r.result.status === 'pass').length;
+  const thPass = theoremReport.filter((r) => r.result.status === 'pass').length;
+
   return (
     <div className="page">
-      {/* Scenario picker / global controls */}
       <div className="section-bar">
-        <span className="sec-num">§ 0</span>
-        <h1 style={{ marginRight: 24 }}>Workbench</h1>
-        <span className="tag-mono faint">scenario:</span>
-        {SCENARIOS.map((s) => (
-          <button key={s.id} className="btn sm ghost" onClick={() => loadScenario(s.id)}>
-            {s.name}
-          </button>
-        ))}
+        <span className="sec-num">§ I</span>
+        <h1>Workbench</h1>
+        <div className="fgroup" role="group" aria-label="Load a scenario">
+          <span className="fgroup-legend">Scenario</span>
+          {SCENARIOS.map((s) => (
+            <button key={s.id} type="button"
+                    className={'btn sm ' + (safeModel.name === SCENARIO_NAME[s.id] ? 'active' : '')}
+                    onClick={() => loadScenario(s.id)}>
+              {s.name}
+            </button>
+          ))}
+        </div>
         <div className="spacer" />
         <a className="btn ghost sm" href="#/guide">
-          <Icon name="book" size={13} /> how do I use this?
+          <Icon name="book" size={14} /> how do I use this?
         </a>
         <label className="toggle">
           <input type="checkbox" checked={safeModel.enableK} onChange={toggleK} />
@@ -126,7 +138,7 @@ export default function Simulator({ model, setModel }) {
       </div>
 
       <div className="workbench">
-        {/* LEFT — model editor */}
+        {/* INPUT — model editor */}
         <ModelEditor
           model={safeModel}
           setModel={setModel}
@@ -136,8 +148,8 @@ export default function Simulator({ model, setModel }) {
           setFocusProp={setFocusProp}
         />
 
-        {/* CENTER — graph + timeline + formula eval */}
-        <div className="col" style={{ gap: 16 }}>
+        {/* DISPLAY — graph + timeline + formula evaluator */}
+        <div className="col" style={{ gap: 18 }}>
           <Graph
             model={safeModel}
             history={history}
@@ -154,27 +166,44 @@ export default function Simulator({ model, setModel }) {
             onAddTimepoint={addTimepoint}
           />
 
-          {/* Formula evaluator */}
+          {phi && kGroup && nGroup && (
+            <SecrecyStrip
+              model={safeModel}
+              time={time}
+              phi={phi}
+              kGroup={kGroup}
+              nGroup={nGroup}
+              history={history}
+              title={`Secrecy over time · ${history}`}
+              onSeek={(t) => setTime(t)}
+            />
+          )}
+
           <div className="panel">
             <div className="panel-head">
               <span>Formula evaluator</span>
-              <span className="tag-mono faint">enter a Log<sub>A</sub>Sec term</span>
+              <span className="hint">enter a Log<sub>A</sub>Sec term</span>
             </div>
             <div className="panel-body col">
-              <div className="row">
+              <form className="row" onSubmit={(e) => { e.preventDefault(); evalFormula(); }}>
                 <input
-                  style={{ flex: 1, fontSize: 13 }}
+                  style={{ flex: 1, minWidth: 200 }}
                   value={formulaSrc}
                   onChange={(e) => setFormulaSrc(e.target.value)}
                   placeholder="e.g. B(alice, p) -> R(alice, p)"
+                  aria-label="Formula"
+                  spellCheck={false}
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  enterKeyHint="go"
                 />
-                <button className="btn" onClick={evalFormula}>evaluate</button>
-              </div>
-              <div className="tag-mono faint">
-                operators: ¬ ~ ! · ∧ /\ & · ∨ \/ | · → -&gt; · ↔ &lt;-&gt; · □ box · ◇ diamond · ⧆ pastbox · ∀ forall x:S. · ∃ exists x:S. · ⊔ ⊓
+                <button type="submit" className="btn primary">evaluate</button>
+              </form>
+              <div className="operators">
+                operators: ¬ ~ ! · ∧ /\ &amp; · ∨ \/ | · → -&gt; · ↔ &lt;-&gt; · □ box · ◇ diamond · ⧆ pastbox · ∀ forall x:S. · ∃ exists x:S. · ⊔ ⊓
               </div>
               {formulaResult && formulaResult.error && (
-                <div className="formula-box" style={{ color: 'var(--bad)' }}>
+                <div className="formula-box error">
                   parse error: {formulaResult.error}
                 </div>
               )}
@@ -186,7 +215,7 @@ export default function Simulator({ model, setModel }) {
                   </div>
                   <div className="formula-box">
                     <div className="label">value @ h={history}, t={time}</div>
-                    <div style={{ fontSize: 16 }}>{formulaResult.value ? '⊤  true' : '⊥  false'}</div>
+                    <div className={'verdict-value ' + (formulaResult.value ? 't' : 'f')}>{formulaResult.value ? '⊤  true' : '⊥  false'}</div>
                   </div>
                   <div className="formula-box">
                     <div className="label">value at every index point</div>
@@ -209,82 +238,102 @@ export default function Simulator({ model, setModel }) {
               )}
             </div>
           </div>
+
+          <div className="panel">
+            <div className="panel-head">
+              <span>Theorem report</span>
+              <span className="tag-mono">{thPass}/{theoremReport.length}</span>
+            </div>
+            <div className="panel-body">
+              <table>
+                <thead>
+                  <tr><th>id</th><th>statement</th><th className="right">status</th></tr>
+                </thead>
+                <tbody>
+                  {theoremReport.map(({ theorem, result }) => (
+                    <tr key={theorem.id}>
+                      <td className="tag-mono">{theorem.id}</td>
+                      <td><Tex src={theorem.latex} /></td>
+                      <td className="right">
+                        <span className="row" style={{ gap: 4, justifyContent: 'flex-end' }}>
+                          {result.status === 'pass' && <span className="pip pass"><Icon name="check" size={12} /> pass</span>}
+                          {result.status === 'fail' && <span className="pip fail"><Icon name="cross" size={12} /> fail</span>}
+                          {result.proofBroken && <span className="pip warn" title="Proof depends on B1 (K), which is disabled"><Icon name="warn" size={12} /> proof</span>}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
-        {/* RIGHT — secret inspector + axiom/theorem report */}
-        <div className="right-rail col" style={{ gap: 16 }}>
-          {/* Secret inspector */}
+        {/* VERDICT — secret inspector + axiom/theorem report */}
+        <div className="right-rail col" style={{ gap: 18 }}>
+          <div className="panel">
+            <div className="panel-head">
+              <span>Annunciators</span>
+              <span className="row" style={{ gap: 6 }}>
+                <span className="readout"><span className="readout-label">AX</span><span className="readout-value">{axPass}/{axiomReport.length}</span></span>
+                <span className="readout"><span className="readout-label">TH</span><span className="readout-value">{thPass}/{theoremReport.length}</span></span>
+                {secretEval && !secretEval.error && (
+                  <span className="readout"><span className="readout-label">S</span><span className="readout-value">{secretEval.types.filter((x) => x.holds).length}/6</span></span>
+                )}
+              </span>
+            </div>
+            <div className="annun-label">Axioms B1–G3</div>
+            <Annunciator items={axiomReport.map(({ axiom, result }) => ({ id: axiom.id, name: axiom.name, status: result.status }))} />
+            <div className="annun-label">Theorems T1–T7</div>
+            <Annunciator items={theoremReport.map(({ theorem, result }) => ({ id: theorem.id, status: result.status }))} />
+            {secretEval && !secretEval.error && (
+              <>
+                <div className="annun-label">Secrecy S₀–S₅ @ {history}, t={time}</div>
+                <Annunciator items={secretEval.types.map((x) => ({ id: x.id, name: x.summary, status: x.holds ? 'pass' : 'fail' }))} />
+              </>
+            )}
+            <div style={{ height: 10 }} />
+          </div>
+
           <div className="panel">
             <div className="panel-head">
               <span>Secret inspector</span>
-              <span className="tag-mono">§2.2.3</span>
+              <span className="tag-mono">
+                {secretEval && !secretEval.error ? `${secretEval.types.filter((x) => x.holds).length}/6 hold · ` : ''}§2.2.3
+              </span>
             </div>
             <div className="panel-body col">
-              <div className="row">
-                <span className="tag-mono">ϕ</span>
+              <label className="field">
+                <span>ϕ secret</span>
                 <select value={phi} onChange={(e) => setPhi(e.target.value)}>
                   {safeModel.propositions.map((p) => <option key={p} value={p}>{p}</option>)}
                 </select>
-              </div>
-              <div className="row">
-                <span className="tag-mono">K (keepers)</span>
+              </label>
+              <label className="field">
+                <span>K keepers</span>
                 <select value={kGroup} onChange={(e) => setKGroup(e.target.value)}>
                   {safeModel.groups.map((g) => <option key={g.name} value={g.name}>{g.name}</option>)}
                 </select>
-              </div>
-              <div className="row">
-                <span className="tag-mono">N (nescients)</span>
+              </label>
+              <label className="field">
+                <span>N nescients</span>
                 <select value={nGroup} onChange={(e) => setNGroup(e.target.value)}>
                   {safeModel.groups.map((g) => <option key={g.name} value={g.name}>{g.name}</option>)}
                 </select>
-              </div>
-              {secretEval && !secretEval.error && (
-                <div>
-                  {secretEval.types.map((t) => (
-                    <div key={t.id} className={'secret-card ' + (t.holds ? 'holds' : 'fails')}>
-                      <div className="secret-card-head">
-                        <span>
-                          <span className="secret-card-id">{t.id}</span>
-                          <span className="serif-it muted" style={{ marginLeft: 8 }}>{t.summary}</span>
-                        </span>
-                        <span className={'pip ' + (t.holds ? 'pass' : 'fail')}>{t.holds ? 'HOLDS' : 'FAILS'}</span>
-                      </div>
-                      {t.clauses && t.clauses.length > 0 && (
-                        <div style={{ marginTop: 4 }}>
-                          {t.clauses.map((c, i) => (
-                            c.parts
-                              ? c.parts.map((p, j) => (
-                                  <div key={`${i}-${j}`} className="clause">
-                                    <span className={'mark ' + (p.value ? 'ok' : 'no')}><Icon name={p.value ? 'check' : 'cross'} size={12} /></span>
-                                    <span>{p.label} (k={c.keeper})</span>
-                                  </div>
-                                ))
-                              : (
-                                <div key={i} className="clause">
-                                  <span className={'mark ' + (c.value ? 'ok' : 'no')}><Icon name={c.value ? 'check' : 'cross'} size={12} /></span>
-                                  <span>{c.label}</span>
-                                </div>
-                              )
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
+              </label>
+              {secretEval && !secretEval.error && <SecretReadout types={secretEval.types} clauses />}
               {secretEval && secretEval.error && (
-                <div className="formula-box" style={{ color: 'var(--bad)' }}>{secretEval.error}</div>
+                <div className="formula-box error">{secretEval.error}</div>
               )}
             </div>
           </div>
 
-          {/* Axiom report */}
           <div className="panel">
             <div className="panel-head">
               <span>Axiom report</span>
-              <span className="tag-mono">{axiomReport.filter((r) => r.result.status === 'pass').length}/{axiomReport.length} pass</span>
+              <span className="tag-mono">{axPass}/{axiomReport.length} pass</span>
             </div>
-            <div className="panel-body" style={{ maxHeight: 340, overflowY: 'auto' }}>
+            <div className="panel-body">
               <table>
                 <thead>
                   <tr><th>id</th><th>schema</th><th className="right">status</th></tr>
@@ -292,10 +341,10 @@ export default function Simulator({ model, setModel }) {
                 <tbody>
                   {axiomReport.map(({ axiom, result }) => (
                     <tr key={axiom.id}>
-                      <td>{axiom.id}</td>
+                      <td className="tag-mono">{axiom.id}</td>
                       <td><Tex src={axiom.latex} /></td>
                       <td className="right">
-                        {result.status === 'pass' && <span className="pip pass"><Icon name="check" size={12} /></span>}
+                        {result.status === 'pass' && <span className="pip pass"><Icon name="check" size={12} /> pass</span>}
                         {result.status === 'fail' && (
                           <span className="pip fail" title={JSON.stringify(result.counterexamples)}><Icon name="cross" size={12} /> × {result.counterexamples.length}</span>
                         )}
@@ -308,33 +357,6 @@ export default function Simulator({ model, setModel }) {
             </div>
           </div>
 
-          {/* Theorem report */}
-          <div className="panel">
-            <div className="panel-head">
-              <span>Theorem report</span>
-              <span className="tag-mono">{theoremReport.filter((r) => r.result.status === 'pass').length}/{theoremReport.length}</span>
-            </div>
-            <div className="panel-body" style={{ maxHeight: 340, overflowY: 'auto' }}>
-              <table>
-                <thead>
-                  <tr><th>id</th><th>statement</th><th className="right">status</th></tr>
-                </thead>
-                <tbody>
-                  {theoremReport.map(({ theorem, result }) => (
-                    <tr key={theorem.id}>
-                      <td>{theorem.id}</td>
-                      <td><Tex src={theorem.latex} /></td>
-                      <td className="right">
-                        {result.status === 'pass' && <span className="pip pass"><Icon name="check" size={12} /></span>}
-                        {result.status === 'fail' && <span className="pip fail"><Icon name="cross" size={12} /></span>}
-                        {result.proofBroken && <span className="pip warn" title="Proof depends on B1 (K), which is disabled"><Icon name="warn" size={12} /> proof</span>}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
         </div>
       </div>
     </div>

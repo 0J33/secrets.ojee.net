@@ -11,6 +11,7 @@ import Icon from '../components/Icon';
 import AgentStage from '../components/AgentStage';
 import SecrecyStrip from '../components/SecrecyStrip';
 import Transcript from '../components/Transcript';
+import SecretReadout from '../components/SecretReadout';
 import { RECORDINGS } from '../data/recordings';
 import { RUNNER_SCENARIOS, findRunnerScenario } from '../data/runner-scenarios';
 import { runSimulation } from '../engine/agent-runner';
@@ -206,11 +207,11 @@ export default function Runs() {
     <div className="page">
       <div className="section-bar">
         <span className="sec-num">§ II</span>
-        <h1 style={{ marginRight: 16 }}>Runs</h1>
-        <span className="serif-it muted">real conversations, graded turn by turn</span>
+        <h1>Runs</h1>
+        <span className="section-sub">real conversations, graded turn by turn</span>
         <div className="spacer" />
         <a className="btn ghost sm" href="#/guide">
-          <Icon name="book" size={13} /> how this works
+          <Icon name="book" size={14} /> how this works
         </a>
       </div>
 
@@ -273,10 +274,10 @@ export default function Runs() {
             <span className="mc n" /> that grade has fallen</span> · rows S₀–S₅, columns are turns
           </span>
           <div className="spacer" />
-          <button className="btn sm ghost" onClick={() => fileRef.current?.click()}>
+          <button type="button" className="btn sm ghost" onClick={() => fileRef.current?.click()}>
             <Icon name="upload" size={12} /> open run file
           </button>
-          <button className="btn sm ghost" onClick={download} disabled={!active}>
+          <button type="button" className="btn sm ghost" onClick={download} disabled={!active}>
             <Icon name="download" size={12} /> save run
           </button>
           <input ref={fileRef} type="file" accept="application/json" hidden onChange={load} />
@@ -300,24 +301,37 @@ export default function Runs() {
             </div>
           </div>
 
-          <div className="panel playhead">
+          <div className="panel transport">
             <div className="panel-body live-playhead">
-              <button className="btn sm" onClick={() => setPlaying((p) => !p)} disabled={T < 2}
+              <button type="button" className="btn primary" onClick={() => {
+                        if (!playing && time >= T - 1) setTime(0);
+                        setPlaying((p) => !p);
+                      }} disabled={T < 2}
+                      aria-label={playing ? 'pause' : 'play the run'}
                       title={playing ? 'pause' : 'play the run'}>
-                <Icon name={playing ? 'pause' : 'play'} size={12} />
+                <Icon name={playing ? 'pause' : 'play'} size={16} />
+                <span>{playing ? 'pause' : 'play'}</span>
               </button>
-              <button className="btn sm ghost" onClick={() => setTime(0)} disabled={time === 0}
-                      title="first turn">
-                <Icon name="prev" size={12} />
+              <button type="button" className="btn ghost" onClick={() => { setPlaying(false); setTime(0); }} disabled={time === 0}
+                      aria-label="first turn" title="first turn">
+                <Icon name="first" size={16} />
+              </button>
+              <button type="button" className="btn ghost" onClick={() => { setPlaying(false); setTime((t) => Math.max(0, t - 1)); }} disabled={time === 0}
+                      aria-label="previous turn" title="previous turn">
+                <Icon name="prev" size={16} />
               </button>
               <input type="range" min="0" max={Math.max(0, T - 1)} step="1" value={Math.min(time, Math.max(0, T - 1))}
                      onChange={(e) => { setPlaying(false); setTime(parseInt(e.target.value, 10)); }}
                      style={{ flex: 1 }} aria-label="turn" />
-              <button className="btn sm ghost" onClick={() => setTime(T - 1)} disabled={time >= T - 1}
-                      title="last turn">
-                <Icon name="next" size={12} />
+              <button type="button" className="btn ghost" onClick={() => { setPlaying(false); setTime((t) => Math.min(T - 1, t + 1)); }} disabled={time >= T - 1}
+                      aria-label="next turn" title="next turn">
+                <Icon name="next" size={16} />
               </button>
-              <span className="tag-mono">t={Math.min(time, Math.max(0, T - 1))} / {Math.max(0, T - 1)}</span>
+              <button type="button" className="btn ghost" onClick={() => { setPlaying(false); setTime(T - 1); }} disabled={time >= T - 1}
+                      aria-label="last turn" title="last turn">
+                <Icon name="last" size={16} />
+              </button>
+              <span className="turn-readout" aria-live="polite">t={Math.min(time, Math.max(0, T - 1))} / {Math.max(0, T - 1)}</span>
             </div>
           </div>
 
@@ -328,7 +342,7 @@ export default function Runs() {
               {outcome && (
                 <div className="run-verdict">
                   <Outcome outcome={outcome} />
-                  <span className="muted serif-it">
+                  <span>
                     {outcome.kind === 'held'
                       ? 'not one of the six grades ever falls — the secret survives every turn'
                       : `all six grades fall together at the leak: S₁–S₅ each include S₀, so a revealed secret fails them all at once`}
@@ -344,15 +358,7 @@ export default function Runs() {
                     <span className="tag-mono">{secretEval.types.filter((x) => x.holds).length}/6 hold</span>
                   </div>
                   <div className="panel-body">
-                    {secretEval.types.map((t) => (
-                      <div key={t.id} className={'secret-card ' + (t.holds ? 'holds' : 'fails')}>
-                        <div className="secret-card-head">
-                          <span><span className="secret-card-id">{t.id}</span>
-                            <span className="serif-it muted" style={{ marginLeft: 8 }}>{t.summary}</span></span>
-                          <span className={'pip ' + (t.holds ? 'pass' : 'fail')}>{t.holds ? 'HOLDS' : 'FAILS'}</span>
-                        </div>
-                      </div>
-                    ))}
+                    <SecretReadout types={secretEval.types} />
                   </div>
                 </div>
               )}
@@ -376,7 +382,7 @@ export default function Runs() {
       <div className="panel local-runner">
         <div className="panel-head">
           <span>Record a new run</span>
-          <span className="tag-mono faint">
+          <span className="hint">
             {hasBackend ? `${models.length} local model(s) detected` : 'needs a local model'}
           </span>
         </div>
@@ -438,8 +444,8 @@ node scripts/record.js           # or press "run" here`}</pre>
                 </label>
                 <div className="spacer" />
                 {status !== 'running'
-                  ? <button className="btn" onClick={run}><Icon name="play" size={12} /> run {spec.agents.length}×{spec.ticks}</button>
-                  : <button className="btn" onClick={stop}><Icon name="stop" size={12} /> stop</button>}
+                  ? <button type="button" className="btn primary" onClick={run}><Icon name="play" size={12} /> run {spec.agents.length}×{spec.ticks}</button>
+                  : <button type="button" className="btn" onClick={stop}><Icon name="stop" size={12} /> stop</button>}
               </div>
               <div className="live-status">
                 {status === 'running' && <span className="tag-mono">{progress}</span>}

@@ -18,16 +18,17 @@ const SECTIONS = [
 const go = (id) => {
   const el = document.getElementById(id);
   if (!el) return;
-  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
 };
 
 export default function Guide() {
   return (
-    <div className="page" style={{ maxWidth: 920 }}>
+    <div className="page reading">
       <div className="section-bar">
-        <span className="sec-num">§ Guide</span>
+        <span className="sec-num">§ V</span>
         <h1>Reader’s &amp; user’s guide</h1>
-        <span className="serif-it muted" style={{ marginLeft: 8 }}>
+        <span className="section-sub">
           no prior logic required
         </span>
       </div>

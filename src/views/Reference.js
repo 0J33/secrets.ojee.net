@@ -56,11 +56,11 @@ const SECRETS = [
 
 export default function Reference() {
   return (
-    <div className="page">
+    <div className="page reading">
       <div className="section-bar">
-        <span className="sec-num">§ Ref</span>
+        <span className="sec-num">§ IV</span>
         <h1>Reference card</h1>
-        <span className="serif-it muted" style={{ marginLeft: 8 }}>
+        <span className="section-sub">
           everything the engine uses, in one place.
         </span>
       </div>
@@ -68,7 +68,7 @@ export default function Reference() {
       <div className="paper-block">
 
       <h2><span className="sec-num">A</span> Symbol glossary</h2>
-      <table className="zebra">
+      <table className="zebra sym">
         <thead><tr><th style={{ width: '22%' }}>symbol</th><th>meaning</th></tr></thead>
         <tbody>
           {SYMBOLS.map((s) => (
@@ -90,7 +90,7 @@ export default function Reference() {
                 <tr key={a.id}>
                   <td><strong>{a.id}</strong></td>
                   <td><Tex src={a.latex} /></td>
-                  <td className="serif-it">{a.name}</td>
+                  <td className="muted">{a.name}</td>
                 </tr>
               ))}
             </tbody>
@@ -126,18 +126,18 @@ export default function Reference() {
           </React.Fragment>
         ))}
       </dl>
-      <p className="muted serif-it tiny">
+      <p className="muted tiny">
         S₂ and S₃ hold iff a secret exists and every keeper believes ϕ has not been revealed (S₁).
         S₂ follows from S₅. S₄ implies S₅. If the secrecy condition explicitly states non-revelation
         to N, S is equivalent to S₃ (paper §2.2.3).
       </p>
 
       <h2><span className="sec-num">E</span> Bibliography</h2>
-      <ol style={{ marginLeft: 24, fontFamily: 'var(--serif)' }}>
+      <ol className="bib">
         {REFS.map((r) => (
-          <li key={r.n} style={{ marginBottom: 4 }}>
-            <span className="tag-mono" style={{ marginRight: 6 }}>[{r.n}]</span>
-            {r.cite}
+          <li key={r.n} style={{ marginBottom: 6 }}>
+            <span className="tag-mono">[{r.n}]</span>
+            <span>{r.cite}</span>
           </li>
         ))}
       </ol>
