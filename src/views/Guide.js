@@ -1,4 +1,6 @@
+import SectionHead from '../components/SectionHead';
 import React from 'react';
+import Icon from '../components/Icon';
 import { Tex } from '../components/Math';
 
 const SECTIONS = [
@@ -25,13 +27,8 @@ const go = (id) => {
 export default function Guide() {
   return (
     <div className="page reading">
-      <div className="section-bar">
-        <span className="sec-num">§ V</span>
-        <h1>Reader’s &amp; user’s guide</h1>
-        <span className="section-sub">
-          no prior logic required
-        </span>
-      </div>
+      <SectionHead num="V" title="A reader’s guide"
+                   deck="How to read the Workbench and the Runs. No prior logic required." />
 
       <div className="paper-block">
 
@@ -119,7 +116,7 @@ export default function Guide() {
           The table lists every recorded run: who played, with which model, and — in the middle —
           a six-by-<em>n</em> grid of the secrecy grades, one column per turn.
         </li>
-        <li>Select a row, then press <span className="tag-mono">▶</span> or drag the slider.</li>
+        <li>Select a row, then press <Icon name="play" size={13} className="inline-icon" /> <em>play</em> or drag the slider.</li>
         <li>
           Watch three things at once: the agent diagram (a filled dot means <em>knows the
           secret</em>, a red arrow is a leak), the six-lane secrecy strip, and the transcript of

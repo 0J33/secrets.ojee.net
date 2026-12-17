@@ -2,6 +2,7 @@
 // symbol glossary. Pulls the same data the engine uses, so it stays in
 // lockstep with the paper.
 
+import SectionHead from '../components/SectionHead';
 import React from 'react';
 import { Tex } from '../components/Math';
 import { AXIOMS } from '../engine/axioms';
@@ -57,13 +58,8 @@ const SECRETS = [
 export default function Reference() {
   return (
     <div className="page reading">
-      <div className="section-bar">
-        <span className="sec-num">§ IV</span>
-        <h1>Reference card</h1>
-        <span className="section-sub">
-          everything the engine uses, in one place.
-        </span>
-      </div>
+      <SectionHead num="IV" title="Reference card"
+                   deck="Every symbol, axiom, theorem and grade the engine uses, in one place." />
 
       <div className="paper-block">
 

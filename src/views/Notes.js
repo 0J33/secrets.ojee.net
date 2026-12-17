@@ -1,3 +1,4 @@
+import SectionHead from '../components/SectionHead';
 import React, { useEffect, useState } from 'react';
 
 const KEY = 'logasec.notes.v1';
@@ -33,17 +34,13 @@ export default function Notes() {
 
   return (
     <div className="page reading">
-      <div className="section-bar">
-        <span className="sec-num">§ VI</span>
-        <h1>Marginalia</h1>
-        <span className="section-sub">
-          your scratch pad — saved to this browser
-        </span>
-        <div className="spacer" />
-        <span className={'lamp' + (saved ? ' on' : '')} aria-live="polite"><span className="lamp-dot" aria-hidden="true" />{saved ? 'saved' : 'editing…'}</span>
-        <button type="button" className="btn sm" onClick={download}>download .txt</button>
-        <button type="button" className="btn sm ghost" onClick={clear}>clear</button>
-      </div>
+      <SectionHead num="VI" title="Marginalia"
+                   deck="A scratch pad for the margins, saved in this browser."
+                   actions={<>
+                     <span className={'saved' + (saved ? ' on' : '')} aria-live="polite">{saved ? 'Saved' : 'Editing…'}</span>
+                     <button type="button" className="btn sm ghost" onClick={clear}>Clear</button>
+                     <button type="button" className="btn sm" onClick={download}>Download .txt</button>
+                   </>} />
 
       <div className="paper-block">
         <textarea

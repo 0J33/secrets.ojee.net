@@ -32,7 +32,7 @@ export default function Transcript({ model, time, onSeek }) {
     <div className="panel">
       <div className="panel-head">
         <span>Transcript · extracted facts</span>
-        <span className="tag-mono">{rows.length} turns</span>
+        <span className="tag-mono">{rows.length} lines</span>
       </div>
       <div className="panel-body transcript-body" ref={bodyRef}>
         {rows.length === 0 && <div className="tag-mono faint">run a simulation to populate the transcript.</div>}
@@ -49,7 +49,7 @@ export default function Transcript({ model, time, onSeek }) {
               )}
               {r.failed && <span className="ts-action silent" title="model call failed; no-op used"><Icon name="warn" size={12} /></span>}
             </div>
-            {r.utterance && <div className="ts-utter">"{r.utterance}"</div>}
+            {r.utterance && <div className="ts-utter">“{r.utterance}”</div>}
             <div className="ts-facts">
               <span className={'ts-chip ' + (r.believesSecret ? 'on' : 'off')}>B(φ) {r.believesSecret ? '⊤' : '⊥'}</span>
               <span className={'ts-chip ' + (r.intendsToKeep ? 'on' : 'off')}>I(keep) {r.intendsToKeep ? '⊤' : '⊥'}</span>

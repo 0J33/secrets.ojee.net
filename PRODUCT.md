@@ -65,7 +65,7 @@ Ollama via `scripts/record.js` and the dev proxy.
 
 - Name: **Log_A Sec** (subscript A); site title "secrets · simulator".
 - Section numbering § I–§ VI is part of the voice.
-- Favicon (`public/favicon.svg`, the rose book), apple-touch-icon, and the
+- Favicon (`public/favicon.svg`, the Newsreader § on an ink tile, since 2026-12-18), apple-touch-icon, and the
   OG image/meta block between `<!-- ojee:meta -->` markers are fixed assets.
 - Part of the ojee.net family; footer links back to ojee.net.
 - Voice: precise, plain, lightly dry; cites thesis sections (§2.2.3, §4.1.5).

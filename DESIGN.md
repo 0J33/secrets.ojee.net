@@ -1,316 +1,333 @@
 ---
-name: Log_A Sec · secrets · simulator
-description: A mathematician's working pad for checking the Algebraic Logic of Secrets on finite models.
+name: Log_A Sec
+description: A model checker for the Algebraic Logic of Secrets, set like a serious paper.
 colors:
-  desk: "#f1f0ea"
-  paper: "#fcfbf7"
-  paper-2: "#f5f3ec"
-  tint: "#efece2"
-  rule: "#e2ded2"
-  rule-2: "#c9c4b4"
-  rule-ink: "#8f8a7c"
-  grid-fine: "rgba(64, 128, 191, 0.10)"
-  grid-bold: "rgba(64, 128, 191, 0.22)"
-  ink: "#1b2230"
-  ink-2: "#444c5c"
-  ink-3: "#646b78"
-  accent: "#b0334c"
+  paper: "#f4f1ea"
+  paper-2: "#ebe7dc"
+  raised: "#fbf9f4"
+  rule: "#dcd6c8"
+  rule-2: "#c3bcab"
+  rule-ink: "#8f8878"
+  ink: "#17150f"
+  ink-2: "#4b473e"
+  ink-3: "#6f695b"
+  accent: "#2b3f9f"
   accent-ink: "#ffffff"
-  hi: "#23663f"
-  lo: "#b02a20"
-  warn: "#94600a"
-  edge-b: "#2f5aa8"
-  edge-i: "#2f7a3d"
-  edge-r: "#7a45a8"
-  mark-off: "#c4bfb0"
-  night-desk: "#0d121c"
-  night-paper: "#121a28"
-  night-paper-2: "#182132"
-  night-tint: "#1a2436"
-  night-rule: "#24304a"
-  night-rule-2: "#33415e"
-  night-rule-ink: "#6c7a96"
-  night-grid-fine: "rgba(150, 180, 225, 0.07)"
-  night-grid-bold: "rgba(150, 180, 225, 0.15)"
-  night-ink: "#e3e8f0"
-  night-ink-2: "#b5bfcf"
-  night-ink-3: "#8e99ab"
-  night-accent: "#ec8ea0"
-  night-accent-ink: "#1a0b10"
-  night-hi: "#6fcf93"
-  night-lo: "#f2786c"
-  night-warn: "#e6b04f"
-  night-edge-b: "#86aef2"
-  night-edge-i: "#7fcf8c"
-  night-edge-r: "#c09cf0"
-  night-mark-off: "#3a4762"
+  hi: "#2c6a3c"
+  lo: "#a5302a"
+  warn: "#8a5e0c"
+  edge-b: "#22708a"
+  edge-i: "#557a24"
+  edge-r: "#7a4597"
+  mark-off: "#c9c2b1"
+  night-paper: "#141310"
+  night-paper-2: "#1f1d18"
+  night-raised: "#1a1814"
+  night-rule: "#2e2b24"
+  night-rule-2: "#46423a"
+  night-ink: "#ede8dc"
+  night-ink-2: "#bcb5a5"
+  night-ink-3: "#8f8879"
+  night-accent: "#a3b2ff"
+  night-hi: "#84c796"
+  night-lo: "#f08b7b"
+  night-warn: "#e1b65f"
 typography:
   display:
-    fontFamily: "'EB Garamond', Garamond, Georgia, serif"
-    fontSize: "40px"
-    fontWeight: 600
-    lineHeight: 1.05
-    letterSpacing: "-0.01em"
-  headline:
-    fontFamily: "'EB Garamond', Garamond, Georgia, serif"
-    fontSize: "27px"
-    fontWeight: 600
-    lineHeight: 1.15
-  title:
-    fontFamily: "'EB Garamond', Garamond, Georgia, serif"
-    fontSize: "21px"
-    fontWeight: 600
-  body:
-    fontFamily: "'Source Serif 4', 'Source Serif Pro', Georgia, serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.55
-    fontFeature: "'kern', 'liga', 'onum'"
-  body-reading:
-    fontFamily: "'Source Serif 4', 'Source Serif Pro', Georgia, serif"
-    fontSize: "17.5px"
-    fontWeight: 400
-    lineHeight: 1.65
-  label:
-    fontFamily: "'EB Garamond', Garamond, Georgia, serif"
-    fontSize: "15px"
+    fontFamily: "Newsreader, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif"
+    fontSize: "clamp(36px, 4.4vw, 64px)"
     fontWeight: 500
-    letterSpacing: "0.04em"
-    fontFeature: "'smcp', 'c2sc'"
-  mono:
-    fontFamily: "'Source Code Pro', ui-monospace, 'SF Mono', Menlo, monospace"
+    lineHeight: 1.02
+    letterSpacing: "-0.025em"
+    fontVariation: "opsz auto"
+  figure:
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "clamp(46px, 5vw, 72px)"
+    fontWeight: 400
+    lineHeight: 1
+    letterSpacing: "-0.03em"
+    fontFeature: "'lnum', 'tnum'"
+  headline:
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "clamp(26px, 2.6vw, 34px)"
+    fontWeight: 500
+    lineHeight: 1.12
+    letterSpacing: "-0.015em"
+  title:
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "21px"
+    fontWeight: 500
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  deck:
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "19px"
+    fontWeight: 400
+    lineHeight: 1.5
+  body-serif:
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "18.5px"
+    fontWeight: 400
+    lineHeight: 1.6
+  body:
+    fontFamily: "'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.5
+  section-label:
+    fontFamily: "'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif"
+    fontSize: "14.5px"
+    fontWeight: 600
+    lineHeight: 1.5
+  label:
+    fontFamily: "'Schibsted Grotesk', ui-sans-serif, system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 500
-    fontFeature: "'kern', 'tnum', 'lnum'"
+    lineHeight: 1.4
+  notation:
+    fontFamily: "'Source Code Pro', ui-monospace, 'SF Mono', Menlo, monospace"
+    fontSize: "13.5px"
+    fontWeight: 400
+    lineHeight: 1.3
 rounded:
-  mark: "1px"
-  sheet: "2px"
-  tab: "6px 6px 0 0"
+  pill: "999px"
+  field: "8px"
+  row: "10px"
+  well: "12px"
+  aside: "14px"
 spacing:
-  grid-fine: "8px"
-  grid-bold: "40px"
-  gutter: "18px"
-  page-x: "24px"
-  page-x-phone: "12px"
+  gutter: "clamp(16px, 3.4vw, 52px)"
+  column-gap: "32px"
+  section-gap: "30px"
+  head-rhythm: "26px"
+  block-gap: "56px"
 components:
-  button:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sheet}"
-    padding: "4px 12px"
-    height: "32px"
-  button-hover:
-    backgroundColor: "{colors.paper-2}"
-  button-active:
+  button-primary:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper}"
-  button-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "{colors.accent-ink}"
-    rounded: "{rounded.sheet}"
-    padding: "4px 12px"
-    height: "32px"
-  input:
-    backgroundColor: "{colors.paper}"
+    rounded: "{rounded.pill}"
+    padding: "0 16px"
+    height: "36px"
+  button-default:
+    backgroundColor: "{colors.paper-2}"
     textColor: "{colors.ink}"
-    typography: "{typography.mono}"
-    rounded: "{rounded.sheet}"
-    padding: "5px 8px"
-    height: "32px"
-  index-tab:
+    rounded: "{rounded.pill}"
+    padding: "0 16px"
+    height: "36px"
+  button-ghost:
     backgroundColor: "transparent"
-    textColor: "{colors.ink-2}"
-    rounded: "{rounded.tab}"
-    padding: "8px 14px 9px"
-  index-tab-current:
-    backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
-  sheet:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sheet}"
-  tally-box:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink-3}"
-    typography: "{typography.mono}"
-    rounded: "{rounded.mark}"
+    rounded: "{rounded.pill}"
+    padding: "0 16px"
+    height: "36px"
+  button-small:
+    rounded: "{rounded.pill}"
+    padding: "0 12px"
     height: "30px"
-  tally-box-pass:
-    textColor: "{colors.hi}"
-  tally-box-fail:
-    textColor: "{colors.lo}"
-  switch-cell:
-    backgroundColor: "{colors.paper}"
-    rounded: "{rounded.sheet}"
-    size: "26px"
+  input:
+    backgroundColor: "{colors.raised}"
+    textColor: "{colors.ink}"
+    typography: "{typography.notation}"
+    rounded: "{rounded.field}"
+    padding: "6px 10px"
+    height: "36px"
+  chip:
+    backgroundColor: "{colors.paper-2}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0 4px 0 12px"
+    height: "30px"
+  section-index-link:
+    textColor: "{colors.ink-2}"
+    typography: "{typography.body}"
+    height: "46px"
+  section-index-link-current:
+    textColor: "{colors.ink}"
+  selected-row:
+    backgroundColor: "{colors.paper-2}"
+    rounded: "{rounded.row}"
+  note:
+    backgroundColor: "{colors.paper-2}"
+    rounded: "{rounded.aside}"
+    padding: "18px 22px 16px"
 ---
 
 # Design System: Log_A Sec
 
 ## Overview
 
-**Creative North Star: "The Working Pad"**
+**Creative North Star: "The Proceedings"**
 
-The simulator is a mathematician's engineering pad. Off-white sheets lie on a desk printed with a non-repro blue grid (fine every 8px, bold every 40px); iron-gall blue-black ink does the writing; one rose red pencil marks what the eye must find. Truth values are plotted on that grid as pencil traces, and verdicts are marked like a graded proof: a holding schema is ruled off in green ink, a failing one is crossed and hatched in red pencil, and the word always sits beside the mark. The owner pinned this "academic grid paper" world after rejecting an instrument-panel ("logic analyzer") pass, so the pad is the identity, not a theme.
+The site is set like a serious paper: warm newsprint and black ink, a nameplate over a double rule, sections opened as broadsheet fronts with a § numeral, a computed headline and a one-line deck. The engine's verdict is the front page. On the Workbench the headline is literally the model checker's result ("The secret holds at all six grades."), followed by three large serif figures (axioms, theorems, secrecy) each underscored by a proportion rule. Everything below is ruled columns of type, never boxed cards.
 
-The pad has two registers. **Operate** (§ I Workbench, § II Runs) is dense: three columns of sheets, small-caps labels, monospace data, plots registered to the timeline. **Read** (§ III Paper to § VI Notes) is a single bound page with a scholarly measure, § numerals and N.B. labels hanging in the left margin. Night is the same pad on blue-black paper with a pale grid and light ink, not a separate design.
+Density is that of a working journal: a three-column workbench on desktop, full schema tables beneath it, small sans labels and tabular figures everywhere a number appears. The type does the work that chrome usually does: section tabs, scenario tabs and chapter tabs are words with an ink underline, not buttons in a bar. Colour is held back to ink plus one ultramarine; verdict green and red only ever ride alongside a shape and a word.
 
-The interface shows the engine's verdicts and never decorates them. It refuses the instrument panel (lamps, glows, hardware keys) and the generic dashboard card.
+The night edition is the same paper printed on warm black (`night-paper`), not a separate theme: the same rules, the same hierarchy, lifted ink values. This world replaces the earlier grid-paper working pad, which was rejected in both modes.
 
 **Key Characteristics:**
-- Graph-paper ground: blue grid fixed to the desk, sheets of paper on top, grid repeated inside diagrams, the timeline and plots.
-- Ink, not paint: blue-black text ramp, hairline rules, near-square corners (1–2px).
-- One red pencil (rose) for section marks, the primary action, the playhead, margin labels and focus.
-- Garamond for the voice, Source Serif for prose, Source Code Pro strictly for formal and data text.
-- Hand-ruled, faintly wavering lines under headings and sheet heads.
-- Every verdict is a shape plus a word; hue confirms, never carries.
+- Warm newsprint page, ink text, one ultramarine accent.
+- Newsreader (optical sizes) for headlines, figures, decks and prose; Schibsted Grotesk for labels and controls; Source Code Pro only for notation and data entry.
+- Sections divided by rules (ink top rule, hairline interior rules, double rule at nameplate and footer), never boxed.
+- Ink pills for actions; typographic underline tabs for navigation and choice.
+- Verdicts always carry an icon or texture and a word, never hue alone.
+- § numeral hangs in the left page margin at wide widths and leads the headline inline below that.
 
 ## Colors
 
-A cool-paper neutral scale in blue-black ink, a non-repro blue grid, one rose accent, and three semantic inks (green pass, red-pencil fail, amber caution) plus three channel inks for the B / I / R attitudes. Light tokens are unprefixed; night values carry `night-` and swap in under `[data-theme='dark']`. The browser chrome follows the sheet: theme-color is `{colors.paper}` in light and `{colors.night-paper}` in night, set at runtime.
+A two-ink newsprint palette with a single cool accent and a muted verdict pair; tonal steps of the paper, not tints of colour, carry every selected or recessed state.
 
 ### Primary
-- **Rose Red Pencil** (`accent`; night `night-accent`): § marks in tabs and headings, the primary button, the playhead and current time head, the current timeline dot and branch, the current transcript turn's border, N.B. and proof citations in the margin, list markers in the Guide, text caret, selection tint (28% mix) and every focus outline. Text on it uses `accent-ink`.
+- **Ink** (`ink`): the primary action colour as well as body text. Primary and active buttons are ink pills with paper text; the current tab underline, the HoldsAt true pill, selected group members, the K-switch track when on, range thumbs and graph node strokes are all ink.
+- **Proceedings Ultramarine** (`accent`; night `night-accent`): the one accent. Reserved for focus rings, the input caret and focus halo, links in reading pages, the § section mark, the current section's index numeral, the timeline's current point, the capture cursor, and proof-line citations. Nothing decorative is blue.
 
-### Secondary (semantic inks)
-- **Green Ink** (`hi`): holds / pass. Tally box underscore, plotted high trace, secret readout dot, the K-axiom box, ✓ clause marks.
-- **Red Pencil** (`lo`): fails / fail. Crossed tally boxes, low hatched traces, hatched fail pips, the leak edge on the agent stage, × clause marks, disclose chips. Kept distinct from the rose accent (warmer, browner).
-- **Amber** (`warn`): caution only, the "hint" action and its edge.
+### Secondary
+- **Holds Green** (`hi`; night `night-hi`): a grade, clause, axiom or theorem that holds. Solid lamp dots, the raised solid lane in the secrecy capture, pass words with a check icon.
+- **Fails Red** (`lo`; night `night-lo`): failure and leaks. Always paired with a cross icon, a struck-through id plus the word "fail", a hollow lamp ring, or diagonal hatching.
+- **Hint Ochre** (`warn`; night `night-warn`): risk and hint actions in transcripts and on the stage; outlined, never filled.
 
-### Tertiary (channel inks)
-- **Belief Blue** (`edge-b`), **Intention Green** (`edge-i`), **Revelation Violet** (`edge-r`): attitude edges and edge labels in diagrams, and the filled state of B / I / R switch cells. Never used for verdicts.
+### Tertiary
+- **Belief Teal / Intention Olive / Revelation Violet** (`edge-b`, `edge-i`, `edge-r`): the B/I/R attitude edges in the graph, their legend swatches, and the filled cells of the B/I/R switch bank. Intention olive also outlines the keeper hull. These three are data colours and appear only where an attitude is drawn.
 
 ### Neutral
-- **Desk** (`desk`): page ground beneath the grid; masthead and footer are paper at 88–92% over it.
-- **Sheet** (`paper`): every sheet, input, button, tab-current and tally box.
-- **Quiet Sheet** (`paper-2`): sheet feet, legends, readout labels, code, formula wells, N.B. panels, zebra/selected rows.
-- **Tint** (`tint`): residual ground tone from the shared skeleton; the shipped pad draws sheet heads transparent, so do not spread it to new surfaces.
-- **Hairline** (`rule`): rules inside a sheet. **Sheet Edge** (`rule-2`): sheet borders, chips, fieldsets. **Control Outline** (`rule-ink`): buttons, inputs, switch cells, readouts.
-- **Grid Fine / Grid Bold** (`grid-fine`, `grid-bold`): the non-repro blue grid at 8px and 40px.
-- **Iron-gall Ink** (`ink`, `ink-2`, `ink-3`): text, secondary text and labels, faint data and placeholders. `ink` also rules the masthead (2px), table header underlines and the footer top rule.
-- **Off Mark** (`mark-off`): unset marks.
+- **Newsprint** (`paper`; night `night-paper`): the page, the masthead, and the browser theme-color per scheme.
+- **Paper Tone** (`paper-2`; night `night-paper-2`): one step darker. Default buttons, chips, formula boxes, code, the selected run row, the current transcript turn, notes, the PDF well.
+- **Raised Sheet** (`raised`; night `night-raised`): inputs, selects, textareas only.
+- **Hairline** (`rule`; night `night-rule`): interior rules: table rows, column dividers, figure dividers, panel feet.
+- **Control Rule** (`rule-2`; night `night-rule-2`): control outlines, the switch track off, range tracks, scrollbar thumbs.
+- **Rule Ink** (`rule-ink`): hover outlines, dashed group hulls, B/I/R cell borders.
+- **Ink 2 / Ink 3** (`ink-2`, `ink-3`): secondary prose and decks; labels, units, metadata and inactive numerals.
+- **Mark Off** (`mark-off`): an unlit lamp or an empty run-strip cell.
 
 ### Named Rules
-**The Red Pencil Rule.** Rose appears only on section marks, the one primary action per sheet, the playhead / current point, margin labels and focus. If it marks anything else, it stops meaning "look here".
+**The One Ultramarine Rule.** The accent marks focus, links, the playhead and the current point. It never fills a button, a panel or a heading. If something blue is not one of those four jobs, it is wrong.
 
-**The Mark Before Hue Rule.** Pass and fail must differ in shape (rule-off vs hatching with a bold outline, ✓ vs × icon) and carry the word (holds / fails, pass / fail) visibly or as `sr-only` text. Colour alone never distinguishes a verdict.
+**The Shape-And-Word Rule.** Green and red never carry a verdict alone: holds is a solid dot or raised solid lane plus "holds"/"pass" with a check; fails is a hollow ring, a strike, hatching, or a cross plus "fail". Remove the colour and the verdict must still read.
 
-**The Non-Repro Blue Rule.** The grid is a faint blue (10% / 22%, night 7% / 15%) and never competes with ink. It sits under content; it never becomes a border or a fill.
+**The Tone-Not-Tint Rule.** Selection, recess and emphasis come from the paper's own tone step (`paper-2`) or from ink inversion, not from tinted accent backgrounds.
 
 ## Typography
 
-**Display Font:** EB Garamond (Garamond, Georgia)
-**Body Font:** Source Serif 4 (Source Serif Pro, Georgia)
-**Label/Mono Font:** Source Code Pro (ui-monospace, SF Mono, Menlo)
+**Display Font:** Newsreader, optical-size axis on (with Iowan Old Style, Palatino Linotype, Georgia)
+**Body Font:** Schibsted Grotesk (with system-ui)
+**Label/Mono Font:** Source Code Pro, for notation and data entry only
 
-**Character:** Garamond is the author's hand on the page (titles, italic captions, small caps labels); Source Serif carries the prose with old-style figures; Source Code Pro is the typewriter for formulas, ids and data.
+**Character:** A text-cut newspaper serif that sharpens at display sizes against a compact, slightly condensed grotesk; the serif speaks (headlines, figures, decks, verdict prose, agent utterances), the sans operates (labels, tabs, buttons, table heads).
 
 ### Hierarchy
-- **Display** (600, 40px, 1.05; 32px ≤640px): section titles (h1), the masthead name in italic 600 at 30px (25px phone).
-- **Headline** (600, 27px; 24px ≤640px): h2, ruled by hand beneath. Run captions are italic 32px with no rule.
-- **Title** (600 italic, 21px): h3. h4 is upright 600, 18px. Section subtitles and hints are Garamond italic 18px / 15px in `ink-2`.
-- **Body** (400, 16px, 1.55, onum): Operate prose. **Reading body** (17.5px, 1.65, max 66ch) on Read pages; Guide lede is Garamond 23px.
-- **Label** (Garamond 500, 14–15.5px, small caps, 0.04–0.06em): sheet heads, table headers, legends, toggles, tally-group labels, control-group labels, transcript actions.
-- **Mono** (500, 11.5–13px, tabular lining figures): formulas, ids (B1, S₀, t0), readouts, inputs and selects, plot heads, table id columns.
-- **Index tab** : § numeral Garamond 500 14px in rose, label Garamond italic 500 18px; the current tab goes upright 600.
+- **Display** (500, clamp 36–64px, 1.02, -0.025em, balanced, max 22–24ch): one section-front headline per view. On the Workbench it is the computed verdict and re-sets with a short blur-in when the model changes.
+- **Figure** (400, clamp 46–72px, 1, lining tabular numerals): the three front-page counts, each with a small sans "of N" and a 2px proportion rule.
+- **Headline** (500, clamp 26–34px, 1.12): h2 in reading pages and run captions (run captions up to 44px), always sitting on an ink top rule with 56px above. Reading-page section numbers hang in the margin at ≥1240px.
+- **Title** (500, 21px, 1.2): run titles in the run index; secret ids (600, 17px) and h3 (600, 22px) sit at this level.
+- **Deck** (400, 19px, 1.5, ink-2, max 68ch): the one-line standfirst under a section headline.
+- **Body serif** (400, 18.5px, 1.6, max 68ch): guide and reference prose; margin notes and summaries at 15.5px; transcript utterances at 17px.
+- **Body** (sans 400, 14–15px): controls, tables, tab labels (500, 15px).
+- **Section label** (sans 600, 14.5px): the head line of each ruled section ("Model editor", "Tally"), with its readouts set right in 13.5px tabular.
+- **Label** (sans 500, 12.5–13px, ink-3, sentence case): table heads, field-group labels, legend text. Never uppercase, never tracked.
+- **Notation** (Source Code Pro 400, 12.5–14.5px): inputs, formula boxes, clauses, proof line numbers, run-table ids. KaTeX renders formal notation in tables.
 
 ### Named Rules
-**The Typewriter Rule.** Source Code Pro is only for formal notation, identifiers, data and form inputs. Prose, labels and buttons never go monospace.
+**The Serif Speaks, Sans Operates Rule.** If it is something to read (a verdict, a deck, a figure, prose, an agent's words), it is Newsreader. If it is something to press or a label for something else, it is Schibsted Grotesk.
 
-**The Small Caps Rule.** Labels are Garamond small caps, never uppercase-tracked sans. Mono data inside a sheet head stays plain (no small caps, no tracking).
+**The Mono Is Notation Rule.** Source Code Pro appears only where the reader types or reads formal syntax. It is never a stylistic label face.
+
+**The Tabular Figures Rule.** Every count, time, index and readout uses tabular lining numerals.
 
 ## Layout
 
-The page sits on the fixed desk grid (`background-attachment: fixed`, offset −1px so lines land on pixel edges). Operate pages run to 1640px wide with 24px side padding (12px ≤640px); Read pages narrow to 960px. The Workbench is three columns (300px / fluid / 360px, 18px gaps), collapsing to 280px + fluid with the right rail flowing under at ≤1280px, and to one column at ≤860px. Runs pairs plot and transcript (1.15fr / 1fr) down to 1100px.
+A single page frame (max 1600px, reading pages 1080px) with a fluid gutter (clamp 16–52px, 18px on phones) and safe-area insets. The masthead is sticky with a negative top: the nameplate row scrolls away and the section index (46px) stays pinned. On Runs, the transport bar pins directly under the index.
 
-The masthead is sticky: italic name and tagline left, index tabs centred and hanging onto a 2px ink rule, status (|D| readout, K-axiom box, theme toggle) right. At ≤1180px tabs drop to their own scrolling row; at ≤640px the tagline, readout and toggle label hide; at ≤480px the six tabs become a 3 × 2 grid of boxed tabs (current tab underlined in rose), the masthead stops sticking and the Runs transport pins instead.
+Each view opens with a section front: headline block left, the section's own actions bottom-right, 26px padding and margin around an ink bottom rule. The Workbench front adds the three-figure row (max 900px, hairline dividers between figures) and the scenario tabs and K switch beneath.
 
-**Read mode margins.** From 1100px the paper block pads 96px left / 56px right; h2 § numerals hang right-aligned 18px into the left margin and N.B. labels hang 14px left of their note. Below 1100px both fold back inside the block (N.B. sits above the note text).
+The Workbench is three newspaper columns (300px / fluid / 380px, 32px gaps) with hairline column rules centred in the gaps at ≥1281px; at ≤1280px the right rail drops below as an auto-fit grid; at ≤860px it is one column. Reports follow in two ruled columns (1fr / 1.25fr, 56px above), stacking at ≤1100px. Runs uses a 1.15fr / 1fr live grid, stacking at ≤1100px.
 
-**Mobile.** All edges respect `env(safe-area-inset-*)` (viewport-fit=cover); inputs, textareas and selects are 16px on coarse pointers so iOS does not zoom; diagrams on ≤640px fit a tighter viewBox (minimum width 360 / 340 instead of 520 / 480) and lift their SVG type (edge labels 16px, group labels 22px); the Runs index becomes a list with small-caps data labels at ≤760px.
+Vertical rhythm: 30px between sections inside a column, 26px under section heads, 56px before a major block or reading-page h2. Phones (≤640px) tighten padding, keep the three figures side by side at 40px, mask-fade the scrolling section index at its edges, and turn the run table into stacked labelled rows (≤760px).
 
 ## Elevation & Depth
 
-Depth is paper on a desk: sheets carry one soft, low shadow and a 1px edge; everything inside a sheet is flat and separated by hairlines. Nothing glows.
+The system is flat. Depth is printed: rules and paper tone, not shadow. A section is an ink top rule; a subdivision is a hairline; a selected thing takes the `paper-2` tone; a current thing takes ink. The only translucency is the sticky Runs transport (94% paper with a 10px backdrop blur) so content can pass under it legibly.
 
 ### Shadow Vocabulary
-- **Sheet** (`0 1px 1px rgba(27,34,48,0.06), 0 10px 24px -18px rgba(27,34,48,0.45)`; night `0 1px 1px rgba(0,0,0,0.5), 0 12px 26px -16px rgba(0,0,0,0.85)`): sheets, paper blocks, the PDF well, run verdicts.
-- **Masthead edge** (`0 1px 0 paper, 0 3px 0 -1px rule-2`): a double rule under the 2px ink line, like a pad's bound top.
-- **Focus halo** (`0 0 0 3px` accent at 18%): inputs on focus, with the border turning rose.
+- **Switch knob** (`box-shadow: 0 1px 2px rgba(0,0,0,0.25)`): the single physical affordance, on the K-switch thumb.
+- **Inset outline** (`box-shadow: inset 0 0 0 1px <colour>`): used as a hairline stroke on transcript chips and action tags so they do not shift layout. This is a stroke, not elevation.
 
 ### Named Rules
-**The Flat Inside Rule.** Only sheets lift. Buttons, tabs, tally boxes and switch cells have no drop shadow; state shows by ink, fill and rule weight.
+**The Ruled, Never Boxed Rule.** Sections are separated by rules and whitespace. No card borders, no drop-shadowed panels, no background slabs around a section. The only enclosed shapes are controls, chips, notes, formula boxes and the PDF well.
 
 ## Shapes
 
-Near-square paper corners: 2px on sheets, buttons, inputs, chips and switch cells, 1px on tally boxes and marks, 6px top corners only on index tabs. Borders are 1px hairlines; 1.5–2px strokes are reserved for meaning (fail box border, plotted traces, the masthead rule). Hatching (135°, 2px ink / 3px gap) is the shared texture for "fails" and ruled vertical lines for "disabled". The **hand rule** is a 240×4 SVG with a faint wave (ink at 55% / night 50%, 1.1px) stretched under h2, the section bar and each sheet head.
+Two shape families. Actions and tags are full pills (999px): buttons, the edition toggle, chips, transcript action tags, switches. Containers that hold text or data take soft rectangular corners scaled to their size: fields 8px, selected run rows and formula boxes 10px, transcript turns and code wells 12px, notes and the notes textarea 14px, the PDF well 16px. Section structure itself has no corners at all because it has no boxes. Lines carry meaning: double 4px rule = masthead and footer, 1px ink = a section, 1px hairline = inside a section, dotted = between proof lines, dashed = group hulls in diagrams.
 
 ## Components
 
 ### Buttons
-- **Shape:** ruled box, 2px corners, 32px tall (28px `sm`), Source Serif 500 14px.
-- **Default:** paper fill, `rule-ink` outline, ink text. **Ghost:** `rule-2` outline, transparent.
-- **Primary:** rose red pencil fill and border, `accent-ink` text, 600. One per sheet (evaluate, play).
-- **Active / toggled:** ink fill, paper text (selected scenario, chosen member).
-- **Hover (fine pointers only):** `paper-2` fill and `ink-2` outline; primary darkens 12% toward black. **Press:** scale 0.97. Disabled: 45% opacity.
+Quiet ink-on-paper pills, tactile but never loud.
+- **Shape:** full pill (999px), 36px tall (30px small), 0 16px padding, Schibsted 500 14px.
+- **Primary / Active:** ink fill, paper text. Used for the main action of a section ("evaluate", "add" when committing) and for selected toggles such as group members and the HoldsAt value.
+- **Default:** paper-tone fill, ink text.
+- **Ghost:** transparent with a control-rule outline (the "How to use this" and "Night" edition toggle).
+- **Hover / Active:** default darkens 9% toward ink; ghost gains paper tone and rule-ink outline; primary lightens to 86% ink. Press scales to 0.97 over 140ms on the ease-out curve. Hover styles only on fine pointers.
+- **Remove (x):** a 26px round transparent button in ink-3 that gains paper tone on hover.
 
-### Index tabs (navigation)
-Six tabs, § I–§ VI, hang from the masthead's ink rule. Resting tabs are borderless ink-2 italics; hover gives a faint paper fill and edge; the current tab is a paper tab with an ink outline that joins the sheet below (`aria-current="page"`). Phone: 3 × 2 boxed grid.
+### Typographic tabs
+The signature navigation pattern, used three times (section index, scenarios, Paper chapters).
+- **Style:** plain words in Schibsted 500 15px, ink-2; the section index prefixes each with a small serif roman numeral in ink-3.
+- **Current:** ink text and a 2px ink underline that draws in from the left (260ms ease-out); in the section index the current numeral turns ultramarine.
+- **Never** a filled segmented control or button bar.
 
-### Sheets (cards / containers)
-Paper, 1px `rule-2` edge, 2px corners, Sheet shadow. The head is a small-caps label on transparent paper with a hand rule inset 10px beneath, data (mono, plain) right-aligned. Feet and legends use `paper-2` over a hairline.
+### Chips
+- **Style:** paper-tone pill, 30px, sans 500 14px, with a trailing remove button. Transcript fact chips are 11.5px mono with an inset hairline, turning hi or warn outlines, and a solid red fill only for an actual leak.
 
 ### Inputs / Fields
-Paper, `rule-ink` outline, 2px corners, Source Code Pro 13px (16px on coarse pointers), rose caret. Focus: rose border plus 3px rose halo. Range sliders are a 2px ink line with a 12×20 paper thumb outlined in rose.
+- **Style:** raised sheet, 1px control-rule stroke, 8px corners, 36px tall, Source Code Pro 14.5px (16px on touch). Selects use the sans and a drawn chevron.
+- **Focus:** ultramarine border plus a 3px 20% ultramarine halo; caret ultramarine.
+- **Range:** 2px rule track, 16px ink thumb ringed in paper.
+- **Switch:** 34×20 pill track, control rule when off, ink when on.
 
-### Tally boxes (axioms B1–G3, theorems T1–T7, grades S₀–S₅)
-A reflowing grid of 30px mono boxes, one per schema, each with `title` and `sr-only` word. **Pass:** green ink id with a green underscore rule. **Fail:** bold red-pencil id on a paper knockout over a hatched fill, 1.5px red border. **Off:** ruled vertical lines. Group labels in small caps; head counters (e.g. 22/22) give the totals.
+### Ruled sections
+- **Structure:** a 1px ink top rule; a head line with the section label (sans 600) left and tabular readouts right; body; optional foot behind a hairline.
+- **Background:** none. Internal padding is vertical only.
+- **Field-group labels** inside a section are 13px sans 500 ink-3, sentence case.
 
-### Readouts and verdict pips
-Readout: a ruled mono pair, `paper-2` label cell + paper value cell, tabular figures. Pip: small-caps word with a ✓ / × icon; pass is plain green ink, fail is red pencil on hatching.
+### Section front (signature)
+§ numeral (serif 15px, ultramarine) hung 12px into the left margin at ≥1100px and inline before the headline below that; display headline; deck; actions right; ink rule beneath. The Workbench variant swaps the deck for the engine's sentence and adds the figures row.
 
-### Secret readout rows (S₀–S₅)
-Rows of mark · mono id · italic Garamond summary · pip, divided by hairlines; the mark is a green-filled dot (holds) or a red-hatched dot (fails); clauses below in mono with ✓ / × icons; long lists fold behind a ghost "show" button.
+### Front-page figures (signature)
+A three-column definition list: sans 500 label with a right-aligned ink-3 range ("B1–G3"), a large serif count, a small "of N", and a 2px hairline track whose ink fill scales to the proportion (420ms ease-out). Hairline dividers between figures.
 
-### Plotted lanes (signature)
-S₀–S₅ plotted on an 8px fine grid, one 34px lane per grade on a time axis registered to the timeline's t-steps. **Holds:** a high green trace with a 9% wash. **Fails:** a low red-pencil trace over 135° hatching. Level changes draw a 1.5px ink edge. The **red-pencil playhead** is a 1.5px rose line with a 7% rose wash and a rose diamond cap; the current time head turns rose. It glides between samples with a 240ms `ease-in-out` transform transition, so a fast scrub retargets instead of restarting.
+### Tally line (signature)
+Every schema id set as one typeset index line. A failure is red, struck through and followed by the word "fail"; a disabled id is ink-3 followed by "off".
 
-### Timeline (branching histories)
-Grid-paper ground; histories as `rule-2` lanes, branches and the current dot / ring in rose; mono t and h labels; nodes keyboard-focusable with a 3px rose stroke on focus.
+### Secrecy readout and capture
+Rows of lamp, serif grade id, serif summary and verdict word, divided by hairlines. The capture timeline registers S₀–S₅ lanes on one time axis: holds is a raised solid lane with a hi top rule; fails is a low hatched lane with a lo bottom rule; the ultramarine cursor glides between samples on the in-out curve.
 
-### Switch bank (B / I / R)
-26px ruled cells per agent × attitude; on fills with the channel ink and an inner 2px paper ring; mono agent names.
+### Tables
+Full-width, tabular numerals, hairline row rules, an ink rule under the 12.5px ink-3 head, no outer padding on first and last cells. The run index selects a row with the paper tone and 10px end-rounding; on phones it becomes stacked rows with per-cell labels.
 
-### Transcript
-Stacked turn slips (paper, 2px, hairline): mono head (t, agent, small-caps action box), italic Garamond utterance, mono fact chips. Current turn: rose border on a 5% rose wash; future turns at 50% opacity; "reveal" actions in red pencil, "hint" in amber.
+### Notes and asides
+Margin notes are serif 15.5px behind a hairline, labelled "N.B." in sans 600. Guide notes are paper-tone blocks (14px corners) labelled "Note". Code wells are paper tone, 12px corners, mono 13.5px.
 
-### Read-mode apparatus
-N.B. notes are `paper-2` bands between two `rule-2` rules with an italic rose "N.B." in the margin; proofs are a left hairline with rose citations; the Notes pad is ruled at 28px.
+### Masthead and footer
+Masthead: serif 600 32px nameplate "Log_A Sec" with a subscript A, a one-line descriptor in ink-2 (hidden ≤900px), status figures and the Night/Day edition pill right, a 4px double ink rule below. Footer mirrors it: 4px double ink rule above, serif nameplate, credit line with the thesis title in serif italic, ojee.net link right.
 
 ### Motion
-Ease tokens `ease-out` (0.23, 1, 0.32, 1) and `ease-in-out` (0.77, 0, 0.175, 1); durations 120ms (press), 150–200ms (colour, border), 220ms (route), 240ms (playhead). Route change fades the view up 6px over 220ms; theme toggle cross-fades via View Transitions (220ms) when available. Under `prefers-reduced-motion` the route becomes a plain fade, the playhead jumps, press transforms and the marching leak/hint dashes stop, and colour changes that carry state stay.
+Ease-out (`cubic-bezier(0.23, 1, 0.32, 1)`) for everything that settles; in-out (`cubic-bezier(0.77, 0, 0.175, 1)`) only for the capture cursor. Views settle in 260ms from 4px; the verdict headline blurs in over 380ms. Reduced motion collapses all of this to 200ms fades and removes press scaling and the animated leak dash.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put new surfaces on sheets over the desk grid, with a hand-ruled small-caps head.
-- **Do** draw any truth-over-time or diagram on the 8px fine grid inside the sheet.
-- **Do** pair every verdict with a mark and a word: rule-off for pass, hatching plus a bold outline for fail, ✓ / × icons in pips and clauses.
-- **Do** keep rose to the Red Pencil Rule's list: § marks, one primary action, playhead / current point, margin labels, focus.
-- **Do** set formulas, ids, data and inputs in Source Code Pro with tabular lining figures, and everything else in the two serifs.
-- **Do** hang § numerals and N.B. in the margin on Read pages at ≥1100px and keep the measure at 66ch.
-- **Do** give coarse-pointer inputs 16px type and honour safe-area insets on every edge.
+- **Do** open every view with a section front: § numeral, a true headline, a deck, an ink rule.
+- **Do** separate sections with a 1px ink top rule and subdivide with `rule` hairlines.
+- **Do** use ink pills for actions and underline tabs for choosing among peers.
+- **Do** keep the ultramarine to focus, links, the playhead/current point and the § mark.
+- **Do** pair every verdict colour with an icon, hatching, a strike or a word.
+- **Do** set numbers in tabular lining figures and big counts in Newsreader.
+- **Do** carry both editions from the same tokens: warm newsprint `#f4f1ea` by day, warm black `#141310` by night, with theme-color following.
 
 ### Don't:
-- **Don't** bring back instrument-panel devices: glowing lamps, hardware keys with lit dots, coloured glows on fail.
-- **Don't** use hue alone (a green box vs a red box) to show pass / fail.
-- **Don't** use the channel inks (B blue, I green, R violet) for verdicts, or `hi` / `lo` for attitudes.
-- **Don't** round corners beyond 2px on sheets and controls, or add drop shadows to anything inside a sheet.
-- **Don't** set prose, labels or buttons in monospace, or labels in uppercase-tracked sans.
-- **Don't** let the grid read as a pattern: no grid lines darker than `grid-bold`, no grid used as a border.
-
-## Workbench layout notes
-
-- The timeline and the plotted S₀–S₅ lanes share one computed step: `col = clamp((centre width − 82) / |T|, 56, 150)` px with a `col/2 + 36` px gutter, so t₀…tₙ sit in the same columns (ResizeObserver keeps it in step).
-- From 861px the left column (model editor + an italic N.B. margin note ruled in red pencil, 1px) is sticky under the masthead; below 861px the order is editor → tally/inspector/axioms → diagram, timeline, plot, evaluator, theorems, so a flipped cell and its verdict share a screen.
-- Agent-stage arrows that arrive from below stop short of the role label under the node.
+- **Don't** wrap sections in bordered or shadowed cards.
+- **Don't** fill a button, heading or background with the ultramarine.
+- **Don't** use Source Code Pro for labels, headings or decoration.
+- **Don't** set labels in uppercase with letter-spacing, or add eyebrow text above headlines.
+- **Don't** let green or red be the only signal for pass and fail.
+- **Don't** bring back the grid-paper pad: no graph-paper backgrounds, no pad chrome.
+- **Don't** use dingbat or font-glyph icons; icons are inline Material Symbols paths.

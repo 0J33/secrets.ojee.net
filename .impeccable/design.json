@@ -1,450 +1,737 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T10:05:35+00:00",
+  "generatedAt": "2026-12-17T22:52:54+00:00",
   "title": "Design System: Log_A Sec",
   "extensions": {
     "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#17150f",
+        "night": "#ede8dc",
+        "tonalRamp": [
+          "#060504",
+          "#0a0907",
+          "#0f0e0a",
+          "#14120d",
+          "#17150f",
+          "#686763",
+          "#a2a19f",
+          "#dcdcdb"
+        ]
+      },
       "accent": {
         "role": "primary",
-        "displayName": "Rose Red Pencil",
-        "canonical": "#b0334c",
-        "night": "#ec8ea0",
+        "displayName": "Proceedings Ultramarine",
+        "canonical": "#2b3f9f",
+        "night": "#a3b2ff",
         "tonalRamp": [
-          "#3a0f19",
-          "#5c1828",
-          "#82233a",
-          "#b0334c",
-          "#c95a70",
-          "#dc8496",
-          "#ecb2be",
-          "#f8e3e7"
+          "#0b1028",
+          "#131c48",
+          "#1c2967",
+          "#253687",
+          "#2b3f9f",
+          "#7582c1",
+          "#aab2d9",
+          "#dfe2f1"
         ]
       },
       "hi": {
         "role": "secondary",
-        "displayName": "Green Ink (pass)",
-        "canonical": "#23663f",
-        "night": "#6fcf93",
+        "displayName": "Holds Green",
+        "canonical": "#2c6a3c",
+        "night": "#84c796",
         "tonalRamp": [
-          "#0b2415",
-          "#123a22",
-          "#1a5131",
-          "#23663f",
-          "#3f8a5e",
-          "#6fb08a",
-          "#a8d3b8",
-          "#e1f1e7"
+          "#0b1a0f",
+          "#14301b",
+          "#1d4527",
+          "#255a33",
+          "#2c6a3c",
+          "#769e80",
+          "#abc3b1",
+          "#dfe9e2"
         ]
       },
       "lo": {
         "role": "secondary",
-        "displayName": "Red Pencil (fail)",
-        "canonical": "#b02a20",
-        "night": "#f2786c",
+        "displayName": "Fails Red",
+        "canonical": "#a5302a",
+        "night": "#f08b7b",
         "tonalRamp": [
-          "#3a0d09",
-          "#5e1510",
-          "#861f17",
-          "#b02a20",
-          "#cc5248",
-          "#e08077",
-          "#efb1ab",
-          "#f9e2df"
+          "#290c0a",
+          "#4a1613",
+          "#6b1f1b",
+          "#8c2924",
+          "#a5302a",
+          "#c47875",
+          "#dbacaa",
+          "#f2e0df"
         ]
       },
       "warn": {
         "role": "secondary",
-        "displayName": "Amber Caution",
-        "canonical": "#94600a",
-        "night": "#e6b04f",
+        "displayName": "Hint Ochre",
+        "canonical": "#8a5e0c",
+        "night": "#e1b65f",
         "tonalRamp": [
-          "#2e1d03",
-          "#4a2f05",
-          "#6d4608",
-          "#94600a",
-          "#b8832e",
-          "#d2a85e",
-          "#e8cd9a",
-          "#f7eedb"
+          "#221803",
+          "#3e2a05",
+          "#5a3d08",
+          "#75500a",
+          "#8a5e0c",
+          "#b39661",
+          "#d0bf9e",
+          "#ede7db"
         ]
       },
       "edge-b": {
         "role": "tertiary",
-        "displayName": "Belief Blue",
-        "canonical": "#2f5aa8",
-        "night": "#86aef2",
+        "displayName": "Belief Teal",
+        "canonical": "#22708a",
+        "night": "#74c3d9",
         "tonalRamp": [
-          "#0d1a33",
-          "#162b55",
-          "#223f7d",
-          "#2f5aa8",
-          "#5179c4",
-          "#7f9fd9",
-          "#b1c6ec",
-          "#e3ebf8"
+          "#081c22",
+          "#0f323e",
+          "#16495a",
+          "#1d5f75",
+          "#22708a",
+          "#6fa2b3",
+          "#a7c6d0",
+          "#deeaed"
         ]
       },
       "edge-i": {
         "role": "tertiary",
-        "displayName": "Intention Green",
-        "canonical": "#2f7a3d",
-        "night": "#7fcf8c",
+        "displayName": "Intention Olive",
+        "canonical": "#557a24",
+        "night": "#add07e",
         "tonalRamp": [
-          "#0e2512",
-          "#173d1e",
-          "#225a2d",
-          "#2f7a3d",
-          "#4f9a5c",
-          "#7dbb87",
-          "#b1d9b7",
-          "#e4f2e6"
+          "#151e09",
+          "#263710",
+          "#374f17",
+          "#48681f",
+          "#557a24",
+          "#90a971",
+          "#bbcaa7",
+          "#e6ebde"
         ]
       },
       "edge-r": {
         "role": "tertiary",
         "displayName": "Revelation Violet",
-        "canonical": "#7a45a8",
-        "night": "#c09cf0",
+        "canonical": "#7a4597",
+        "night": "#caa1ec",
         "tonalRamp": [
-          "#230f33",
-          "#391a55",
-          "#56297d",
-          "#7a45a8",
-          "#9668c2",
-          "#b493d8",
-          "#d4c0ec",
-          "#f1eaf8"
-        ]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Iron-gall Ink",
-        "canonical": "#1b2230",
-        "night": "#e3e8f0",
-        "tonalRamp": [
-          "#1b2230",
-          "#2f3747",
-          "#444c5c",
-          "#646b78",
-          "#8f8a7c",
-          "#c9c4b4",
-          "#e2ded2",
-          "#fcfbf7"
+          "#1e1126",
+          "#371f44",
+          "#4f2d62",
+          "#683b80",
+          "#7a4597",
+          "#a986bb",
+          "#cab5d5",
+          "#ebe3ef"
         ]
       },
       "paper": {
         "role": "neutral",
-        "displayName": "Sheet",
-        "canonical": "#fcfbf7",
-        "night": "#121a28",
+        "displayName": "Newsprint",
+        "canonical": "#f4f1ea",
+        "night": "#141310",
         "tonalRamp": [
-          "#0d121c",
-          "#121a28",
-          "#182132",
-          "#c9c4b4",
-          "#e2ded2",
-          "#efece2",
-          "#f5f3ec",
-          "#fcfbf7"
+          "#3d3c3a",
+          "#6e6c69",
+          "#9f9d98",
+          "#cfcdc7",
+          "#f4f1ea",
+          "#f8f6f1",
+          "#fbf9f7",
+          "#fdfdfc"
         ]
       },
-      "desk": {
+      "paper-2": {
         "role": "neutral",
-        "displayName": "Desk",
-        "canonical": "#f1f0ea",
-        "night": "#0d121c"
+        "displayName": "Paper Tone",
+        "canonical": "#ebe7dc",
+        "night": "#1f1d18",
+        "tonalRamp": [
+          "#3b3a37",
+          "#6a6863",
+          "#99968f",
+          "#c8c4bb",
+          "#ebe7dc",
+          "#f2efe8",
+          "#f7f5f1",
+          "#fcfbfa"
+        ]
       },
-      "grid-fine": {
+      "raised": {
         "role": "neutral",
-        "displayName": "Non-repro Blue, fine (8px)",
-        "canonical": "rgba(64, 128, 191, 0.10)",
-        "night": "rgba(150, 180, 225, 0.07)"
+        "displayName": "Raised Sheet",
+        "canonical": "#fbf9f4",
+        "night": "#1a1814",
+        "tonalRamp": [
+          "#3f3e3d",
+          "#71706e",
+          "#a3a29f",
+          "#d5d4cf",
+          "#fbf9f4",
+          "#fcfbf8",
+          "#fdfdfb",
+          "#fefefd"
+        ]
       },
-      "grid-bold": {
+      "rule": {
         "role": "neutral",
-        "displayName": "Non-repro Blue, bold (40px)",
-        "canonical": "rgba(64, 128, 191, 0.22)",
-        "night": "rgba(150, 180, 225, 0.15)"
+        "displayName": "Hairline",
+        "canonical": "#dcd6c8",
+        "night": "#2e2b24",
+        "tonalRamp": [
+          "#373632",
+          "#63605a",
+          "#8f8b82",
+          "#bbb6aa",
+          "#dcd6c8",
+          "#e8e4db",
+          "#f1efe9",
+          "#faf9f7"
+        ]
       },
-      "tint": {
+      "rule-2": {
         "role": "neutral",
-        "displayName": "Tint (residual)",
-        "canonical": "#efece2",
-        "night": "#1a2436",
-        "note": "Defined for sheet heads; the shipped pad draws heads transparent. Do not spread."
+        "displayName": "Control Rule",
+        "canonical": "#c3bcab",
+        "night": "#46423a",
+        "tonalRamp": [
+          "#312f2b",
+          "#58554d",
+          "#7f7a6f",
+          "#a6a091",
+          "#c3bcab",
+          "#d8d3c8",
+          "#e7e4dd",
+          "#f6f5f2"
+        ]
+      },
+      "rule-ink": {
+        "role": "neutral",
+        "displayName": "Rule Ink",
+        "canonical": "#8f8878",
+        "night": "#6e685b",
+        "tonalRamp": [
+          "#24221e",
+          "#403d36",
+          "#5d584e",
+          "#7a7466",
+          "#8f8878",
+          "#b6b2a7",
+          "#d2cfc9",
+          "#eeedeb"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#4b473e",
+        "night": "#bcb5a5",
+        "tonalRamp": [
+          "#131210",
+          "#22201c",
+          "#312e28",
+          "#403c35",
+          "#4b473e",
+          "#8a8782",
+          "#b7b5b2",
+          "#e4e3e2"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#6f695b",
+        "night": "#8f8879",
+        "tonalRamp": [
+          "#1c1a17",
+          "#322f29",
+          "#48443b",
+          "#5e594d",
+          "#6f695b",
+          "#a19e94",
+          "#c5c3bd",
+          "#e9e8e6"
+        ]
+      },
+      "mark-off": {
+        "role": "neutral",
+        "displayName": "Mark Off",
+        "canonical": "#c9c2b1",
+        "night": "#3d3a32",
+        "tonalRamp": [
+          "#32302c",
+          "#5a5750",
+          "#837e73",
+          "#aba596",
+          "#c9c2b1",
+          "#dcd7cc",
+          "#e9e7e0",
+          "#f7f6f3"
+        ]
+      },
+      "accent-ink": {
+        "role": "neutral",
+        "displayName": "Accent Ink",
+        "canonical": "#ffffff",
+        "night": "#11131f",
+        "tonalRamp": [
+          "#404040",
+          "#737373",
+          "#a6a6a6",
+          "#d9d9d9",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night edition paper",
+        "canonical": "#141310",
+        "tonalRamp": [
+          "#050504",
+          "#090907",
+          "#0d0c0a",
+          "#11100e",
+          "#141310",
+          "#666664",
+          "#a1a19f",
+          "#dcdcdb"
+        ]
+      },
+      "night-paper-2": {
+        "role": "neutral",
+        "displayName": "Night edition paper-2",
+        "canonical": "#1f1d18",
+        "tonalRamp": [
+          "#080706",
+          "#0e0d0b",
+          "#141310",
+          "#1a1914",
+          "#1f1d18",
+          "#6d6c69",
+          "#a5a5a3",
+          "#dddddc"
+        ]
+      },
+      "night-raised": {
+        "role": "neutral",
+        "displayName": "Night edition raised",
+        "canonical": "#1a1814",
+        "tonalRamp": [
+          "#060605",
+          "#0c0b09",
+          "#11100d",
+          "#161411",
+          "#1a1814",
+          "#6a6966",
+          "#a3a3a1",
+          "#dddcdc"
+        ]
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Night edition rule",
+        "canonical": "#2e2b24",
+        "tonalRamp": [
+          "#0c0b09",
+          "#151310",
+          "#1e1c17",
+          "#27251f",
+          "#2e2b24",
+          "#777571",
+          "#abaaa7",
+          "#e0dfde"
+        ]
+      },
+      "night-rule-2": {
+        "role": "neutral",
+        "displayName": "Night edition rule-2",
+        "canonical": "#46423a",
+        "tonalRamp": [
+          "#12100e",
+          "#1f1e1a",
+          "#2e2b26",
+          "#3c3831",
+          "#46423a",
+          "#87847f",
+          "#b5b3b0",
+          "#e3e3e1"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night edition ink",
+        "canonical": "#ede8dc",
+        "tonalRamp": [
+          "#3b3a37",
+          "#6b6863",
+          "#9a978f",
+          "#c9c5bb",
+          "#ede8dc",
+          "#f3f0e8",
+          "#f8f6f1",
+          "#fcfcfa"
+        ]
+      },
+      "night-ink-2": {
+        "role": "neutral",
+        "displayName": "Night edition ink-2",
+        "canonical": "#bcb5a5",
+        "tonalRamp": [
+          "#2f2d29",
+          "#55514a",
+          "#7a766b",
+          "#a09a8c",
+          "#bcb5a5",
+          "#d3cfc4",
+          "#e4e1db",
+          "#f5f4f2"
+        ]
+      },
+      "night-ink-3": {
+        "role": "neutral",
+        "displayName": "Night edition ink-3",
+        "canonical": "#8f8879",
+        "tonalRamp": [
+          "#24221e",
+          "#403d36",
+          "#5d584f",
+          "#7a7467",
+          "#8f8879",
+          "#b6b2a8",
+          "#d2cfc9",
+          "#eeedeb"
+        ]
+      },
+      "night-accent": {
+        "role": "secondary",
+        "displayName": "Night edition accent",
+        "canonical": "#a3b2ff",
+        "tonalRamp": [
+          "#292c40",
+          "#495073",
+          "#6a74a6",
+          "#8b97d9",
+          "#a3b2ff",
+          "#c3cdff",
+          "#dae0ff",
+          "#f1f3ff"
+        ]
+      },
+      "night-hi": {
+        "role": "secondary",
+        "displayName": "Night edition hi",
+        "canonical": "#84c796",
+        "tonalRamp": [
+          "#213226",
+          "#3b5a44",
+          "#568162",
+          "#70a980",
+          "#84c796",
+          "#afdbbb",
+          "#cee9d5",
+          "#edf7ef"
+        ]
+      },
+      "night-lo": {
+        "role": "secondary",
+        "displayName": "Night edition lo",
+        "canonical": "#f08b7b",
+        "tonalRamp": [
+          "#3c231f",
+          "#6c3f37",
+          "#9c5a50",
+          "#cc7669",
+          "#f08b7b",
+          "#f5b4a9",
+          "#f9d1ca",
+          "#fdeeeb"
+        ]
+      },
+      "night-warn": {
+        "role": "secondary",
+        "displayName": "Night edition warn",
+        "canonical": "#e1b65f",
+        "tonalRamp": [
+          "#382e18",
+          "#65522b",
+          "#92763e",
+          "#bf9b51",
+          "#e1b65f",
+          "#ecd097",
+          "#f3e2bf",
+          "#faf4e7"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Display (EB Garamond)",
-        "purpose": "Section titles; masthead name in italic."
+        "displayName": "Display",
+        "purpose": "One section-front headline per view; the Workbench verdict."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Front-page counts."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "h2 with a hand-ruled line beneath."
+        "purpose": "Reading-page h2 and run captions on an ink rule."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "h3, italic."
+        "purpose": "Run titles, secret ids."
+      },
+      "deck": {
+        "displayName": "Deck",
+        "purpose": "Standfirst under a section headline."
+      },
+      "body-serif": {
+        "displayName": "Body serif",
+        "purpose": "Guide and reference prose."
       },
       "body": {
-        "displayName": "Body (Source Serif 4)",
-        "purpose": "Operate prose, old-style figures."
+        "displayName": "Body",
+        "purpose": "Controls, tables, tabs."
       },
-      "body-reading": {
-        "displayName": "Reading body",
-        "purpose": "Read-mode pages at 66ch."
+      "section-label": {
+        "displayName": "Section label",
+        "purpose": "Head line of each ruled section."
       },
       "label": {
-        "displayName": "Small-caps label",
-        "purpose": "Sheet heads, table headers, legends, toggles, control-group labels."
+        "displayName": "Label",
+        "purpose": "Table heads, field-group labels, legends; sentence case."
       },
-      "mono": {
-        "displayName": "Mono (Source Code Pro)",
-        "purpose": "Formulas, ids, data, readouts, inputs only."
+      "notation": {
+        "displayName": "Notation",
+        "purpose": "Inputs, formulae, clauses only."
       }
     },
     "shadows": [
       {
-        "name": "sheet",
-        "value": "0 1px 1px rgba(27,34,48,0.06), 0 10px 24px -18px rgba(27,34,48,0.45)",
-        "night": "0 1px 1px rgba(0,0,0,0.5), 0 12px 26px -16px rgba(0,0,0,0.85)",
-        "purpose": "Sheets, paper blocks, PDF well, run verdicts. The only lifted layer."
+        "name": "switch-knob",
+        "value": "0 1px 2px rgba(0,0,0,0.25)",
+        "purpose": "K-switch thumb only."
       },
       {
-        "name": "masthead-edge",
-        "value": "0 1px 0 var(--paper), 0 3px 0 -1px var(--rule-2)",
-        "purpose": "Double rule under the 2px ink masthead line."
+        "name": "inset-stroke",
+        "value": "inset 0 0 0 1px currentColor",
+        "purpose": "Layout-neutral hairline on transcript chips and action tags; a stroke, not elevation."
       },
       {
         "name": "focus-halo",
-        "value": "0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent)",
-        "purpose": "Inputs on focus, with rose border."
+        "value": "0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent)",
+        "purpose": "Field focus, with an ultramarine border."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "Press feedback (120ms) and route fade-up (220ms)."
+        "purpose": "Everything that settles: view-in, tab underline, figure rules, press."
       },
       {
         "name": "ease-in-out",
         "value": "cubic-bezier(0.77, 0, 0.175, 1)",
-        "purpose": "Playhead glide, 240ms transform transition (retargets on scrub)."
+        "purpose": "Capture cursor glide only."
       },
       {
-        "name": "state-colour",
-        "value": "150-200ms ease",
-        "purpose": "Colour, border and fill changes that carry state."
+        "name": "press",
+        "value": "scale(0.97) 140ms",
+        "purpose": "Buttons and pills on :active."
       },
       {
-        "name": "route",
-        "value": "view-in 220ms: opacity 0 + translateY(6px) to rest",
-        "purpose": "Route change; reduced motion = opacity only."
+        "name": "view-in",
+        "value": "260ms, opacity + translateY(4px)",
+        "purpose": "Route change."
       },
       {
-        "name": "theme-crossfade",
-        "value": "View Transitions, 220ms ease",
-        "purpose": "Theme toggle; skipped under reduced motion."
+        "name": "words-in",
+        "value": "380ms, opacity + blur(4px)",
+        "purpose": "Verdict headline re-set."
       },
       {
-        "name": "reduced-motion",
-        "value": "prefers-reduced-motion: reduce",
-        "purpose": "Plain fade, playhead jumps, no press transforms, leak/hint dash animation off."
+        "name": "reduced",
+        "value": "200ms fade",
+        "purpose": "prefers-reduced-motion replacement for all of the above."
       }
     ],
     "breakpoints": [
       {
-        "name": "phone-tabs",
-        "value": "480px",
-        "note": "3x2 boxed tab grid; masthead unpins, transport pins"
-      },
-      {
         "name": "phone",
-        "value": "640px",
-        "note": "12px page padding, tighter diagram viewBox, lifted SVG type"
+        "value": "640px"
       },
       {
-        "name": "runs-list",
+        "name": "run-table-stack",
         "value": "760px"
       },
       {
-        "name": "workbench-1col",
+        "name": "workbench-single",
         "value": "860px"
       },
       {
-        "name": "read-margins",
-        "value": "1100px",
-        "note": "margin § numerals and N.B. at or above"
+        "name": "descriptor-hidden",
+        "value": "900px"
       },
       {
-        "name": "tabs-row",
-        "value": "1180px",
-        "note": "tabs drop to own row"
+        "name": "reports-stack / mark-hangs",
+        "value": "1100px"
       },
       {
-        "name": "workbench-2col",
-        "value": "1280px"
+        "name": "reading-num-hangs",
+        "value": "1240px"
+      },
+      {
+        "name": "workbench-three-col",
+        "value": "1281px"
       }
-    ],
-    "grid": {
-      "fine": "8px",
-      "bold": "40px",
-      "attachment": "fixed",
-      "offset": "-1px -1px"
-    },
-    "handRule": {
-      "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='4' viewBox='0 0 240 4'%3E%3Cpath d='M0 2.2 C40 1.4 80 2.8 120 2 S200 1.3 240 2.3' fill='none' stroke='%231b2230' stroke-opacity='.55' stroke-width='1.1'/%3E%3C/svg%3E\")",
-      "size": "100% 4px",
-      "purpose": "Under h2, the section bar and every sheet head."
-    },
-    "themeColor": {
-      "light": "#fcfbf7",
-      "dark": "#121a28"
-    }
+    ]
   },
   "components": [
     {
-      "name": "Button",
-      "kind": "button",
-      "refersTo": "button",
-      "description": "Ruled ink box on paper; default control.",
-      "html": "<button class=\"ds-btn\">+ time point</button>",
-      "css": ".ds-btn { display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:4px 12px; border:1px solid var(--rule-ink,#8f8a7c); border-radius:2px; background:var(--paper,#fcfbf7); color:var(--ink,#1b2230); font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:14px; cursor:pointer; transition: background-color 150ms ease, border-color 150ms ease, transform 120ms cubic-bezier(0.23,1,0.32,1); } .ds-btn:hover { background:var(--paper-2,#f5f3ec); border-color:var(--ink-2,#444c5c); } .ds-btn:active { transform:scale(0.97); } .ds-btn:focus-visible { outline:2px solid var(--accent,#b0334c); outline-offset:2px; }"
-    },
-    {
-      "name": "Primary Button (red pencil)",
+      "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "One per sheet: evaluate, play.",
+      "description": "Ink pill for the main action of a section, and for selected toggles.",
       "html": "<button class=\"ds-btn ds-btn-primary\">evaluate</button>",
-      "css": ".ds-btn { display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:4px 12px; border:1px solid var(--rule-ink,#8f8a7c); border-radius:2px; background:var(--paper,#fcfbf7); color:var(--ink,#1b2230); font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:14px; cursor:pointer; transition: background-color 150ms ease, border-color 150ms ease, transform 120ms cubic-bezier(0.23,1,0.32,1); } .ds-btn:hover { background:var(--paper-2,#f5f3ec); border-color:var(--ink-2,#444c5c); } .ds-btn:active { transform:scale(0.97); } .ds-btn:focus-visible { outline:2px solid var(--accent,#b0334c); outline-offset:2px; } .ds-btn-primary { background:var(--accent,#b0334c); border-color:var(--accent,#b0334c); color:var(--accent-ink,#fff); font-weight:600; } .ds-btn-primary:hover { background:color-mix(in srgb, var(--accent,#b0334c) 88%, #000); border-color:var(--accent,#b0334c); }"
+      "css": ":host{--paper:#f4f1ea;--paper-2:#ebe7dc;--raised:#fbf9f4;--rule:#dcd6c8;--rule-2:#c3bcab;--rule-ink:#8f8878;--ink:#17150f;--ink-2:#4b473e;--ink-3:#6f695b;--accent:#2b3f9f;--hi:#2c6a3c;--lo:#a5302a;--serif:'Newsreader',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif;--mono:'Source Code Pro',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);} .ds-btn{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 16px;border:1px solid transparent;border-radius:999px;font:500 14px/1.1 var(--sans);cursor:pointer;transition:transform 140ms var(--ease-out),background-color 160ms ease,border-color 160ms ease;} .ds-btn:active{transform:scale(0.97);} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .ds-btn-primary{background:var(--ink);color:var(--paper);border-color:var(--ink);} .ds-btn-primary:hover{background:color-mix(in srgb,var(--ink) 86%,var(--paper));}"
     },
     {
-      "name": "Toggled Button",
-      "kind": "chip",
-      "refersTo": "button-active",
-      "description": "Selected scenario or member: ink fill, paper text.",
-      "html": "<button class=\"ds-btn ds-btn-on\">Alice’s Secret</button>",
-      "css": ".ds-btn { display:inline-flex; align-items:center; gap:6px; min-height:32px; padding:4px 12px; border:1px solid var(--rule-ink,#8f8a7c); border-radius:2px; background:var(--paper,#fcfbf7); color:var(--ink,#1b2230); font-family:'Source Serif 4',Georgia,serif; font-weight:500; font-size:14px; cursor:pointer; transition: background-color 150ms ease, border-color 150ms ease, transform 120ms cubic-bezier(0.23,1,0.32,1); } .ds-btn:hover { background:var(--paper-2,#f5f3ec); border-color:var(--ink-2,#444c5c); } .ds-btn:active { transform:scale(0.97); } .ds-btn:focus-visible { outline:2px solid var(--accent,#b0334c); outline-offset:2px; } .ds-btn-on, .ds-btn-on:hover { background:var(--ink,#1b2230); border-color:var(--ink,#1b2230); color:var(--paper,#fcfbf7); }"
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Paper-tone pill for secondary actions.",
+      "html": "<button class=\"ds-btn ds-btn-default\">+ time point</button>",
+      "css": ":host{--paper:#f4f1ea;--paper-2:#ebe7dc;--raised:#fbf9f4;--rule:#dcd6c8;--rule-2:#c3bcab;--rule-ink:#8f8878;--ink:#17150f;--ink-2:#4b473e;--ink-3:#6f695b;--accent:#2b3f9f;--hi:#2c6a3c;--lo:#a5302a;--serif:'Newsreader',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif;--mono:'Source Code Pro',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);} .ds-btn{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 16px;border:1px solid transparent;border-radius:999px;font:500 14px/1.1 var(--sans);cursor:pointer;transition:transform 140ms var(--ease-out),background-color 160ms ease,border-color 160ms ease;} .ds-btn:active{transform:scale(0.97);} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .ds-btn-default{background:var(--paper-2);color:var(--ink);} .ds-btn-default:hover{background:color-mix(in srgb,var(--ink) 9%,var(--paper-2));}"
     },
     {
-      "name": "Formula Input",
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outlined pill: edition toggle, help.",
+      "html": "<button class=\"ds-btn ds-btn-ghost\">How to use this</button>",
+      "css": ":host{--paper:#f4f1ea;--paper-2:#ebe7dc;--raised:#fbf9f4;--rule:#dcd6c8;--rule-2:#c3bcab;--rule-ink:#8f8878;--ink:#17150f;--ink-2:#4b473e;--ink-3:#6f695b;--accent:#2b3f9f;--hi:#2c6a3c;--lo:#a5302a;--serif:'Newsreader',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif;--mono:'Source Code Pro',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);} .ds-btn{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 16px;border:1px solid transparent;border-radius:999px;font:500 14px/1.1 var(--sans);cursor:pointer;transition:transform 140ms var(--ease-out),background-color 160ms ease,border-color 160ms ease;} .ds-btn:active{transform:scale(0.97);} .ds-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .ds-btn-ghost{background:transparent;color:var(--ink);border-color:var(--rule-2);} .ds-btn-ghost:hover{background:var(--paper-2);border-color:var(--rule-ink);}"
+    },
+    {
+      "name": "Field",
       "kind": "input",
       "refersTo": "input",
-      "description": "Mono field with rose caret and focus halo.",
-      "html": "<input class=\"ds-input\" value=\"B(alice, p) -> R(alice, p)\">",
-      "css": ".ds-input { min-height:32px; padding:5px 8px; border:1px solid var(--rule-ink,#8f8a7c); border-radius:2px; background:var(--paper,#fcfbf7); color:var(--ink,#1b2230); font-family:'Source Code Pro',ui-monospace,monospace; font-size:13px; caret-color:var(--accent,#b0334c); transition:border-color 150ms ease, box-shadow 150ms ease; width:280px; } .ds-input:focus { outline:none; border-color:var(--accent,#b0334c); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent,#b0334c) 18%, transparent); }"
+      "description": "Raised sheet, mono entry, ultramarine focus halo.",
+      "html": "<input class=\"ds-input\" placeholder=\"new agent…\">",
+      "css": ":host{--paper:#f4f1ea;--paper-2:#ebe7dc;--raised:#fbf9f4;--rule:#dcd6c8;--rule-2:#c3bcab;--rule-ink:#8f8878;--ink:#17150f;--ink-2:#4b473e;--ink-3:#6f695b;--accent:#2b3f9f;--hi:#2c6a3c;--lo:#a5302a;--serif:'Newsreader',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif;--mono:'Source Code Pro',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);} .ds-input{font:400 14.5px/1.3 var(--mono);color:var(--ink);background:var(--raised);border:1px solid var(--rule-2);border-radius:8px;min-height:36px;padding:6px 10px;caret-color:var(--accent);transition:border-color 160ms ease,box-shadow 160ms ease;} .ds-input::placeholder{color:var(--ink-3);} .ds-input:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent);}"
     },
     {
-      "name": "Index Tabs",
+      "name": "Section Index",
       "kind": "nav",
-      "refersTo": "index-tab",
-      "description": "§ I–VI tabs hanging from the masthead ink rule; current tab joins the sheet.",
-      "html": "<nav class=\"ds-tabs\"><button class=\"ds-tab ds-tab-cur\"><span class=\"n\">§ I</span><span class=\"l\">Workbench</span></button><button class=\"ds-tab\"><span class=\"n\">§ II</span><span class=\"l\">Runs</span></button><button class=\"ds-tab\"><span class=\"n\">§ III</span><span class=\"l\">Paper</span></button></nav>",
-      "css": ".ds-tabs { display:flex; gap:2px; border-bottom:2px solid var(--ink,#1b2230); padding:0 12px; background:var(--paper,#fcfbf7); } .ds-tab { display:flex; align-items:baseline; gap:7px; padding:8px 14px 9px; margin-bottom:-2px; border:1px solid transparent; border-bottom:none; border-radius:6px 6px 0 0; background:transparent; color:var(--ink-2,#444c5c); cursor:pointer; transition:color 150ms ease, background-color 150ms ease, border-color 150ms ease; } .ds-tab .n { font-family:'EB Garamond',Georgia,serif; font-size:14px; font-weight:500; color:var(--accent,#b0334c); } .ds-tab .l { font-family:'EB Garamond',Georgia,serif; font-size:18px; font-weight:500; font-style:italic; } .ds-tab:hover { color:var(--ink,#1b2230); border-color:var(--rule-2,#c9c4b4); } .ds-tab-cur { color:var(--ink,#1b2230); background:var(--paper,#fcfbf7); border-color:var(--ink,#1b2230); box-shadow:0 2px 0 var(--paper,#fcfbf7); } .ds-tab-cur .l { font-style:normal; font-weight:600; } .ds-tab:focus-visible { outline:2px solid var(--accent,#b0334c); outline-offset:2px; }"
+      "refersTo": "section-index-link",
+      "description": "Typographic tabs with roman numerals; current is ink with an ink underline and an ultramarine numeral.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-tab\" aria-current=\"page\" href=\"#\"><span class=\"ds-num\">I</span>Workbench</a><a class=\"ds-tab\" href=\"#\"><span class=\"ds-num\">II</span>Runs</a><a class=\"ds-tab\" href=\"#\"><span class=\"ds-num\">III</span>Paper</a></nav>",
+      "css": ":host{--paper:#f4f1ea;--paper-2:#ebe7dc;--raised:#fbf9f4;--rule:#dcd6c8;--rule-2:#c3bcab;--rule-ink:#8f8878;--ink:#17150f;--ink-2:#4b473e;--ink-3:#6f695b;--accent:#2b3f9f;--hi:#2c6a3c;--lo:#a5302a;--serif:'Newsreader',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif;--mono:'Source Code Pro',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);} .ds-nav{display:flex;gap:26px;height:46px;border-bottom:1px solid var(--rule);background:var(--paper);} .ds-tab{position:relative;display:inline-flex;align-items:center;gap:7px;color:var(--ink-2);text-decoration:none;font:500 15px/1 var(--sans);transition:color 160ms ease;} .ds-num{font:500 13px var(--serif);color:var(--ink-3);} .ds-tab:hover{color:var(--ink);} .ds-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .ds-tab[aria-current=page]{color:var(--ink);} .ds-tab[aria-current=page] .ds-num{color:var(--accent);} .ds-tab::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 260ms var(--ease-out);} .ds-tab[aria-current=page]::after{transform:scaleX(1);}"
     },
     {
-      "name": "Sheet with ruled head",
-      "kind": "card",
-      "refersTo": "sheet",
-      "description": "Paper sheet, small-caps head over a hand-ruled line, plain mono data right.",
-      "html": "<section class=\"ds-sheet\"><header class=\"ds-sheet-head\"><span>Secret inspector</span><span class=\"d\">6/6 hold · §2.2.3</span></header><div class=\"ds-sheet-body\">Sheet content in Source Serif 4.</div></section>",
-      "css": ".ds-sheet { width:340px; background:var(--paper,#fcfbf7); border:1px solid var(--rule-2,#c9c4b4); border-radius:2px; box-shadow:0 1px 1px rgba(27,34,48,.06), 0 10px 24px -18px rgba(27,34,48,.45); color:var(--ink,#1b2230); } .ds-sheet-head { position:relative; display:flex; justify-content:space-between; gap:12px; padding:10px 14px 8px; font-family:'EB Garamond',Georgia,serif; font-weight:500; font-size:15.5px; letter-spacing:.06em; font-variant-caps:all-small-caps; } .ds-sheet-head::after { content:''; position:absolute; left:10px; right:10px; bottom:0; height:4px; background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='4' viewBox='0 0 240 4'%3E%3Cpath d='M0 2.2 C40 1.4 80 2.8 120 2 S200 1.3 240 2.3' fill='none' stroke='%231b2230' stroke-opacity='.55' stroke-width='1.1'/%3E%3C/svg%3E\") left center / 100% 4px no-repeat; } .ds-sheet-head .d { font-family:'Source Code Pro',monospace; font-size:12.5px; letter-spacing:0; font-variant-caps:normal; color:var(--ink-2,#444c5c); } .ds-sheet-body { padding:14px; font-family:'Source Serif 4',Georgia,serif; font-size:16px; }"
-    },
-    {
-      "name": "Tally Boxes",
-      "kind": "custom",
-      "refersTo": "tally-box",
-      "description": "One box per schema: pass ruled off in green ink, fail struck through and hatched in red pencil, off ruled; word in sr-only text.",
-      "html": "<div class=\"ds-tally\"><span class=\"ds-t pass\">T1<span class=\"sr\">holds</span></span><span class=\"ds-t fail\">T2<span class=\"sr\">fails</span></span><span class=\"ds-t pass\">T3<span class=\"sr\">holds</span></span><span class=\"ds-t fail\">T4<span class=\"sr\">fails</span></span><span class=\"ds-t off\">T5<span class=\"sr\">off</span></span></div>",
-      "css": ".ds-tally { display:grid; grid-template-columns:repeat(5, 46px); gap:4px; } .ds-t { display:flex; align-items:center; justify-content:center; height:30px; border:1px solid var(--rule-2,#c9c4b4); border-radius:1px; background:var(--paper,#fcfbf7); font-family:'Source Code Pro',monospace; font-weight:500; font-size:12px; color:var(--ink-3,#646b78); } .ds-t.pass { color:var(--hi,#23663f); border-color:color-mix(in srgb, var(--hi,#23663f) 60%, var(--rule-2,#c9c4b4)); box-shadow:inset 0 -2px 0 color-mix(in srgb, var(--hi,#23663f) 55%, transparent); } .ds-t.fail { color:var(--lo,#b02a20); border:1.5px solid var(--lo,#b02a20); background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--lo,#b02a20) 22%, transparent) 0 2px, transparent 2px 5px), var(--paper,#fcfbf7); font-weight:700; text-decoration:line-through; text-decoration-thickness:1.5px; } .ds-t.off { background:repeating-linear-gradient(90deg, var(--rule,#e2ded2) 0 1px, transparent 1px 4px), var(--paper,#fcfbf7); } .ds-t .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }"
-    },
-    {
-      "name": "Verdict Pips",
+      "name": "Chip",
       "kind": "chip",
-      "refersTo": "tally-box-pass",
-      "description": "Icon plus word; fail sits on hatching.",
-      "html": "<span class=\"ds-pip pass\"><svg viewBox=\"0 0 16 16\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M3 8.5l3 3 7-7\"/></svg> pass</span> <span class=\"ds-pip fail\"><svg viewBox=\"0 0 16 16\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg> fail</span>",
-      "css": ".ds-pip { display:inline-flex; align-items:center; gap:4px; padding:1px 6px; border:1px solid currentColor; border-radius:2px; font-family:'EB Garamond',Georgia,serif; font-size:14px; font-weight:500; letter-spacing:.05em; font-variant-caps:all-small-caps; } .ds-pip.pass { color:var(--hi,#23663f); } .ds-pip.fail { color:var(--lo,#b02a20); background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--lo,#b02a20) 14%, transparent) 0 2px, transparent 2px 5px); }"
+      "refersTo": "chip",
+      "description": "Paper-tone pill with a remove control.",
+      "html": "<span class=\"ds-chip\">alice<button class=\"ds-x\" aria-label=\"remove\">&times;</button></span>",
+      "css": ":host{--paper:#f4f1ea;--paper-2:#ebe7dc;--raised:#fbf9f4;--rule:#dcd6c8;--rule-2:#c3bcab;--rule-ink:#8f8878;--ink:#17150f;--ink-2:#4b473e;--ink-3:#6f695b;--accent:#2b3f9f;--hi:#2c6a3c;--lo:#a5302a;--serif:'Newsreader',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif;--mono:'Source Code Pro',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);} .ds-chip{display:inline-flex;align-items:center;gap:2px;padding:0 4px 0 12px;min-height:30px;border-radius:999px;background:var(--paper-2);color:var(--ink);font:500 14px var(--sans);} .ds-x{width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:var(--ink-3);cursor:pointer;} .ds-x:hover{background:var(--paper);color:var(--ink);} .ds-x:focus-visible{outline:2px solid var(--accent);}"
     },
     {
-      "name": "Plotted Lanes with Red-pencil Playhead",
+      "name": "Section Front",
       "kind": "custom",
-      "refersTo": "sheet",
-      "description": "S₀–S₅ traces on the fine grid; high green = holds, low hatched red = fails; the rose playhead glides on a 240ms transform transition.",
-      "html": "<div class=\"ds-plot\"><div class=\"ds-lab\">S₀</div><div class=\"ds-lane\"><i class=\"hi\"></i><i class=\"hi\"></i><i class=\"lo e\"></i><i class=\"lo\"></i></div><div class=\"ds-lab\">S₁</div><div class=\"ds-lane\"><i class=\"hi\"></i><i class=\"lo e\"></i><i class=\"lo\"></i><i class=\"lo\"></i></div><div class=\"ds-cur\"></div></div>",
-      "css": ".ds-plot { position:relative; display:grid; grid-template-columns:40px 320px; column-gap:10px; } .ds-lab { height:34px; display:flex; align-items:center; justify-content:flex-end; font-family:'Source Code Pro',monospace; font-weight:500; font-size:13px; color:var(--ink,#1b2230); } .ds-lane { display:grid; grid-template-columns:repeat(4,1fr); height:34px; background-color: var(--paper, #fcfbf7); background-image: linear-gradient(to right, var(--grid-fine, rgba(64,128,191,.10)) 1px, transparent 1px), linear-gradient(to bottom, var(--grid-fine, rgba(64,128,191,.10)) 1px, transparent 1px); background-size: 8px 8px; } .ds-lane i { position:relative; } .ds-lane i.hi::before { content:''; position:absolute; left:0; right:0; top:6px; bottom:6px; background:color-mix(in srgb, var(--hi,#23663f) 9%, transparent); border-top:2px solid var(--hi,#23663f); } .ds-lane i.lo::before { content:''; position:absolute; left:0; right:0; top:16px; bottom:6px; background:repeating-linear-gradient(135deg, color-mix(in srgb, var(--lo,#b02a20) 45%, transparent) 0 1px, transparent 1px 5px); border-bottom:2px solid var(--lo,#b02a20); } .ds-lane i.e::after { content:''; position:absolute; left:-1px; top:6px; bottom:6px; width:1.5px; background:var(--ink-2,#444c5c); } .ds-cur { position:absolute; top:-2px; bottom:-2px; left:50px; width:80px; border-left:1.5px solid var(--accent,#b0334c); background:color-mix(in srgb, var(--accent,#b0334c) 7%, transparent); transition:transform 240ms cubic-bezier(0.77,0,0.175,1); pointer-events:none; } .ds-cur::before { content:''; position:absolute; top:-5px; left:-5px; width:8px; height:8px; transform:rotate(45deg); background:var(--accent,#b0334c); } .ds-plot:hover .ds-cur { transform:translateX(80px); } @media (prefers-reduced-motion: reduce) { .ds-cur { transition:none; } }"
+      "refersTo": "display",
+      "description": "Hanging § numeral, computed headline, deck, ink rule.",
+      "html": "<header class=\"ds-front\"><h1 class=\"ds-title\"><span class=\"ds-mark\">§ I</span>The secret holds at all six grades.</h1><p class=\"ds-deck\">Every axiom holds. T2, T4 and T7 fail, as they do on every model.</p></header>",
+      "css": ":host{--paper:#f4f1ea;--paper-2:#ebe7dc;--raised:#fbf9f4;--rule:#dcd6c8;--rule-2:#c3bcab;--rule-ink:#8f8878;--ink:#17150f;--ink-2:#4b473e;--ink-3:#6f695b;--accent:#2b3f9f;--hi:#2c6a3c;--lo:#a5302a;--serif:'Newsreader',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif;--mono:'Source Code Pro',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);} .ds-front{padding:0 0 26px 40px;border-bottom:1px solid var(--ink);background:var(--paper);} .ds-title{position:relative;font:500 clamp(36px,4.4vw,64px)/1.02 var(--serif);letter-spacing:-0.025em;color:var(--ink);margin:0;} .ds-mark{position:absolute;right:calc(100% + 12px);top:0.62em;font:500 15px/1 var(--serif);color:var(--accent);white-space:nowrap;} .ds-deck{margin:16px 0 0;font:400 19px/1.5 var(--serif);color:var(--ink-2);max-width:68ch;}"
     },
     {
-      "name": "B / I / R Switch Cell",
+      "name": "Front Figure",
       "kind": "custom",
-      "refersTo": "switch-cell",
-      "description": "Ruled cell per agent × attitude; on fills with the channel ink inside a paper ring.",
-      "html": "<span class=\"ds-sw B on\" role=\"switch\" aria-checked=\"true\" tabindex=\"0\"></span> <span class=\"ds-sw I on\" role=\"switch\" aria-checked=\"true\" tabindex=\"0\"></span> <span class=\"ds-sw R\" role=\"switch\" aria-checked=\"false\" tabindex=\"0\"></span>",
-      "css": ".ds-sw { display:inline-block; width:26px; height:26px; border:1px solid var(--rule-ink,#8f8a7c); border-radius:2px; background:var(--paper,#fcfbf7); cursor:pointer; transition:background-color 120ms ease; } .ds-sw.on { box-shadow:inset 0 0 0 2px var(--paper,#fcfbf7); } .ds-sw.B.on { background:var(--edge-B,#2f5aa8); border-color:var(--edge-B,#2f5aa8); } .ds-sw.I.on { background:var(--edge-I,#2f7a3d); border-color:var(--edge-I,#2f7a3d); } .ds-sw.R.on { background:var(--edge-R,#7a45a8); border-color:var(--edge-R,#7a45a8); } .ds-sw:focus-visible { outline:2px solid var(--accent,#b0334c); outline-offset:2px; }"
+      "description": "Large serif count with an ink proportion rule.",
+      "html": "<dl class=\"ds-fig\"><dt>Theorems <span>T1–T7</span></dt><dd><span class=\"ds-n\">4</span><span class=\"ds-of\">of 7</span><span class=\"ds-rule\"><span style=\"transform:scaleX(0.571)\"></span></span></dd></dl>",
+      "css": ":host{--paper:#f4f1ea;--paper-2:#ebe7dc;--raised:#fbf9f4;--rule:#dcd6c8;--rule-2:#c3bcab;--rule-ink:#8f8878;--ink:#17150f;--ink-2:#4b473e;--ink-3:#6f695b;--accent:#2b3f9f;--hi:#2c6a3c;--lo:#a5302a;--serif:'Newsreader',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif;--mono:'Source Code Pro',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);} .ds-fig{width:260px;margin:0;background:var(--paper);color:var(--ink);} .ds-fig dt{display:flex;justify-content:space-between;font:500 14px var(--sans);} .ds-fig dt span{color:var(--ink-3);font-weight:400;} .ds-fig dd{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;margin:4px 0 0;} .ds-n{font:400 72px/1 var(--serif);letter-spacing:-0.03em;font-variant-numeric:lining-nums tabular-nums;} .ds-of{font:14px var(--sans);color:var(--ink-3);} .ds-rule{display:block;flex:1 0 100%;height:2px;margin-top:12px;background:var(--rule);} .ds-rule span{display:block;height:100%;background:var(--ink);transform-origin:left;transition:transform 420ms var(--ease-out);}"
+    },
+    {
+      "name": "Tally Line",
+      "kind": "custom",
+      "description": "Schema ids as one typeset line; a failure is struck and says so.",
+      "html": "<p class=\"ds-tally\"><span>T1</span><span class=\"f\">T2</span><span>T3</span><span class=\"f\">T4</span><span>T5</span></p>",
+      "css": ":host{--paper:#f4f1ea;--paper-2:#ebe7dc;--raised:#fbf9f4;--rule:#dcd6c8;--rule-2:#c3bcab;--rule-ink:#8f8878;--ink:#17150f;--ink-2:#4b473e;--ink-3:#6f695b;--accent:#2b3f9f;--hi:#2c6a3c;--lo:#a5302a;--serif:'Newsreader',Georgia,serif;--sans:'Schibsted Grotesk',system-ui,sans-serif;--mono:'Source Code Pro',ui-monospace,monospace;--ease-out:cubic-bezier(0.23,1,0.32,1);} .ds-tally{font:500 14.5px/1.75 var(--sans);color:var(--ink);background:var(--paper);} .ds-tally span{margin-right:14px;font-variant-numeric:tabular-nums;} .ds-tally .f{color:var(--lo);text-decoration:line-through;text-decoration-thickness:1.5px;} .ds-tally .f::after{content:'fail';margin-left:5px;font-size:12px;display:inline-block;}"
     }
   ],
   "narrative": {
-    "northStar": "The Working Pad",
-    "overview": "**Creative North Star: \"The Working Pad\"**\n\nThe simulator is a mathematician's engineering pad. Off-white sheets lie on a desk printed with a non-repro blue grid (fine every 8px, bold every 40px); iron-gall blue-black ink does the writing; one rose red pencil marks what the eye must find. Truth values are plotted on that grid as pencil traces, and verdicts are marked like a graded proof: a holding schema is ruled off in green ink, a failing one is crossed and hatched in red pencil, and the word always sits beside the mark. The owner pinned this \"academic grid paper\" world after rejecting an instrument-panel (\"logic analyzer\") pass, so the pad is the identity, not a theme.\n\nThe pad has two registers. **Operate** (§ I Workbench, § II Runs) is dense: three columns of sheets, small-caps labels, monospace data, plots registered to the timeline. **Read** (§ III Paper to § VI Notes) is a single bound page with a scholarly measure, § numerals and N.B. labels hanging in the left margin. Night is the same pad on blue-black paper with a pale grid and light ink, not a separate design.\n\nThe interface shows the engine's verdicts and never decorates them. It refuses the instrument panel (lamps, glows, hardware keys) and the generic dashboard card.",
+    "northStar": "The Proceedings",
+    "overview": "The site is set like a serious paper: warm newsprint and black ink, a nameplate over a double rule, sections opened as broadsheet fronts with a § numeral, a computed headline and a one-line deck. The engine's verdict is the front page. On the Workbench the headline is literally the model checker's result (\"The secret holds at all six grades.\"), followed by three large serif figures (axioms, theorems, secrecy) each underscored by a proportion rule. Everything below is ruled columns of type, never boxed cards.\n\nDensity is that of a working journal: a three-column workbench on desktop, full schema tables beneath it, small sans labels and tabular figures everywhere a number appears. The type does the work that chrome usually does: section tabs, scenario tabs and chapter tabs are words with an ink underline, not buttons in a bar. Colour is held back to ink plus one ultramarine; verdict green and red only ever ride alongside a shape and a word.\n\nThe night edition is the same paper printed on warm black (`night-paper`), not a separate theme: the same rules, the same hierarchy, lifted ink values. This world replaces the earlier grid-paper working pad, which was rejected in both modes.",
     "keyCharacteristics": [
-      "Graph-paper ground: blue grid fixed to the desk, sheets of paper on top, grid repeated inside diagrams, the timeline and plots.",
-      "Ink, not paint: blue-black text ramp, hairline rules, near-square corners (1–2px).",
-      "One red pencil (rose) for section marks, the primary action, the playhead, margin labels and focus.",
-      "Garamond for the voice, Source Serif for prose, Source Code Pro strictly for formal and data text.",
-      "Hand-ruled, faintly wavering lines under headings and sheet heads.",
-      "Every verdict is a shape plus a word; hue confirms, never carries."
+      "Warm newsprint page, ink text, one ultramarine accent.",
+      "Newsreader (optical sizes) for headlines, figures, decks and prose; Schibsted Grotesk for labels and controls; Source Code Pro only for notation and data entry.",
+      "Sections divided by rules (ink top rule, hairline interior rules, double rule at nameplate and footer), never boxed.",
+      "Ink pills for actions; typographic underline tabs for navigation and choice.",
+      "Verdicts always carry an icon or texture and a word, never hue alone.",
+      "§ numeral hangs in the left page margin at wide widths and leads the headline inline below that."
     ],
     "rules": [
       {
-        "name": "The Red Pencil Rule",
-        "body": "Rose appears only on section marks, the one primary action per sheet, the playhead / current point, margin labels and focus. If it marks anything else, it stops meaning \"look here\".",
+        "name": "The One Ultramarine Rule",
+        "body": "The accent marks focus, links, the playhead and the current point. It never fills a button, a panel or a heading. If something blue is not one of those four jobs, it is wrong.",
         "section": "colors"
       },
       {
-        "name": "The Mark Before Hue Rule",
-        "body": "Pass and fail must differ in shape (rule-off vs strike-through, hatching, ✓ vs × icon) and carry the word (holds / fails, pass / fail) visibly or as `sr-only` text. Colour alone never distinguishes a verdict.",
+        "name": "The Shape-And-Word Rule",
+        "body": "Green and red never carry a verdict alone: holds is a solid dot or raised solid lane plus \"holds\"/\"pass\" with a check; fails is a hollow ring, a strike, hatching, or a cross plus \"fail\". Remove the colour and the verdict must still read.",
         "section": "colors"
       },
       {
-        "name": "The Non-Repro Blue Rule",
-        "body": "The grid is a faint blue (10% / 22%, night 7% / 15%) and never competes with ink. It sits under content; it never becomes a border or a fill.",
+        "name": "The Tone-Not-Tint Rule",
+        "body": "Selection, recess and emphasis come from the paper's own tone step (`paper-2`) or from ink inversion, not from tinted accent backgrounds.",
         "section": "colors"
       },
       {
-        "name": "The Typewriter Rule",
-        "body": "Source Code Pro is only for formal notation, identifiers, data and form inputs. Prose, labels and buttons never go monospace.",
+        "name": "The Serif Speaks, Sans Operates Rule",
+        "body": "If it is something to read (a verdict, a deck, a figure, prose, an agent's words), it is Newsreader. If it is something to press or a label for something else, it is Schibsted Grotesk.",
         "section": "typography"
       },
       {
-        "name": "The Small Caps Rule",
-        "body": "Labels are Garamond small caps, never uppercase-tracked sans. Mono data inside a sheet head stays plain (no small caps, no tracking).",
+        "name": "The Mono Is Notation Rule",
+        "body": "Source Code Pro appears only where the reader types or reads formal syntax. It is never a stylistic label face.",
         "section": "typography"
       },
       {
-        "name": "The Flat Inside Rule",
-        "body": "Only sheets lift. Buttons, tabs, tally boxes and switch cells have no drop shadow; state shows by ink, fill and rule weight.",
+        "name": "The Tabular Figures Rule",
+        "body": "Every count, time, index and readout uses tabular lining numerals.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled, Never Boxed Rule",
+        "body": "Sections are separated by rules and whitespace. No card borders, no drop-shadowed panels, no background slabs around a section. The only enclosed shapes are controls, chips, notes, formula boxes and the PDF well.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** put new surfaces on sheets over the desk grid, with a hand-ruled small-caps head.",
-      "**Do** draw any truth-over-time or diagram on the 8px fine grid inside the sheet.",
-      "**Do** pair every verdict with a mark and a word: rule-off for pass, strike-through plus hatching for fail, ✓ / × icons in pips and clauses.",
-      "**Do** keep rose to the Red Pencil Rule's list: § marks, one primary action, playhead / current point, margin labels, focus.",
-      "**Do** set formulas, ids, data and inputs in Source Code Pro with tabular lining figures, and everything else in the two serifs.",
-      "**Do** hang § numerals and N.B. in the margin on Read pages at ≥1100px and keep the measure at 66ch.",
-      "**Do** give coarse-pointer inputs 16px type and honour safe-area insets on every edge."
+      "**Do** open every view with a section front: § numeral, a true headline, a deck, an ink rule.",
+      "**Do** separate sections with a 1px ink top rule and subdivide with `rule` hairlines.",
+      "**Do** use ink pills for actions and underline tabs for choosing among peers.",
+      "**Do** keep the ultramarine to focus, links, the playhead/current point and the § mark.",
+      "**Do** pair every verdict colour with an icon, hatching, a strike or a word.",
+      "**Do** set numbers in tabular lining figures and big counts in Newsreader.",
+      "**Do** carry both editions from the same tokens: warm newsprint `#f4f1ea` by day, warm black `#141310` by night, with theme-color following."
     ],
     "donts": [
-      "**Don't** bring back instrument-panel devices: glowing lamps, hardware keys with lit dots, coloured glows on fail.",
-      "**Don't** use hue alone (a green box vs a red box) to show pass / fail.",
-      "**Don't** use the channel inks (B blue, I green, R violet) for verdicts, or `hi` / `lo` for attitudes.",
-      "**Don't** round corners beyond 2px on sheets and controls, or add drop shadows to anything inside a sheet.",
-      "**Don't** set prose, labels or buttons in monospace, or labels in uppercase-tracked sans.",
-      "**Don't** let the grid read as a pattern: no grid lines darker than `grid-bold`, no grid used as a border."
+      "**Don't** wrap sections in bordered or shadowed cards.",
+      "**Don't** fill a button, heading or background with the ultramarine.",
+      "**Don't** use Source Code Pro for labels, headings or decoration.",
+      "**Don't** set labels in uppercase with letter-spacing, or add eyebrow text above headlines.",
+      "**Don't** let green or red be the only signal for pass and fail.",
+      "**Don't** bring back the grid-paper pad: no graph-paper backgrounds, no pad chrome.",
+      "**Don't** use dingbat or font-glyph icons; icons are inline Material Symbols paths."
     ]
   }
 }

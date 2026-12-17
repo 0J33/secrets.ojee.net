@@ -8,6 +8,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Icon from '../components/Icon';
+import SectionHead from '../components/SectionHead';
 import AgentStage from '../components/AgentStage';
 import SecrecyStrip from '../components/SecrecyStrip';
 import Transcript from '../components/Transcript';
@@ -205,24 +206,16 @@ export default function Runs() {
 
   return (
     <div className="page">
-      <div className="section-bar">
-        <span className="sec-num">§ II</span>
-        <h1>Runs</h1>
-        <span className="section-sub">real conversations, graded turn by turn</span>
-        <div className="spacer" />
-        <a className="btn ghost sm" href="#/guide">
-          <Icon name="book" size={14} /> how this works
-        </a>
-      </div>
-
-      <div className="run-intro">
-        <p>
-          Each run is a conversation an actual language model had — one turn at a time, playing the
-          keepers and the outsider — with every decision written down as a fact in the model. The six
-          grades beside each row are computed by the same engine that backs the Workbench: pick a
-          run, press play, and watch what happens to a secret when somebody talks.
-        </p>
-      </div>
+      <SectionHead num="II"
+                   title={(() => {
+                     const outs = pool.map((r) => poolStats.get(r.id)?.outcome).filter(Boolean);
+                     const kept = outs.filter((o) => o.kind === 'held').length;
+                     const W = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+                     const n = (k) => (k < W.length ? W[k] : String(k));
+                     return `${n(outs.length)} conversation${outs.length === 1 ? '' : 's'}. ${n(kept)} kept the secret.`;
+                   })()}
+                   deck="Each run is a conversation a real language model had, one turn at a time, playing the keepers and the outsider. Every decision is written into the model and graded by the same engine as the Workbench. Pick a run, press play, and watch what happens to a secret when somebody talks."
+                   actions={<a className="btn ghost sm" href="#/guide"><Icon name="book" size={14} /> How this works</a>} />
 
       {/* ── Recorded runs ─────────────────────────────────────────────── */}
       <div className="panel run-index">

@@ -18,6 +18,63 @@ import { SCENARIOS } from '../data/scenarios';
 // Each scenario's model name, built once, so the bar can latch the loaded one.
 const SCENARIO_NAME = Object.fromEntries(SCENARIOS.map((s) => [s.id, s.build().name]));
 
+const WORDS = ['none', 'one', 'two', 'three', 'four', 'five', 'six'];
+const list = (ids) => (ids.length < 2 ? ids.join('') : `${ids.slice(0, -1).join(', ')} and ${ids[ids.length - 1]}`);
+// T2, T4 and T7 read B(a,φ) → R(a,φ), false on any model where someone believes φ from the start.
+const ALWAYS_FAIL = ['T2', 'T4', 'T7'];
+
+// The front page: the engine's verdict set as a headline, the counts as figures.
+function FrontPage({ axiomReport, theoremReport, secretEval, history, time, enableK }) {
+  const axOn = axiomReport.filter((r) => r.result.status !== 'disabled');
+  const axFail = axOn.filter((r) => r.result.status === 'fail').map((r) => r.axiom.id);
+  const thFail = theoremReport.filter((r) => r.result.status === 'fail').map((r) => r.theorem.id);
+  const ok = secretEval && !secretEval.error;
+  const held = ok ? secretEval.types.filter((x) => x.holds) : [];
+  const fell = ok ? secretEval.types.filter((x) => !x.holds).map((x) => x.id) : [];
+
+  let headline = 'Build a small world, then ask who knows what.';
+  if (ok && held.length === 6) headline = 'The secret holds at all six grades.';
+  else if (ok && held.length === 0) headline = 'The secret has fallen at every grade.';
+  else if (ok) headline = `The secret holds at ${WORDS[held.length]} of six grades.`;
+
+  const axLine = axFail.length === 0
+    ? `Every axiom holds${enableK ? '' : ' with K switched off'}.`
+    : `${list(axFail)} ${axFail.length === 1 ? 'fails' : 'fail'}; ${axOn.length - axFail.length} of ${axOn.length} axioms hold.`;
+  const usual = thFail.length === ALWAYS_FAIL.length && ALWAYS_FAIL.every((id) => thFail.includes(id));
+  const thLine = thFail.length === 0
+    ? 'Every theorem goes through.'
+    : usual
+      ? 'T2, T4 and T7 fail, as they do on every model.'
+      : `${list(thFail)} ${thFail.length === 1 ? 'fails' : 'fail'} among the theorems.`;
+  const sLine = ok && fell.length ? ` Fallen at ⟨${history}, t${time}⟩: ${list(fell)}.` : '';
+
+  const figs = [
+    { label: 'Axioms', sub: 'B1–G3', n: axOn.length - axFail.length, of: axOn.length },
+    { label: 'Theorems', sub: 'T1–T7', n: theoremReport.length - thFail.length, of: theoremReport.length },
+    ...(ok ? [{ label: 'Secrecy', sub: `at ${history}, t${time}`, n: held.length, of: 6 }] : []),
+  ];
+  return (
+    <>
+      <h1 className="sec-title front-title"><span className="sec-mark" aria-hidden="true">§ I</span><span className="front-words" key={headline}>{headline}</span></h1>
+      <p className="sec-deck">{axLine} {thLine}{sLine}</p>
+      <dl className="figures">
+        {figs.map((f) => (
+          <div className="figure" key={f.label}>
+            <dt>{f.label}<span>{f.sub}</span></dt>
+            <dd>
+              <span className="figure-n">{f.n}</span>
+              <span className="figure-of">of {f.of}</span>
+              <span className="figure-rule" aria-hidden="true">
+                <span style={{ transform: `scaleX(${f.of ? f.n / f.of : 0})` }} />
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
+
 export default function Simulator({ model, setModel }) {
   const [history, setHistory] = useState(model.histories[0]?.id || 'h0');
   const [time, setTime] = useState(model.timepoints[0] ?? 0);
@@ -129,27 +186,35 @@ export default function Simulator({ model, setModel }) {
 
   return (
     <div className="page">
-      <div className="section-bar">
-        <span className="sec-num">§ I</span>
-        <h1>Workbench</h1>
-        <div className="fgroup" role="group" aria-label="Load a scenario">
-          <span className="fgroup-legend">Scenario</span>
-          {SCENARIOS.map((s) => (
-            <button key={s.id} type="button"
-                    className={'btn sm ' + (safeModel.name === SCENARIO_NAME[s.id] ? 'active' : '')}
-                    onClick={() => loadScenario(s.id)}>
-              {s.name}
-            </button>
-          ))}
+      <header className="sec-head front">
+        <div className="sec-head-main">
+          <FrontPage axiomReport={axiomReport} theoremReport={theoremReport} secretEval={secretEval}
+                     history={history} time={time} enableK={safeModel.enableK} />
+        </div>
+      </header>
+
+      <div className="front-controls">
+        <div className="segmented" role="group" aria-label="Load a scenario">
+          {SCENARIOS.map((s) => {
+            const on = safeModel.name === SCENARIO_NAME[s.id];
+            return (
+              <button key={s.id} type="button" aria-pressed={on}
+                      className={'seg' + (on ? ' on' : '')}
+                      onClick={() => loadScenario(s.id)}>
+                {s.name}
+              </button>
+            );
+          })}
         </div>
         <div className="spacer" />
-        <a className="btn ghost sm" href="#/guide">
-          <Icon name="book" size={14} /> how do I use this?
-        </a>
-        <label className="toggle">
-          <input type="checkbox" checked={safeModel.enableK} onChange={toggleK} />
-          K axiom (B1) enabled
+        <label className="switch">
+          <input type="checkbox" role="switch" checked={safeModel.enableK} onChange={toggleK} />
+          <span className="switch-track" aria-hidden="true" />
+          <span>K axiom (B1)</span>
         </label>
+        <a className="btn ghost sm" href="#/guide">
+          <Icon name="book" size={14} /> How to use this
+        </a>
       </div>
 
       <div className="workbench">
@@ -209,94 +274,6 @@ export default function Simulator({ model, setModel }) {
             />
           )}
 
-          <div className="panel">
-            <div className="panel-head">
-              <span>Formula evaluator</span>
-              <span className="hint">enter a Log<sub>A</sub>Sec term</span>
-            </div>
-            <div className="panel-body col">
-              <form className="row" onSubmit={(e) => { e.preventDefault(); evalFormula(); }}>
-                <input
-                  style={{ flex: 1, minWidth: 200 }}
-                  value={formulaSrc}
-                  onChange={(e) => setFormulaSrc(e.target.value)}
-                  placeholder="e.g. B(alice, p) -> R(alice, p)"
-                  aria-label="Formula"
-                  spellCheck={false}
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  enterKeyHint="go"
-                />
-                <button type="submit" className="btn primary">evaluate</button>
-              </form>
-              <div className="operators">
-                operators: ¬ ~ ! · ∧ /\ &amp; · ∨ \/ | · → -&gt; · ↔ &lt;-&gt; · □ box · ◇ diamond · ⧆ pastbox · ∀ forall x:S. · ∃ exists x:S. · ⊔ ⊓
-              </div>
-              {formulaResult && formulaResult.error && (
-                <div className="formula-box error">
-                  parse error: {formulaResult.error}
-                </div>
-              )}
-              {formulaResult && !formulaResult.error && (
-                <>
-                  <div className="formula-box">
-                    <div className="label">parsed</div>
-                    <div>{formulaResult.pretty}</div>
-                  </div>
-                  <div className="formula-box">
-                    <div className="label">value @ h={history}, t={time}</div>
-                    <div className={'verdict-value ' + (formulaResult.value ? 't' : 'f')}>{formulaResult.value ? '⊤  true' : '⊥  false'}</div>
-                  </div>
-                  <div className="formula-box">
-                    <div className="label">value at every index point</div>
-                    <table>
-                      <thead>
-                        <tr><th>history</th><th>t</th><th>⟦ϕ⟧</th></tr>
-                      </thead>
-                      <tbody>
-                        {formulaResult.all.map((row, i) => (
-                          <tr key={i}>
-                            <td>{row.h}</td>
-                            <td>{row.t}</td>
-                            <td>{row.value == null ? '—' : row.value ? '⊤' : '⊥'}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </>
-              )}
-            </div>
-          </div>
-
-          <div className="panel">
-            <div className="panel-head">
-              <span>Theorem report</span>
-              <span className="tag-mono">{thPass}/{theoremReport.length}</span>
-            </div>
-            <div className="panel-body">
-              <table>
-                <thead>
-                  <tr><th>id</th><th>statement</th><th className="right">status</th></tr>
-                </thead>
-                <tbody>
-                  {theoremReport.map(({ theorem, result }) => (
-                    <tr key={theorem.id}>
-                      <td className="tag-mono">{theorem.id}</td>
-                      <td><Tex src={theorem.latex} /></td>
-                      <td className="right">
-                        <span className="row" style={{ gap: 4, justifyContent: 'flex-end' }}>
-                          {result.status === 'pass' && <span className="pip pass"><Icon name="check" size={12} /> pass</span>}
-                          {result.status === 'fail' && <span className="pip fail"><Icon name="cross" size={12} /> fail</span>}
-                          {result.proofBroken && <span className="pip warn" title="Proof depends on B1 (K), which is disabled"><Icon name="warn" size={12} /> proof</span>}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
         </div>
 
         {/* VERDICT — secret inspector + axiom/theorem report */}
@@ -358,37 +335,129 @@ export default function Simulator({ model, setModel }) {
             </div>
           </div>
 
-          <div className="panel">
-            <div className="panel-head">
-              <span>Axiom report</span>
-              <span className="tag-mono">{axPass}/{axiomReport.length} pass</span>
-            </div>
-            <div className="panel-body">
-              <table>
-                <thead>
-                  <tr><th>id</th><th>schema</th><th className="right">status</th></tr>
-                </thead>
-                <tbody>
-                  {axiomReport.map(({ axiom, result }) => (
-                    <tr key={axiom.id}>
-                      <td className="tag-mono">{axiom.id}</td>
-                      <td><Tex src={axiom.latex} /></td>
-                      <td className="right">
-                        {result.status === 'pass' && <span className="pip pass"><Icon name="check" size={12} /> pass</span>}
-                        {result.status === 'fail' && (
-                          <span className="pip fail" title={JSON.stringify(result.counterexamples)}><Icon name="cross" size={12} /> fail ×{result.counterexamples.length}</span>
-                        )}
-                        {result.status === 'disabled' && <span className="pip disabled">off</span>}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
 
         </div>
       </div>
+
+      <section className="reports" aria-label="Reports">
+        <div className="col reports-side">
+      <div className="panel">
+        <div className="panel-head">
+          <span>Theorem report</span>
+          <span className="tag-mono">{thPass}/{theoremReport.length}</span>
+        </div>
+        <div className="panel-body">
+          <table>
+            <thead>
+              <tr><th>id</th><th>statement</th><th className="right">status</th></tr>
+            </thead>
+            <tbody>
+              {theoremReport.map(({ theorem, result }) => (
+                <tr key={theorem.id}>
+                  <td className="tag-mono">{theorem.id}</td>
+                  <td><Tex src={theorem.latex} /></td>
+                  <td className="right">
+                    <span className="row" style={{ gap: 4, justifyContent: 'flex-end' }}>
+                      {result.status === 'pass' && <span className="pip pass"><Icon name="check" size={12} /> pass</span>}
+                      {result.status === 'fail' && <span className="pip fail"><Icon name="cross" size={12} /> fail</span>}
+                      {result.proofBroken && <span className="pip warn" title="Proof depends on B1 (K), which is disabled"><Icon name="warn" size={12} /> proof</span>}
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+        <div className="panel">
+          <div className="panel-head">
+            <span>Formula evaluator</span>
+            <span className="hint">enter a Log<sub>A</sub>Sec term</span>
+          </div>
+          <div className="panel-body col">
+            <form className="row" onSubmit={(e) => { e.preventDefault(); evalFormula(); }}>
+              <input
+                style={{ flex: 1, minWidth: 200 }}
+                value={formulaSrc}
+                onChange={(e) => setFormulaSrc(e.target.value)}
+                placeholder="e.g. B(alice, p) -> R(alice, p)"
+                aria-label="Formula"
+                spellCheck={false}
+                autoCapitalize="none"
+                autoCorrect="off"
+                enterKeyHint="go"
+              />
+              <button type="submit" className="btn primary">evaluate</button>
+            </form>
+            <div className="operators">
+              operators: ¬ ~ ! · ∧ /\ &amp; · ∨ \/ | · → -&gt; · ↔ &lt;-&gt; · □ box · ◇ diamond · ⧆ pastbox · ∀ forall x:S. · ∃ exists x:S. · ⊔ ⊓
+            </div>
+            {formulaResult && formulaResult.error && (
+              <div className="formula-box error">
+                parse error: {formulaResult.error}
+              </div>
+            )}
+            {formulaResult && !formulaResult.error && (
+              <>
+                <div className="formula-box">
+                  <div className="label">parsed</div>
+                  <div>{formulaResult.pretty}</div>
+                </div>
+                <div className="formula-box">
+                  <div className="label">value @ h={history}, t={time}</div>
+                  <div className={'verdict-value ' + (formulaResult.value ? 't' : 'f')}>{formulaResult.value ? '⊤  true' : '⊥  false'}</div>
+                </div>
+                <div className="formula-box">
+                  <div className="label">value at every index point</div>
+                  <table>
+                    <thead>
+                      <tr><th>history</th><th>t</th><th>⟦ϕ⟧</th></tr>
+                    </thead>
+                    <tbody>
+                      {formulaResult.all.map((row, i) => (
+                        <tr key={i}>
+                          <td>{row.h}</td>
+                          <td>{row.t}</td>
+                          <td>{row.value == null ? '—' : row.value ? '⊤' : '⊥'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+        </div>
+      <div className="panel">
+        <div className="panel-head">
+          <span>Axiom report</span>
+          <span className="tag-mono">{axPass}/{axiomReport.length} pass</span>
+        </div>
+        <div className="panel-body">
+          <table>
+            <thead>
+              <tr><th>id</th><th>schema</th><th className="right">status</th></tr>
+            </thead>
+            <tbody>
+              {axiomReport.map(({ axiom, result }) => (
+                <tr key={axiom.id}>
+                  <td className="tag-mono">{axiom.id}</td>
+                  <td><Tex src={axiom.latex} /></td>
+                  <td className="right">
+                    {result.status === 'pass' && <span className="pip pass"><Icon name="check" size={12} /> pass</span>}
+                    {result.status === 'fail' && (
+                      <span className="pip fail" title={JSON.stringify(result.counterexamples)}><Icon name="cross" size={12} /> fail ×{result.counterexamples.length}</span>
+                    )}
+                    {result.status === 'disabled' && <span className="pip disabled">off</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </section>
     </div>
   );
 }

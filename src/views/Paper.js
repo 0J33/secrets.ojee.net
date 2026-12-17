@@ -1,3 +1,4 @@
+import SectionHead from '../components/SectionHead';
 import React, { useState } from 'react';
 
 const CHAPTERS = [
@@ -22,17 +23,13 @@ export default function Paper() {
 
   return (
     <div className="page page-flex">
-      <div className="section-bar">
-        <span className="sec-num">§ III</span>
-        <h1>Algebraic Logic of Secrets</h1>
-        <span className="section-sub">
-          Omar Gamal Eldin · German University in Cairo · 29 May 2025
-        </span>
-        <div className="spacer" />
-        <a className="btn ghost sm" href={RESEARCHGATE} target="_blank" rel="noreferrer">ResearchGate</a>
-        <a className="btn ghost sm" href="/paper.pdf" target="_blank" rel="noreferrer">open PDF</a>
-        <a className="btn ghost sm" href="/paper.pdf" download>download</a>
-      </div>
+      <SectionHead num="III" title="Algebraic Logic of Secrets"
+                   deck="Omar Gamal Eldin · German University in Cairo · 29 May 2025"
+                   actions={<>
+                     <a className="btn ghost sm" href={RESEARCHGATE} target="_blank" rel="noreferrer">ResearchGate</a>
+                     <a className="btn ghost sm" href="/paper.pdf" target="_blank" rel="noreferrer">Open PDF</a>
+                     <a className="btn sm" href="/paper.pdf" download>Download</a>
+                   </>} />
 
       <div className="chapter-bar">
         {CHAPTERS.map((c) => (
